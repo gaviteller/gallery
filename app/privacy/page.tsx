@@ -140,7 +140,7 @@ export default function PrivacyPage() {
         <div style={sectionStyle}>
           <p style={headingStyle}>5. Third-party services</p>
           <p style={bodyStyle}>Gallery uses third-party providers for payments, image storage, hosting, email delivery, and content moderation. These providers process only the data necessary for their specific function and are not permitted to use your data for their own advertising or marketing purposes.</p>
-          <p style={{ ...bodyStyle, marginTop: 8 }}>We do not share your private commission content or direct messages with any third party except where required by law or where you have raised a formal dispute.</p>
+          <p style={{ ...bodyStyle, marginTop: 8 }}>We do not share your private commission content or direct messages with any third party, except: (a) the text of messages and commission chats is sent to our content-moderation AI service for the automatic safety check described in section 6, which may use it only to perform that check; (b) where required by law; or (c) where you have raised a formal dispute.</p>
         </div>
 
         {/* 6. Cookies */}

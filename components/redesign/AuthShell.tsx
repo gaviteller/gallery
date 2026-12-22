@@ -84,7 +84,8 @@ function SignInPanel({ googleEnabled }: { googleEnabled: boolean }) {
   const [password, setPassword] = useState("")
   const [errors, setErrors] = useState<{ email?: string; password?: string }>({})
   const [loading, setLoading] = useState(false)
-  const [failed, setFailed] = useState(false)
+  // "wrong" = bad email/password; "locked" = too many wrong passwords, paused 15 minutes
+  const [failed, setFailed] = useState<false | "wrong" | "locked">(false)
 
   async function submit(event: React.FormEvent) {
     event.preventDefault()
@@ -97,7 +98,7 @@ function SignInPanel({ googleEnabled }: { googleEnabled: boolean }) {
     setLoading(true)
     setFailed(false)
     const result = await signIn("credentials", { email: email.trim(), password, redirect: false })
-    if (result?.error) { setFailed(true); setPassword(""); setLoading(false); return }
+    if (result?.error) { setFailed(result.error === "LOCKED" ? "locked" : "wrong"); setPassword(""); setLoading(false); return }
     window.location.href = callbackUrl
   }
 
@@ -111,7 +112,8 @@ function SignInPanel({ googleEnabled }: { googleEnabled: boolean }) {
         {justReset && <StatusMessage kind="success">Password reset — sign in with your new password.</StatusMessage>}
         {googleEnabled && <GoogleButton label="Continue with Google" callbackUrl={callbackUrl} />}
         <form noValidate onSubmit={submit}>
-          {failed && <StatusMessage kind="error">Email or password is incorrect.</StatusMessage>}
+          {failed === "wrong" && <StatusMessage kind="error">Email or password is incorrect.</StatusMessage>}
+          {failed === "locked" && <StatusMessage kind="error">Too many wrong passwords. For your safety, sign-in is paused for 15 minutes — or reset your password.</StatusMessage>}
           <div className="field-group">
             <label htmlFor="email">Email address</label>
             <div className={`input-wrap ${errors.email ? "invalid" : ""}`}><Mail size={16} /><input id="email" type="email" autoComplete="email" placeholder="you@example.com" value={email} disabled={loading} onChange={(e) => { setEmail(e.target.value); setErrors((v) => ({ ...v, email: undefined })) }} /></div>

@@ -46,6 +46,10 @@ model User {
   name                      String?
   email                     String?                      @unique
   emailVerified             DateTime?
+  // Wrong-password protection: counts wrong passwords in a row; after 10,
+  // sign-in is paused until loginLockedUntil. Reset on a correct password.
+  failedLoginCount          Int                          @default(0)
+  loginLockedUntil          DateTime?
   image                     String?
   createdAt                 DateTime                     @default(now())
   updatedAt                 DateTime                     @updatedAt

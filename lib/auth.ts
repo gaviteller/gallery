@@ -67,6 +67,10 @@ function buildAdapter() {
   }
 }
 
+// Wrong-password protection settings (see authorize below).
+const MAX_WRONG_PASSWORDS = 10
+const LOCK_MINUTES = 15
+
 export const authOptions: NextAuthOptions = {
   adapter: buildAdapter(),
   session: { strategy: "jwt" },
@@ -86,9 +90,32 @@ export const authOptions: NextAuthOptions = {
 
         if (!user || !user.password) return null
 
+        // Wrong-password protection: after MAX_WRONG_PASSWORDS wrong tries in a row,
+        // sign-in for this account is paused for LOCK_MINUTES. Stops password guessing.
+        // The sign-in page shows a "try again later" message when it sees "LOCKED".
+        if (user.loginLockedUntil && user.loginLockedUntil > new Date()) {
+          throw new Error("LOCKED")
+        }
+
         // Passwords are stored hashed (bcrypt); compare against the hash, never plain text.
         const passwordMatches = await bcrypt.compare(credentials.password, user.password)
-        if (!passwordMatches) return null
+        if (!passwordMatches) {
+          const wrongTries = user.failedLoginCount + 1
+          const lockNow = wrongTries >= MAX_WRONG_PASSWORDS
+          await prisma.user.update({
+            where: { id: user.id },
+            data: lockNow
+              ? { failedLoginCount: 0, loginLockedUntil: new Date(Date.now() + LOCK_MINUTES * 60_000) }
+              : { failedLoginCount: wrongTries },
+          })
+          if (lockNow) throw new Error("LOCKED")
+          return null
+        }
+
+        // Correct password: clear any wrong-try count.
+        if (user.failedLoginCount > 0 || user.loginLockedUntil) {
+          await prisma.user.update({ where: { id: user.id }, data: { failedLoginCount: 0, loginLockedUntil: null } })
+        }
 
         // Keep the JWT small — only store what's needed for routing/auth guards.
         // image/name/email are NOT stored here because base64 profile photos

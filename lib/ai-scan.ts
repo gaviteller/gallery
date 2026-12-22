@@ -31,7 +31,12 @@
  * AI_ART_SUSPECTED, NONE, or SCAN_ERROR: …  Team feedback: overriddenAt/By, overridden (= AI wrong), reviewNote.
  *
  * If OPENROUTER_API_KEY is missing, nothing is scanned.
+ *
+ * ON/OFF SWITCH: scanning is OFF unless the setting AI_SCAN_ENABLED="on" is present
+ * (.env.local locally, Vercel env on the live site). Turned off 2026-11-29 at the owner's
+ * request until a free/paid AI is chosen — while off, no request is ever sent to the AI.
  */
+export const AI_SCAN_ENABLED = process.env.AI_SCAN_ENABLED === "on"
 import { PrismaClient } from "@prisma/client"
 
 /**
@@ -132,6 +137,7 @@ async function getLessons(prisma: PrismaClient, kind: "IMAGE" | "TEXT"): Promise
 type Part = { type: "text"; text: string } | { type: "image_url"; image_url: { url: string } }
 
 async function askOpenRouter(content: Part[], model = AI_MODEL, maxTokens = 900): Promise<string> {
+  if (!AI_SCAN_ENABLED) throw new Error("AI scanning is switched off (AI_SCAN_ENABLED is not \"on\")")
   const response = await fetch("https://openrouter.ai/api/v1/chat/completions", {
     method: "POST",
     signal: AbortSignal.timeout(AI_REQUEST_TIMEOUT_MS),
@@ -340,7 +346,7 @@ async function logScanError(prisma: PrismaClient, contentType: string, contentId
 
 /** Runs one scan; errors are logged, never thrown (a scan must never break posting). Returns the judgement or null. */
 async function scan(prisma: PrismaClient, contentType: string, contentId: string, subject: Subject, extra?: Record<string, unknown>) {
-  if (!process.env.OPENROUTER_API_KEY) return null
+  if (!AI_SCAN_ENABLED || !process.env.OPENROUTER_API_KEY) return null // switched off: skip quietly, nothing sent
   try {
     const j = await judgeContent(prisma, subject)
     await record(prisma, contentType, contentId, j, extra)

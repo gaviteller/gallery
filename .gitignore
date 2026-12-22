@@ -48,3 +48,5 @@ next-env.d.ts
 
 # Database backups — contain all user data, never commit
 /backups/
+
+/.next-localdb/

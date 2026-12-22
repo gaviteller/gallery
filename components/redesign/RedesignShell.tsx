@@ -227,11 +227,12 @@ function MobileBottomNav() {
   const profileHref = me ? `/@${me.username}` : "/"
   return (
     <nav className="mobile-bottom" aria-label="Mobile navigation">
-      <Link className={pathname === "/" ? "selected" : ""} href="/"><House size={20} />Home</Link>
-      <Link className={pathname.startsWith("/search") ? "selected" : ""} href="/search"><Search size={20} />Search</Link>
+      {/* Icons only (user, 2026-11-29); aria-label keeps the name for screen readers */}
+      <Link aria-label="Home" className={pathname === "/" ? "selected" : ""} href="/"><House size={24} /></Link>
+      <Link aria-label="Search" className={pathname.startsWith("/search") ? "selected" : ""} href="/search"><Search size={24} /></Link>
       <button className="mobile-create" onClick={() => openCreate()} aria-label="Create post"><Plus size={25} /></button>
-      <Link className={pathname.startsWith("/messages") ? "selected" : ""} href="/messages"><MessageCircle size={20} />Messages</Link>
-      <Link className={me && pathname.startsWith(`/@${me.username}`) ? "selected" : ""} href={profileHref}><User size={20} />Profile</Link>
+      <Link aria-label="Messages" className={pathname.startsWith("/messages") ? "selected" : ""} href="/messages"><MessageCircle size={24} /></Link>
+      <Link aria-label="Profile" className={me && pathname.startsWith(`/@${me.username}`) ? "selected" : ""} href={profileHref}><User size={24} /></Link>
     </nav>
   )
 }

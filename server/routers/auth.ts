@@ -86,7 +86,7 @@ export const authRouter = router({
 
       const passwordHash = await bcrypt.hash(input.password, PASSWORD_HASH_ROUNDS)
       await ctx.prisma.$transaction([
-        ctx.prisma.user.update({ where: { id: user.id }, data: { password: passwordHash } }),
+        ctx.prisma.user.update({ where: { id: user.id }, data: { password: passwordHash, failedLoginCount: 0, loginLockedUntil: null } }), // a reset also lifts any wrong-password pause
         ctx.prisma.verificationToken.delete({ where: { token: hashedToken } }),
       ])
 
