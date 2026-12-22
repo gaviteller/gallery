@@ -169,9 +169,16 @@ function SignUpPanel({ googleEnabled }: { googleEnabled: boolean }) {
     if (Object.keys(next).length) return
 
     setLoading(true)
-    const response = await fetch("/api/auth/signup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form) })
+    let response: Response
+    try {
+      response = await fetch("/api/auth/signup", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(form) })
+    } catch {
+      setServerError("We couldn’t reach Gallery. Check your connection and try again.")
+      setLoading(false)
+      return
+    }
     const body = await response.json().catch(() => ({}))
-    if (!response.ok) { setServerError(body.error ?? "We couldn’t create your account."); setLoading(false); return }
+    if (!response.ok) { setServerError(body.error ?? `We couldn’t create your account (error ${response.status}).`); setLoading(false); return }
     const result = await signIn("credentials", { email: form.email.trim(), password: form.password, redirect: false })
     if (result?.error) { router.push("/signin"); return }
     router.push("/onboarding")

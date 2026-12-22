@@ -28,6 +28,9 @@ const signupSchema = z.object({
 })
 
 export async function POST(request: Request) {
+  // TEMPORARY (2026-12-22, iPhone sign-up bug): note every attempt as it arrives, with the
+  // browser it came from, so we can see whether phone sign-ups reach the server. Remove once fixed.
+  await logError({ source: "server", message: "Sign-up attempt received (temporary trace)", stack: request.headers.get("user-agent"), path: "/api/auth/signup" })
   try {
     const parsed = signupSchema.safeParse(await request.json())
     if (!parsed.success) {
@@ -75,6 +78,7 @@ export async function POST(request: Request) {
     console.error("[signup] failed:", err)
     const error = err instanceof Error ? err : new Error(String(err))
     await logError({ source: "server", message: `Sign-up failed: ${error.message}`, stack: error.stack, path: "/api/auth/signup" })
-    return NextResponse.json({ error: "Something went wrong" }, { status: 500 })
+    // TEMPORARY: include the short reason so a screenshot tells us what broke.
+    return NextResponse.json({ error: `Something went wrong (${error.name}: ${error.message.slice(0, 160)})` }, { status: 500 })
   }
 }
