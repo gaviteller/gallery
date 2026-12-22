@@ -6,6 +6,8 @@ export function notificationText(n: NotificationLike): string {
   const type = n.type.split(":")[0]
   const labels: Record<string, string> = {
     follow: "started following you",
+    like: "liked your post",
+    comment: "commented on your post",
     dm: "sent you a message",
     commission_request: "sent you a commission request",
     commission_message: "sent you a message",
@@ -31,10 +33,12 @@ export function notificationText(n: NotificationLike): string {
   return labels[type ?? ""] ?? n.type
 }
 
-export function notificationLink(n: NotificationLike): string | null {
+/** Where tapping a notification goes. Likes and comments open the viewer's own post, so they need the viewer's username. */
+export function notificationLink(n: NotificationLike, viewerUsername?: string | null): string | null {
   if (!n.fromUser) return null
   if (n.type === "follow") return `/@${n.fromUser.username}`
   const [prefix, id] = n.type.split(":")
+  if (prefix === "like" || prefix === "comment") return viewerUsername && id ? `/@${viewerUsername}/${id}` : null
   if (prefix === "dm") return `/messages/${id}`
   if (id) return `/professional-dms/${id}`
   return null

@@ -36,15 +36,20 @@ async function notifyPostOwner(
   prisma: PrismaClient,
   postId: string,
   actorId: string,
-  buildMessage: (actorName: string) => { title: string; body: string; tag: string },
+  inbox: { type: "like" | "comment"; message?: string },
+  buildPush: (actorName: string) => { title: string; body: string; tag: string },
 ) {
   const [post, actor] = await Promise.all([
-    prisma.post.findUnique({ where: { id: postId }, select: { userId: true } }),
+    prisma.post.findUnique({ where: { id: postId }, select: { userId: true, user: { select: { username: true } } } }),
     prisma.user.findUnique({ where: { id: actorId }, select: { username: true, name: true } }),
   ])
   if (!post || post.userId === actorId) return
-  const message = buildMessage(actor?.name ?? actor?.username ?? "Someone")
-  sendPushToUser(prisma, post.userId, { ...message, url: `/` }).catch(() => {})
+  const type = `${inbox.type}:${postId}`
+  // One like notification per person per post, even if they unlike and like again.
+  if (inbox.type === "like") await prisma.notification.deleteMany({ where: { userId: post.userId, fromUserId: actorId, type } })
+  await prisma.notification.create({ data: { userId: post.userId, fromUserId: actorId, type, message: inbox.message ?? null } })
+  const push = buildPush(actor?.name ?? actor?.username ?? "Someone")
+  sendPushToUser(prisma, post.userId, { ...push, url: `/@${post.user.username}/${postId}` }).catch(() => {})
 }
 
 export const interactionRouter = router({
@@ -58,10 +63,13 @@ export const interactionRouter = router({
       await checkNotBanned(ctx.prisma, viewerId)
 
       const unliked = await ctx.prisma.like.deleteMany({ where: { userId: viewerId, postId: input.postId } })
-      if (unliked.count > 0) return { liked: false }
+      if (unliked.count > 0) {
+        await ctx.prisma.notification.deleteMany({ where: { fromUserId: viewerId, type: `like:${input.postId}` } })
+        return { liked: false }
+      }
 
       await ctx.prisma.like.create({ data: { userId: viewerId, postId: input.postId } })
-      await notifyPostOwner(ctx.prisma, input.postId, viewerId, (likerName) => ({
+      await notifyPostOwner(ctx.prisma, input.postId, viewerId, { type: "like" }, (likerName) => ({
         title: "New like",
         body: `${likerName} liked your post`,
         tag: `like-${input.postId}`,
@@ -158,7 +166,8 @@ export const interactionRouter = router({
       })
       const prismaForScan = ctx.prisma
       after(() => scanComment(prismaForScan, comment.id))
-      await notifyPostOwner(ctx.prisma, input.postId, viewerId, (commenterName) => ({
+      const preview = input.text.length > 80 ? `${input.text.slice(0, 80)}…` : input.text
+      await notifyPostOwner(ctx.prisma, input.postId, viewerId, { type: "comment", message: `commented: “${preview}”` }, (commenterName) => ({
         title: "New comment",
         body: `${commenterName}: ${input.text.slice(0, 80)}`,
         tag: `comment-${input.postId}`,

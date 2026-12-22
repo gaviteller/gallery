@@ -11,19 +11,20 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useSession } from "next-auth/react"
-import { Bell, Brush, CheckCheck, Circle, MessageCircle, Settings2, Sparkles, UserPlus } from "lucide-react"
+import { Bell, Brush, CheckCheck, Circle, Heart, MessageCircle, Settings2, Sparkles, UserPlus } from "lucide-react"
 import { trpc } from "@/components/providers"
 import RedesignShell, { GallerySidebar, Avatar } from "@/components/redesign/RedesignShell"
 import { timeAgo } from "@/components/redesign/FeedParts"
 import { notificationLink, notificationText } from "@/lib/notification-text"
 
-const FILTERS = ["All", "Unread", "Follows", "Messages", "Commissions", "Gallery"] as const
+const FILTERS = ["All", "Unread", "Likes", "Follows", "Messages", "Commissions", "Gallery"] as const
 type Filter = typeof FILTERS[number]
 type Kind = Exclude<Filter, "All" | "Unread">
-const ICONS = { Follows: UserPlus, Messages: MessageCircle, Commissions: Brush, Gallery: Sparkles }
+const ICONS = { Likes: Heart, Follows: UserPlus, Messages: MessageCircle, Commissions: Brush, Gallery: Sparkles }
 
 function kindOf(type: string): Kind {
   const prefix = type.split(":")[0]
+  if (prefix === "like" || prefix === "comment") return "Likes"
   if (prefix === "follow") return "Follows"
   if (prefix === "dm" || prefix === "commission_message") return "Messages"
   if (prefix.startsWith("commission")) return "Commissions"
@@ -35,7 +36,7 @@ export default function NotificationsPage() {
 }
 
 function Inbox() {
-  const { status } = useSession()
+  const { data: session, status } = useSession()
   const router = useRouter()
   const utils = trpc.useUtils()
   const [filter, setFilter] = useState<Filter>("All")
@@ -106,7 +107,7 @@ function Inbox() {
                 {items.map((n) => {
                   const kind = kindOf(n.type)
                   const Icon = ICONS[kind]
-                  const link = notificationLink(n)
+                  const link = notificationLink(n, session?.user?.username)
                   const name = n.fromUser ? (n.fromUser.name ?? `@${n.fromUser.username}`) : "Gallery"
                   const open = () => { if (!n.read) setRead.mutate({ id: n.id, read: true }); if (link) router.push(link) }
                   return (

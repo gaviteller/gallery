@@ -25,6 +25,7 @@ function Icon({ type }: { type: NavIcon }) {
 /** Dropdown list of the viewer's notifications. Opening it marks them all read. */
 export function NotificationPanel({ onClose }: { onClose: () => void }) {
   const { data: notifications } = trpc.notification.getAll.useQuery()
+  const { data: session } = useSession()
   const markAllRead = trpc.notification.markAllRead.useMutation()
   const utils = trpc.useUtils()
   const router = useRouter()
@@ -40,7 +41,7 @@ export function NotificationPanel({ onClose }: { onClose: () => void }) {
       <div className="gallery-shell-notification-head"><strong>Notifications</strong><button onClick={onClose}>×</button></div>
       <div className="gallery-shell-notification-list">
         {!notifications?.length ? <p>No notifications yet</p> : notifications.map(n => {
-          const link = linkFor(n)
+          const link = linkFor(n, session?.user?.username)
           return (
             <button key={n.id} className={!n.read ? "is-unread" : ""} onClick={() => { onClose(); if (link) router.push(link) }}>
               {n.fromUser ? <Avatar src={n.fromUser.image} name={n.fromUser.name} username={n.fromUser.username} size={34} /> : <span className="gallery-system-avatar">G</span>}
