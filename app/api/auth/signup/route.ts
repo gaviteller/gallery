@@ -14,6 +14,7 @@ import { prisma } from "@/lib/prisma"
 import { runBanEvasionCheck } from "@/lib/auth"
 import { isAtLeast13 } from "@/lib/age"
 import { sendWelcomeEmail } from "@/lib/email"
+import { logError } from "@/lib/error-log"
 
 const MIN_PASSWORD_LENGTH = 8
 const PASSWORD_HASH_ROUNDS = 12
@@ -69,7 +70,11 @@ export async function POST(request: Request) {
     }
 
     return NextResponse.json({ success: true })
-  } catch {
+  } catch (err) {
+    // Record the real cause for admin → Errors; the person only sees a general message.
+    console.error("[signup] failed:", err)
+    const error = err instanceof Error ? err : new Error(String(err))
+    await logError({ source: "server", message: `Sign-up failed: ${error.message}`, stack: error.stack, path: "/api/auth/signup" })
     return NextResponse.json({ error: "Something went wrong" }, { status: 500 })
   }
 }
