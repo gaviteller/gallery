@@ -1,5 +1,6 @@
 "use client"
 
+import ErrorReporter from "@/components/ErrorReporter"
 import { SessionProvider } from "next-auth/react"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { httpBatchLink } from "@trpc/client"
@@ -38,6 +39,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
     <SessionProvider>
       <trpc.Provider client={trpcClient} queryClient={queryClient}>
         <QueryClientProvider client={queryClient}>
+          <ErrorReporter />
           <CartProvider>{children}</CartProvider>
         </QueryClientProvider>
       </trpc.Provider>

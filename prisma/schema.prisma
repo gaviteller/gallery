@@ -710,3 +710,21 @@ model ImageBlob {
   data      Bytes
   createdAt DateTime @default(now())
 }
+
+/// A crash or unexpected error, saved so the team can see it in admin → Errors.
+/// Our own simple stand-in for an error-tracking service (no outside account needed).
+/// Repeats of the same error on the same page within a day bump `count` instead of adding rows.
+model ErrorLog {
+  id        String    @id @default(cuid())
+  createdAt DateTime  @default(now())
+  lastSeen  DateTime  @default(now())
+  count     Int       @default(1)
+  source    String    // "server" | "browser"
+  message   String
+  stack     String?
+  path      String?   // page or API path where it happened
+  userId    String?   // signed-in person, if any
+  resolved  Boolean   @default(false)
+
+  @@index([lastSeen])
+}
