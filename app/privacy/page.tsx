@@ -126,7 +126,7 @@ export default function PrivacyPage() {
           <p style={bodyStyle}>Account data, IP addresses, and activity patterns are used to detect fraud, ban evasion, and other abusive behaviour.</p>
 
           <p style={{ ...bodyStyle, fontWeight: 500, color: "var(--text)", marginBottom: 4, marginTop: 12 }}>Advertising</p>
-          <p style={bodyStyle}>Gallery shows targeted ads based on the art styles you browse and your approximate location. We do not use sensitive personal information — such as religion, health, or politics — for ad targeting.</p>
+          <p style={bodyStyle}>Everyone sees the same ads on Gallery. We do not choose ads based on who you are, what you browse, or where you are.</p>
         </div>
 
         {/* 4. We do not sell your data */}

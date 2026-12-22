@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest"
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
 import { createCallerFactory } from "@/lib/trpc"
 import { appRouter } from "@/server/routers/_app"
 
@@ -13,9 +13,11 @@ const db = {
   post: { findUnique: vi.fn() },
   like: { deleteMany: vi.fn(), create: vi.fn() },
   commentLike: { deleteMany: vi.fn(), create: vi.fn() },
-  comment: { create: vi.fn(), deleteMany: vi.fn() },
-  block: { deleteMany: vi.fn(), create: vi.fn(), findUnique: vi.fn() },
-  follow: { deleteMany: vi.fn() },
+  comment: { create: vi.fn(), deleteMany: vi.fn(), findUnique: vi.fn() },
+  block: { deleteMany: vi.fn(), create: vi.fn(), findUnique: vi.fn(), findFirst: vi.fn() },
+  follow: { deleteMany: vi.fn(), upsert: vi.fn() },
+  conversation: { findUnique: vi.fn(), update: vi.fn() },
+  directMessage: { create: vi.fn() },
   notification: { deleteMany: vi.fn(), create: vi.fn() },
   $transaction: vi.fn(async (ops: unknown[]) => ops),
 }
@@ -79,5 +81,42 @@ describe("block.toggle", () => {
   it("refuses to block yourself", async () => {
     db.user.findFirst.mockResolvedValue({ id: "me" })
     await expect(asViewer().block.toggle({ username: "me" })).rejects.toThrow("You cannot block yourself.")
+  })
+})
+
+describe("people who blocked each other", () => {
+  beforeEach(() => {
+    db.block.findFirst.mockResolvedValue({ id: "b1" })
+    db.like.deleteMany.mockResolvedValue({ count: 0 })
+    db.commentLike.deleteMany.mockResolvedValue({ count: 0 })
+    db.post.findUnique.mockResolvedValue({ userId: "them", user: { username: "them" } })
+    db.comment.findUnique.mockResolvedValue({ userId: "them" })
+  })
+  afterEach(() => { db.block.findFirst.mockResolvedValue(null) })
+
+  it("can't like, comment, or like each other's comments", async () => {
+    await expect(asViewer().interaction.toggleLike({ postId: "p1" })).rejects.toThrow("can’t like this post")
+    await expect(asViewer().interaction.addComment({ postId: "p1", text: "hi" })).rejects.toThrow("can’t comment")
+    await expect(asViewer().interaction.toggleCommentLike({ commentId: "c1" })).rejects.toThrow("can’t like this comment")
+    expect(db.like.create).not.toHaveBeenCalled()
+    expect(db.comment.create).not.toHaveBeenCalled()
+    expect(db.commentLike.create).not.toHaveBeenCalled()
+  })
+
+  it("can still take back a like left before the block", async () => {
+    db.like.deleteMany.mockResolvedValue({ count: 1 })
+    expect(await asViewer().interaction.toggleLike({ postId: "p1" })).toEqual({ liked: false })
+  })
+
+  it("can't follow each other", async () => {
+    db.user.findUnique.mockResolvedValue({ id: "them" })
+    await expect(asViewer().follow.follow({ username: "them" })).rejects.toThrow("can’t follow")
+    expect(db.follow.upsert).not.toHaveBeenCalled()
+  })
+
+  it("can't send messages in a conversation they already had", async () => {
+    db.conversation.findUnique.mockResolvedValue({ participantA: "me", participantB: "them", lastReadAtA: null, lastReadAtB: null })
+    await expect(asViewer().dm.send({ conversationId: "conv", text: "hi" })).rejects.toThrow("can’t message")
+    expect(db.directMessage.create).not.toHaveBeenCalled()
   })
 })

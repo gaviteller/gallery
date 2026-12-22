@@ -3,7 +3,7 @@
  * EXPLORE (/search) — Codex redesign, real data. Styling: app/redesign/explore.css (generated).
  *
  * No search: Rising Stars + "Highlights" and "For You" grids (discovery.forYou).
- * With ?q= (header search, a tag, or a category chip): matching artists + posts (search.*).
+ * With ?q= (header search, a tag, or a category chip): matching artists + posts + shop items (search.*).
  * Posts have no category field, so a category chip simply searches for that style.
  */
 import "../redesign/explore.css"
@@ -104,11 +104,44 @@ function Discover() {
 function SearchResults({ query, sort }: { query: string; sort: SortOrder }) {
   const { data: artists } = trpc.search.artists.useQuery({ query: query.replace(/^#/, ""), limit: 12 })
   const { data: posts, isLoading } = trpc.search.posts.useQuery({ query: query.replace(/^#/, ""), limit: 40, sort })
+  const { data: shopItems } = trpc.search.shop.useQuery({ query: query.replace(/^#/, ""), limit: 12 })
   return (
     <>
       {!!artists?.items.length && <ArtistRow title="Artists" artists={artists.items} />}
       <ArtworkGrid title="Artwork" subtitle={posts ? `${posts.total} result${posts.total === 1 ? "" : "s"}` : undefined} artworks={posts?.items ?? []} loading={isLoading} />
+      {!!shopItems?.items.length && <ShopGrid items={shopItems.items} total={shopItems.total} />}
     </>
+  )
+}
+
+/** Shop listings that match the search, using the same cards as artwork results. */
+function ShopGrid({ items, total }: { items: { id: string; image: string; title: string; price: number; user: { username: string | null } }[]; total: number }) {
+  return (
+    <section className="explore-section">
+      <div className="section-heading grid-heading">
+        <div><h2>Shop</h2><p>{total} item{total === 1 ? "" : "s"}</p></div>
+      </div>
+      <div className="art-grid">
+        {items.map((item) => {
+          const href = `/@${item.user.username}/shop/${item.id}`
+          return (
+            <article className="art-card" key={item.id}>
+              <Link className="art-card-image" href={href} aria-label={`View ${item.title}`}>
+                <ProtectedArtwork src={item.image} alt={item.title} />
+                <span className="image-view">View item ↗</span>
+              </Link>
+              <div className="art-card-body">
+                <Link className="art-title" href={href}>{item.title}</Link>
+                <div className="art-artist-row">
+                  <Link className="art-artist" href={`/@${item.user.username}`}><span>@{item.user.username}</span></Link>
+                </div>
+                <div className="art-stats"><Link href={href}>${item.price.toFixed(2)}</Link></div>
+              </div>
+            </article>
+          )
+        })}
+      </div>
+    </section>
   )
 }
 

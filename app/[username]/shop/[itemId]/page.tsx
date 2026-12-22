@@ -5,6 +5,7 @@ import { trpc } from "@/components/providers"
 import { useSession } from "next-auth/react"
 import Link from "next/link"
 import { useCart } from "@/lib/cart"
+import { PAYMENTS_LIVE, PAYMENTS_SOON } from "@/lib/payments"
 
 export default function ShopItemPage({
   params,
@@ -24,9 +25,7 @@ export default function ShopItemPage({
       window.location.href = url
     },
     onError: (err) => {
-      setCheckoutError(err.message.includes("STRIPE") || err.message.includes("not set")
-        ? "Payments are not yet available — check back soon."
-        : err.message)
+      setCheckoutError(err.message)
     },
   })
 
@@ -175,11 +174,11 @@ export default function ShopItemPage({
               </button>
               <button
                 onClick={() => checkout.mutate({ itemId: item.id })}
-                disabled={checkout.isPending}
+                disabled={!PAYMENTS_LIVE || checkout.isPending}
                 className="flex-1 py-3 rounded-xl text-sm font-semibold text-white disabled:opacity-50"
                 style={{ background: "linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5)" }}
               >
-                {checkout.isPending ? "Loading…" : "Buy Now"}
+                {!PAYMENTS_LIVE ? PAYMENTS_SOON : checkout.isPending ? "Loading…" : "Buy Now"}
               </button>
             </div>
           )}

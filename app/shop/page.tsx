@@ -13,6 +13,7 @@ import AdCard, { useAds } from "@/components/redesign/AdCard"
 import { ShoppingBag, X, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Star, Plus, Trash2 } from "lucide-react"
 import { trpc } from "@/components/providers"
 import { useCart } from "@/lib/cart"
+import { PAYMENTS_LIVE, PAYMENTS_SOON } from "@/lib/payments"
 import ProtectedArtwork from "@/components/ProtectedArtwork"
 import RedesignShell, { GallerySidebar, Avatar, useShell } from "@/components/redesign/RedesignShell"
 import { timeAgo } from "@/components/redesign/FeedParts"
@@ -259,7 +260,7 @@ function CartContent({ onBrowse }: { onBrowse: () => void }) {
         <div className="cart-summary">
           <div><span>Total</span><strong>{money(total)}</strong></div>
           {checkout.error && <p className="gx-error">{checkout.error.message}</p>}
-          <button className="gradient-button" disabled={checkout.isPending} onClick={() => checkout.mutate({ items: items.map((item) => ({ id: item.id })) })}>{checkout.isPending ? "Opening checkout…" : <>Continue to checkout<ArrowRight size={16} /></>}</button>
+          <button className="gradient-button" disabled={!PAYMENTS_LIVE || checkout.isPending} onClick={() => checkout.mutate({ items: items.map((item) => ({ id: item.id })) })}>{!PAYMENTS_LIVE ? PAYMENTS_SOON : checkout.isPending ? "Opening checkout…" : <>Continue to checkout<ArrowRight size={16} /></>}</button>
           <button className="keep-browsing" onClick={onBrowse}>Keep exploring the shop</button>
         </div>
       </> : (

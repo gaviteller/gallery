@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest"
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest"
 import { createCallerFactory } from "@/lib/trpc"
 import { appRouter } from "@/server/routers/_app"
 
@@ -7,6 +7,9 @@ vi.mock("next/server", async (orig) => ({ ...(await orig<typeof import("next/ser
 vi.mock("@/lib/ai-scan", () => ({ scanShopItem: vi.fn().mockResolvedValue(undefined), scanPost: vi.fn(), scanComment: vi.fn(), scanAvatar: vi.fn() }))
 const checkoutCreate = vi.fn().mockResolvedValue({ url: "https://checkout.stripe.test/x" })
 vi.mock("@/lib/stripe", () => ({ stripe: { checkout: { sessions: { create: (...args: unknown[]) => checkoutCreate(...args) } } } }))
+// Payments are switched off on the real site; tests flip this to check both sides.
+const payments = vi.hoisted(() => ({ live: true }))
+vi.mock("@/lib/payments", () => ({ get PAYMENTS_LIVE() { return payments.live }, PAYMENTS_SOON: "Payments coming soon" }))
 import { scanShopItem } from "@/lib/ai-scan"
 
 const createCaller = createCallerFactory(appRouter)
@@ -67,5 +70,18 @@ describe("checkout product images", () => {
     })
     await asViewer("buyer").shop.createCheckout({ itemId: "i1" })
     expect(checkoutCreate.mock.calls[0][0].line_items[0].price_data.product_data.images).toBeUndefined()
+  })
+})
+
+describe("while payments are switched off", () => {
+  beforeEach(() => { payments.live = false })
+  afterEach(() => { payments.live = true })
+
+  it("refuses every way of paying, including marking a commission as paid", async () => {
+    await expect(asViewer("buyer").shop.createCheckout({ itemId: "i1" })).rejects.toThrow("Payments coming soon")
+    await expect(asViewer("buyer").shop.createCartCheckout({ items: [{ id: "i1" }] })).rejects.toThrow("Payments coming soon")
+    await expect(asViewer("seller").shop.createConnectLink()).rejects.toThrow("Payments coming soon")
+    await expect(asViewer("buyer").commission.confirmPayment({ id: "c1" })).rejects.toThrow("Payments coming soon")
+    expect(checkoutCreate).not.toHaveBeenCalled()
   })
 })

@@ -229,7 +229,7 @@ function SettingsView() {
               <h2>{section}</h2>
               {section === "Notifications" && <NotificationSettings />}
               {section === "Appearance" && <AppearanceSettings />}
-              {section === "Privacy" && <PrivacySettings showRealName={!!user.showRealName} adOptOut={!!user.adTargetingOptOut} />}
+              {section === "Privacy" && <PrivacySettings showRealName={!!user.showRealName} />}
               {section === "Account" && <AccountSettings email={user.email} sellingEnabled={!!user.sellingEnabled} />}
             </div>
           )}
@@ -357,11 +357,10 @@ function NotificationSettings() {
   )
 }
 
-function PrivacySettings({ showRealName, adOptOut }: { showRealName: boolean; adOptOut: boolean }) {
+function PrivacySettings({ showRealName }: { showRealName: boolean }) {
   const utils = trpc.useUtils()
   const refresh = () => utils.user.me.invalidate()
   const setRealName = trpc.user.updateShowRealName.useMutation({ onSuccess: refresh })
-  const setAdOptOut = trpc.user.updateAdTargetingOptOut.useMutation({ onSuccess: refresh })
   const { data: blocked = [], refetch } = trpc.block.getMyBlocked.useQuery()
   const unblock = trpc.block.toggle.useMutation({ onSuccess: () => refetch() })
 
@@ -369,8 +368,6 @@ function PrivacySettings({ showRealName, adOptOut }: { showRealName: boolean; ad
     <div className="settings-toggles">
       <Toggle label="Show real name" description="Show your display name on your public profile." checked={showRealName} disabled={setRealName.isPending}
         onChange={(on) => setRealName.mutate({ showRealName: on })} />
-      <Toggle label="Location-based ad targeting" description="Turn off to stop ads chosen by your location." checked={!adOptOut} disabled={setAdOptOut.isPending}
-        onChange={(on) => setAdOptOut.mutate({ optOut: !on })} />
       <h3 className="settings-subheading">Blocked accounts</h3>
       {!blocked.length && <p className="settings-note">You haven&apos;t blocked anyone.</p>}
       {blocked.map((u) => (

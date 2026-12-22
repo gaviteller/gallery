@@ -51,7 +51,6 @@ const OWN_ACCOUNT_FIELDS = {
   email: true,
   emailVerified: true,
   onboardingComplete: true,
-  adTargetingOptOut: true,
   bannedUntil: true,
   banReason: true,
   commissionFeatureDisabled: true,
@@ -312,17 +311,6 @@ export const userRouter = router({
         where: { id: ctx.session.user.id },
         data: { showRealName: input.showRealName },
         select: { id: true, showRealName: true },
-      })
-    }),
-
-  /** Settings toggle: opt out of location-based ad targeting. */
-  updateAdTargetingOptOut: protectedProcedure
-    .input(z.object({ optOut: z.boolean() }))
-    .mutation(async ({ ctx, input }) => {
-      return ctx.prisma.user.update({
-        where: { id: ctx.session.user.id },
-        data: { adTargetingOptOut: input.optOut },
-        select: { id: true, adTargetingOptOut: true },
       })
     }),
 

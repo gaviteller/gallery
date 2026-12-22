@@ -16,6 +16,7 @@ import { TRPCError } from "@trpc/server"
 import type { PrismaClient } from "@prisma/client"
 import { sendPushToUser } from "@/lib/sendPush"
 import { checkNotBanned } from "@/server/lib/ban"
+import { refuseIfBlocked } from "@/server/lib/blocks"
 
 const PUSH_PREVIEW_MAX_CHARS = 80
 
@@ -60,16 +61,7 @@ export const dmRouter = router({
       const otherUserId = input.otherUserId
       if (viewerId === otherUserId) throw new TRPCError({ code: "BAD_REQUEST", message: "Cannot DM yourself" })
 
-      const block = await ctx.prisma.block.findFirst({
-        where: {
-          OR: [
-            { blockerId: viewerId, blockedId: otherUserId },
-            { blockerId: otherUserId, blockedId: viewerId },
-          ],
-        },
-        select: { id: true },
-      })
-      if (block) throw new TRPCError({ code: "FORBIDDEN", message: "Cannot message this user." })
+      await refuseIfBlocked(ctx.prisma, viewerId, otherUserId, "Cannot message this user.")
 
       // Fixed ordering so each pair maps to exactly one conversation row.
       const [participantA, participantB] = viewerId < otherUserId ? [viewerId, otherUserId] : [otherUserId, viewerId]
@@ -170,6 +162,8 @@ export const dmRouter = router({
       const viewerId = ctx.session.user.id
       await checkNotBanned(ctx.prisma, viewerId)
       const { viewerIsA, otherUserId } = await getConversationForParticipant(ctx.prisma, input.conversationId, viewerId)
+      // An old conversation stays readable after a block, but nobody can add to it.
+      await refuseIfBlocked(ctx.prisma, viewerId, otherUserId, "You can’t message this person.")
 
       const [message] = await ctx.prisma.$transaction([
         ctx.prisma.directMessage.create({

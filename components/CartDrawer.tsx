@@ -3,6 +3,7 @@
 import { useCart } from "@/lib/cart"
 import { trpc } from "@/components/providers"
 import Link from "next/link"
+import { PAYMENTS_LIVE, PAYMENTS_SOON } from "@/lib/payments"
 
 export default function CartDrawer({ onClose }: { onClose: () => void }) {
   const { items, total, dispatch } = useCart()
@@ -123,11 +124,11 @@ export default function CartDrawer({ onClose }: { onClose: () => void }) {
                   items: items.map(i => ({ id: i.id })),
                 })
               }
-              disabled={checkout.isPending || items.length === 0}
+              disabled={!PAYMENTS_LIVE || checkout.isPending || items.length === 0}
               className="w-full py-3 rounded-xl text-sm font-semibold text-white disabled:opacity-50"
               style={{ background: "linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5)" }}
             >
-              {checkout.isPending ? "Loading…" : `Checkout · $${total.toFixed(2)}`}
+              {!PAYMENTS_LIVE ? PAYMENTS_SOON : checkout.isPending ? "Loading…" : `Checkout · $${total.toFixed(2)}`}
             </button>
             <button
               onClick={() => dispatch({ type: "clear" })}

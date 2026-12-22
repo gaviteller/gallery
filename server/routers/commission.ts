@@ -27,6 +27,7 @@ import { Prisma, type PrismaClient } from "@prisma/client"
 import { computeTier } from "@/server/lib/trustScore"
 import { sendPushToUser } from "@/lib/sendPush"
 import { checkNotBanned } from "@/server/lib/ban"
+import { PAYMENTS_LIVE, PAYMENTS_SOON } from "@/lib/payments"
 import { applyAutomaticBan } from "@/server/lib/autoBan"
 import { getBlockedUserIds, excludeIds } from "@/server/lib/blocks"
 import { scanPost, scanCommissionRequest } from "@/lib/ai-scan"
@@ -575,6 +576,8 @@ export const commissionRouter = router({
   confirmPayment: protectedProcedure
     .input(z.object({ id: z.string() }))
     .mutation(async ({ ctx, input }) => {
+      // Without this, an artist would be told they were paid when no money moved.
+      if (!PAYMENTS_LIVE) throw new TRPCError({ code: "PRECONDITION_FAILED", message: PAYMENTS_SOON })
       const commission = await findCommission(ctx.prisma, input.id)
       if (!commission) throw new TRPCError({ code: "NOT_FOUND" })
       if (commission.buyerId !== ctx.session.user.id) throw new TRPCError({ code: "FORBIDDEN" })

@@ -375,17 +375,16 @@ export default function TermsContent() {
             "Gallery never uses your artwork to train AI models that generate new art.",
             "Gallery never sells your personal data to third parties.",
           ]} />
-          <p className="mt-2">Your participation in the recommendation system is a core part of how Gallery works and cannot be opted out of. You may opt out of location-based advertising targeting at any time from your account Settings.</p>
+          <p className="mt-2">Your participation in the recommendation system is a core part of how Gallery works and cannot be opted out of.</p>
         </Sub>
         <Sub title="8.3 Third Party Services">
           Gallery uses third-party services for payments, real-time messaging, and file storage. These services may process certain user data as necessary to provide their functions. Gallery does not sell data to these services. All third-party providers are contractually bound to handle your data in accordance with applicable privacy laws.
         </Sub>
         <Sub title="8.4 Cookies">
-          <p className="mb-2">Gallery uses four types of cookies:</p>
+          <p className="mb-2">Gallery uses three types of cookies:</p>
           <BulletList items={[
             "Essential cookies: required for the platform to function. Cannot be opted out of.",
             "Analytics cookies: help Gallery understand how users interact with the platform.",
-            "Advertising cookies: support targeted ad delivery.",
             "Preference cookies: remember your settings and personalisation choices.",
           ]} />
           <p className="mt-2">EU users will be presented with a cookie consent banner for non-essential cookies. All users may manage cookie preferences from their account Settings.</p>
@@ -524,10 +523,10 @@ export default function TermsContent() {
       <section id="section-13">
         <SectionTitle n="13" title="Advertising" />
         <Sub title="13.1 How Advertising Works on Gallery">
-          Gallery displays targeted advertisements to all users. Ads are targeted based on art-related data only — including art styles you browse, mediums you engage with, and location. Gallery does not use sensitive personal categories such as religion, politics, health, or ethnicity for ad targeting.
+          Gallery shows ads to all users. Everyone sees the same ads: they are not chosen based on who you are, what you browse, or where you are.
         </Sub>
-        <Sub title="13.2 Ad Targeting & Opt Out">
-          You may opt out of location-based advertising targeting at any time from your account Settings. Opting out of location targeting does not remove all ads — you will still see ads targeted by art preferences.
+        <Sub title="13.2 Changes to How Ads Work">
+          If Gallery ever starts choosing ads based on your activity or location, we will update these Terms and add a way to opt out in your account Settings first.
         </Sub>
         <Sub title="13.3 Minors & Advertising">
           Users under the age of 13 will not be shown targeted advertisements. Users under 16 in the European Union will be shown generic, non-targeted advertisements only.

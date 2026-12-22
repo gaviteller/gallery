@@ -6,8 +6,8 @@
  *   spotlight    → established artists (joined > 90 days ago) with the biggest following
  *   forYou       → "You Might Like" post grid, excluding people the viewer already follows
  *
- * Every list hides blocked users. Artist scores get a small boost or penalty
- * from how many of their posts the AI moderation marked SAFE.
+ * Every list hides blocked users. AI moderation results are never used here: the AI only
+ * informs the team, it does not decide who gets seen.
  */
 import { z } from "zod"
 import { router, publicProcedure } from "@/lib/trpc"
@@ -30,7 +30,7 @@ type ScoredCandidate = {
   commissionStatus: CommissionStatus
   createdAt: Date
   _count: { followers: number }
-  posts: { _count: { likes: number }; aiVerdict: string | null; createdAt: Date }[]
+  posts: { _count: { likes: number }; createdAt: Date }[]
   artistCommissions: { buyerRating: number | null }[]
 }
 
@@ -44,37 +44,24 @@ function totalLikes(posts: { _count: { likes: number } }[]): number {
   return posts.reduce((sum, post) => sum + post._count.likes, 0)
 }
 
-/** 0–1: share of AI-scanned posts marked SAFE. Artists with no scanned posts count as neutral (0.5). */
-function contentQuality(posts: { aiVerdict: string | null }[]): number {
-  const scannedPosts = posts.filter((post) => post.aiVerdict !== null)
-  if (scannedPosts.length === 0) return 0.5
-  return scannedPosts.filter((post) => post.aiVerdict === "SAFE").length / scannedPosts.length
-}
-
-/** Multiplier from content quality: 0.8× (everything flagged) up to 1.1× (everything safe). */
-function qualityMultiplier(posts: { aiVerdict: string | null }[]): number {
-  return 0.8 + contentQuality(posts) * 0.3
-}
-
 /** Rising Star score: followers and likes gained per day since joining, plus rating. */
 function scoreRisingStar(artist: ScoredCandidate): number {
   const accountAgeDays = Math.max(1, (Date.now() - artist.createdAt.getTime()) / 86_400_000)
   const followersPerDay = artist._count.followers / accountAgeDays
   const likesPerDay = totalLikes(artist.posts) / accountAgeDays
   const ratingScore = avgRating(artist.artistCommissions) / 5
-  const baseScore = followersPerDay * 0.4 + likesPerDay * 0.35 + ratingScore * 0.25
-  return baseScore * qualityMultiplier(artist.posts)
+  return followersPerDay * 0.4 + likesPerDay * 0.35 + ratingScore * 0.25
 }
 
 /** Spotlight score: total followers, completed commissions, likes and rating. */
 function scoreSpotlight(artist: ScoredCandidate): number {
   const completedCommissions = artist.artistCommissions.length
-  const baseScore =
+  return (
     artist._count.followers * 0.4 +
     completedCommissions * 10 * 0.3 +
     totalLikes(artist.posts) * 0.15 +
     (avgRating(artist.artistCommissions) / 5) * 100 * 0.15
-  return baseScore * qualityMultiplier(artist.posts)
+  )
 }
 
 /** The small artist object the UI cards need. */
@@ -101,7 +88,7 @@ const CANDIDATE_SELECT = {
   _count: { select: { followers: true } },
   posts: {
     where: { status: "PUBLISHED" as const },
-    select: { _count: { select: { likes: true } }, aiVerdict: true, createdAt: true },
+    select: { _count: { select: { likes: true } }, createdAt: true },
   },
   artistCommissions: {
     where: { status: "COMPLETE" as const, buyerRating: { not: null } },
@@ -225,7 +212,7 @@ export const discoveryRouter = router({
   /**
    * "You Might Like": recent posts from people the viewer doesn't follow,
    * ranked by likes per hour (recent posts with fast engagement win).
-   * Excludes the viewer, blocked users, banned users and AI-flagged EXPLICIT posts.
+   * Excludes the viewer, blocked users and banned users.
    */
   forYou: publicProcedure
     .input(z.object({
@@ -252,7 +239,6 @@ export const discoveryRouter = router({
           status: "PUBLISHED",
           user: { username: { not: null }, bannedUntil: null },
           ...(excludedAuthorIds.length > 0 ? { userId: { notIn: excludedAuthorIds } } : {}),
-          aiVerdict: { not: "EXPLICIT" },
         },
         select: {
           id: true,

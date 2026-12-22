@@ -7,6 +7,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { useCart } from "@/lib/cart"
 import CartDrawer from "@/components/CartDrawer"
+import { PAYMENTS_LIVE, PAYMENTS_SOON } from "@/lib/payments"
 
 function ConnectBanner() {
   const utils = trpc.useUtils()
@@ -138,7 +139,7 @@ export default function ArtistShopPage({
           </div>
         </div>
 
-        {isOwner && connectStatus && !connectStatus.connected && (
+        {PAYMENTS_LIVE && isOwner && connectStatus && !connectStatus.connected && (
           <ConnectBanner />
         )}
 

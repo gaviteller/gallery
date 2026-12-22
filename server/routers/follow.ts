@@ -9,6 +9,7 @@ import { router, protectedProcedure, publicProcedure } from "@/lib/trpc"
 import { TRPCError } from "@trpc/server"
 import type { PrismaClient } from "@prisma/client"
 import { sendPushToUser } from "@/lib/sendPush"
+import { refuseIfBlocked } from "@/server/lib/blocks"
 
 /** Exact-match username → user id, or throws NOT_FOUND. */
 async function getUserIdByExactUsername(prisma: PrismaClient, username: string): Promise<string> {
@@ -28,6 +29,7 @@ export const followRouter = router({
       const followerId = ctx.session.user.id
       const targetId = await getUserIdByExactUsername(ctx.prisma, input.username)
       if (targetId === followerId) throw new TRPCError({ code: "BAD_REQUEST", message: "Cannot follow yourself." })
+      await refuseIfBlocked(ctx.prisma, followerId, targetId, "You can’t follow this person.")
 
       await ctx.prisma.follow.upsert({
         where: { followerId_followingId: { followerId, followingId: targetId } },

@@ -7,8 +7,10 @@
  */
 import { z } from "zod"
 import { after } from "next/server"
+import { TRPCError } from "@trpc/server"
 import { router, protectedProcedure, publicProcedure } from "@/lib/trpc"
 import { checkNotBanned } from "@/server/lib/ban"
+import { refuseIfBlocked } from "@/server/lib/blocks"
 import { scanComment } from "@/lib/ai-scan"
 import { sendPushToUser } from "@/lib/sendPush"
 import type { PrismaClient } from "@prisma/client"
@@ -26,6 +28,20 @@ const commentSelect = {
 /** Ids of every comment and reply in a thread, for looking up the viewer's likes in one query. */
 function getAllCommentIds(comments: { id: string; replies?: { id: string }[] }[]): string[] {
   return comments.flatMap((comment) => [comment.id, ...(comment.replies?.map((reply) => reply.id) ?? [])])
+}
+
+/** Refuses the action if the viewer and the post's owner have blocked each other (either way). */
+async function refuseIfBlockedByPostOwner(prisma: PrismaClient, postId: string, viewerId: string, message: string) {
+  const post = await prisma.post.findUnique({ where: { id: postId }, select: { userId: true } })
+  if (!post) throw new TRPCError({ code: "NOT_FOUND" })
+  await refuseIfBlocked(prisma, viewerId, post.userId, message)
+}
+
+/** Same check against whoever wrote a comment. */
+async function refuseIfBlockedByCommentAuthor(prisma: PrismaClient, commentId: string, viewerId: string, message: string) {
+  const comment = await prisma.comment.findUnique({ where: { id: commentId }, select: { userId: true } })
+  if (!comment) throw new TRPCError({ code: "NOT_FOUND" })
+  await refuseIfBlocked(prisma, viewerId, comment.userId, message)
 }
 
 /**
@@ -68,6 +84,7 @@ export const interactionRouter = router({
         return { liked: false }
       }
 
+      await refuseIfBlockedByPostOwner(ctx.prisma, input.postId, viewerId, "You can’t like this post.")
       await ctx.prisma.like.create({ data: { userId: viewerId, postId: input.postId } })
       await notifyPostOwner(ctx.prisma, input.postId, viewerId, { type: "like" }, (likerName) => ({
         title: "New like",
@@ -140,6 +157,7 @@ export const interactionRouter = router({
       const unliked = await ctx.prisma.commentLike.deleteMany({ where: { userId: viewerId, commentId: input.commentId } })
       if (unliked.count > 0) return { liked: false }
 
+      await refuseIfBlockedByCommentAuthor(ctx.prisma, input.commentId, viewerId, "You can’t like this comment.")
       await ctx.prisma.commentLike.create({ data: { userId: viewerId, commentId: input.commentId } })
       return { liked: true }
     }),
@@ -155,6 +173,8 @@ export const interactionRouter = router({
     .mutation(async ({ ctx, input }) => {
       const viewerId = ctx.session.user.id
       await checkNotBanned(ctx.prisma, viewerId)
+      await refuseIfBlockedByPostOwner(ctx.prisma, input.postId, viewerId, "You can’t comment on this post.")
+      if (input.parentId) await refuseIfBlockedByCommentAuthor(ctx.prisma, input.parentId, viewerId, "You can’t reply to this comment.")
       const comment = await ctx.prisma.comment.create({
         data: {
           userId: viewerId,

@@ -22,6 +22,7 @@ import type { PrismaClient } from "@prisma/client"
 import { checkNotBanned } from "@/server/lib/ban"
 import { getBlockedUserIds, excludeIds } from "@/server/lib/blocks"
 import { stripe } from "@/lib/stripe"
+import { PAYMENTS_LIVE, PAYMENTS_SOON } from "@/lib/payments"
 import { calculateFee } from "@/lib/shopFees"
 import { scanShopItem } from "@/lib/ai-scan"
 
@@ -295,6 +296,7 @@ export const shopRouter = router({
    * account on first use and remembers its id.
    */
   createConnectLink: protectedProcedure.mutation(async ({ ctx }) => {
+    if (!PAYMENTS_LIVE) throw new TRPCError({ code: "PRECONDITION_FAILED", message: PAYMENTS_SOON })
     const sellerId = ctx.session.user.id
     await checkNotBanned(ctx.prisma, sellerId)
 
@@ -330,6 +332,7 @@ export const shopRouter = router({
   createCheckout: protectedProcedure
     .input(z.object({ itemId: z.string() }))
     .mutation(async ({ ctx, input }) => {
+      if (!PAYMENTS_LIVE) throw new TRPCError({ code: "PRECONDITION_FAILED", message: PAYMENTS_SOON })
       const buyerId = ctx.session.user.id
       await checkNotBanned(ctx.prisma, buyerId)
 
@@ -370,6 +373,7 @@ export const shopRouter = router({
   createCartCheckout: protectedProcedure
     .input(z.object({ items: z.array(z.object({ id: z.string() })).min(1).max(MAX_CART_ITEMS) }))
     .mutation(async ({ ctx, input }) => {
+      if (!PAYMENTS_LIVE) throw new TRPCError({ code: "PRECONDITION_FAILED", message: PAYMENTS_SOON })
       const buyerId = ctx.session.user.id
       await checkNotBanned(ctx.prisma, buyerId)
 

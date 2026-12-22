@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation"
 import { trpc } from "@/components/providers"
 import { uploadImage } from "@/lib/upload"
 import Avatar from "@/components/Avatar"
+import { PAYMENTS_LIVE, PAYMENTS_SOON } from "@/lib/payments"
 
 function processImage(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -366,14 +367,24 @@ function CommissionThread({ id, userId }: { id: string; userId: string }) {
           {/* Buyer: confirm payment on ACCEPTED */}
           {isBuyer && commission.status === "ACCEPTED" && (
             <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-              <button onClick={() => confirmPaymentMutation.mutate({ id })} disabled={confirmPaymentMutation.isPending} style={{ ...actionBtn, flex: 1 }}>
-                {confirmPaymentMutation.isPending ? "Processing…" : `Confirm payment · $${commission.agreedPrice}`}
-              </button>
+              {PAYMENTS_LIVE ? (
+                <button onClick={() => confirmPaymentMutation.mutate({ id })} disabled={confirmPaymentMutation.isPending} style={{ ...actionBtn, flex: 1 }}>
+                  {confirmPaymentMutation.isPending ? "Processing…" : `Confirm payment · $${commission.agreedPrice}`}
+                </button>
+              ) : (
+                <p style={{ flex: 1, fontSize: 11, color: "var(--muted)", fontFamily: "Inter,sans-serif" }}>
+                  <span style={{ color: "var(--text)", fontWeight: 600 }}>{PAYMENTS_SOON}.</span> Your request is accepted at ${commission.agreedPrice}. You can keep chatting here until then.
+                </p>
+              )}
               <button onClick={() => { if (confirm("Cancel this commission?")) cancelMutation.mutate({ id }) }} disabled={cancelMutation.isPending} style={dangerBtn}>Cancel</button>
             </div>
           )}
           {isArtist && commission.status === "ACCEPTED" && (
-            <p style={{ fontSize: 11, color: "var(--muted)", fontFamily: "Inter,sans-serif" }}>Waiting on buyer to confirm payment of <span style={{ color: "var(--text)", fontWeight: 600 }}>${commission.agreedPrice}</span>.</p>
+            <p style={{ fontSize: 11, color: "var(--muted)", fontFamily: "Inter,sans-serif" }}>
+              {PAYMENTS_LIVE
+                ? <>Waiting on buyer to confirm payment of <span style={{ color: "var(--text)", fontWeight: 600 }}>${commission.agreedPrice}</span>.</>
+                : <><span style={{ color: "var(--text)", fontWeight: 600 }}>{PAYMENTS_SOON}.</span> The buyer hasn’t paid yet, so don’t start the work.</>}
+            </p>
           )}
 
           {/* Buyer: withdraw PENDING */}

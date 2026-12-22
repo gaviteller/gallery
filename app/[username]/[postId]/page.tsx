@@ -43,6 +43,11 @@ export default function PostDetailPage({ params }: { params: Promise<{ username:
       setLiked(p => !p)
       setLikeCount(p => liked ? p - 1 : p + 1)
     },
+    // The server refused (e.g. one of you blocked the other): put the heart back.
+    onError: () => {
+      setLiked(postData?.liked ?? false)
+      setLikeCount(postData?.likeCount ?? 0)
+    },
     onSuccess: () => utils.interaction.getPostData.invalidate({ postId }),
   })
 
@@ -252,6 +257,7 @@ export default function PostDetailPage({ params }: { params: Promise<{ username:
             </svg>
           </button>
         </div>
+        {addComment.error && <p role="alert" style={{ fontSize: 11, color: "#f87171", padding: "0 14px 10px", fontFamily: "Inter,sans-serif" }}>{addComment.error.message}</p>}
       </div>
     </div>
   )
