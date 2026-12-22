@@ -10,7 +10,7 @@ import { createContext, useContext, useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { useSession, signOut } from "next-auth/react"
-import { Search, Bell, Menu, House, ShoppingBag, Brush, Compass, MessageCircle, LayoutDashboard, User, Plus, ArrowUpRight, X, ImagePlus, Sparkles } from "lucide-react"
+import { Search, Bell, Menu, House, ShoppingBag, Brush, Compass, MessageCircle, LayoutDashboard, User, Settings, LogOut, Plus, ArrowUpRight, X, ImagePlus, Sparkles } from "lucide-react"
 import { trpc } from "@/components/providers"
 import GalleryLogo from "./GalleryLogo"
 import GalleryPaintDrips from "./GalleryPaintDrips"
@@ -209,6 +209,17 @@ export function GallerySidebar({ note = "Good things start\nwith a little spark.
           <Link href={profileHref} onClick={close} className={`nav-item ${me && pathname.startsWith(`/@${me.username}`) ? "active" : ""}`}>
             <User size={19} /><span>Profile</span>
           </Link>
+          {/* Settings and Sign out also live in the profile-picture menu, which phones don't show. */}
+          {me && (
+            <>
+              <Link href="/settings" onClick={close} aria-current={pathname.startsWith("/settings") ? "page" : undefined} className={`nav-item ${pathname.startsWith("/settings") ? "active" : ""}`}>
+                <Settings size={19} /><span>Settings</span>
+              </Link>
+              <button type="button" className="nav-item" onClick={() => signOut({ callbackUrl: "/signin" })}>
+                <LogOut size={19} /><span>Sign out</span>
+              </button>
+            </>
+          )}
         </nav>
         <div className="sidebar-bottom">
           <div className="make-note">{firstLine}<br />{secondLine} <span>✧</span></div>
