@@ -1,0 +1,325 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 24px; font-family: Inter, sans-serif; color: var(--text); }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; }
+.sub { font-size: 11px; color: #6B5F88; text-align: center; max-width: 780px; }
+.row { display: flex; gap: 20px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.lbl { font-size: 9px; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; text-align: center; }
+
+.card { border-radius: 14px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 16px 48px rgba(0,0,0,0.8); }
+
+/* ══ OPTION A — Earnings hero ══ */
+.a-wrap { width: 280px; background: var(--bg); padding: 20px 18px 24px; }
+.a-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.a-sub { font-size: 10px; color: var(--muted); margin-bottom: 16px; }
+
+/* Hero earning block */
+.a-hero { border-radius: 12px; padding: 18px; margin-bottom: 14px; position: relative; overflow: hidden; }
+.a-hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 80% 20%, rgba(255,60,172,0.25), transparent 55%), radial-gradient(ellipse at 10% 80%, rgba(43,134,197,0.2), transparent 55%), #1C1825; }
+.a-hero-border { position: absolute; inset: 0; border-radius: 12px; border: 1px solid rgba(255,60,172,0.2); }
+.a-hero-content { position: relative; z-index: 1; }
+.a-earned-label { font-size: 9px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 6px; }
+.a-earned-num { font-family: 'Playfair Display', serif; font-size: 32px; font-weight: 700; color: var(--text); line-height: 1; }
+.a-earned-sub { font-size: 10px; color: var(--muted); margin-top: 5px; }
+.a-mini-stats { display: flex; gap: 0; margin-top: 14px; border-top: 1px solid rgba(240,235,248,0.07); padding-top: 12px; }
+.a-mini { flex: 1; text-align: center; border-right: 1px solid rgba(240,235,248,0.07); }
+.a-mini:last-child { border-right: none; }
+.a-mini-num { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: var(--text); }
+.a-mini-label { font-size: 8px; color: var(--muted); margin-top: 2px; }
+
+/* Status strip */
+.a-status-strip { display: flex; align-items: center; justify-content: space-between; padding: 11px 14px; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 14px; }
+.a-status-left { display: flex; align-items: center; gap: 7px; }
+.a-status-dot { width: 7px; height: 7px; border-radius: 50%; background: #48C878; flex-shrink: 0; }
+.a-status-text { font-size: 12px; font-weight: 600; color: var(--text); }
+.a-status-change { font-size: 10px; color: var(--muted); border: 1px solid var(--border); padding: 3px 9px; border-radius: 5px; }
+
+/* Commission rows */
+.a-section-head { font-size: 9px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 8px; }
+.a-row { display: flex; align-items: center; gap: 10px; padding: 9px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; margin-bottom: 6px; }
+.a-av { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 1.5px; flex-shrink: 0; }
+.a-av-i { width: 100%; height: 100%; border-radius: 50%; background: #2A1838; }
+.a-av-i-2 { background: #1E2838; }
+.a-info { flex: 1; min-width: 0; }
+.a-buyer { font-size: 11px; font-weight: 600; color: var(--text); }
+.a-desc { font-size: 9px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+.badge { font-size: 8px; font-weight: 700; padding: 2px 7px; border-radius: 4px; flex-shrink: 0; }
+.badge-inprog { background: rgba(43,134,197,0.15); color: #5AADDD; border: 1px solid rgba(43,134,197,0.3); }
+.badge-pending { background: rgba(255,180,60,0.12); color: #FFB43C; border: 1px solid rgba(255,180,60,0.25); }
+
+/* ══ OPTION B — Metrics dashboard ══ */
+.b-wrap { width: 280px; background: var(--bg); padding: 20px 18px 24px; }
+.b-title { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.b-sub { font-size: 10px; color: var(--muted); margin-bottom: 16px; }
+
+/* Status toggle — prominent at top */
+.b-status-row { display: flex; gap: 5px; margin-bottom: 16px; }
+.b-s { flex: 1; text-align: center; padding: 8px 0; border-radius: 8px; font-size: 10px; font-weight: 700; border: 1px solid var(--border); color: var(--muted); background: rgba(240,235,248,0.03); }
+.b-s-open { background: rgba(72,200,120,0.12); color: #48C878; border-color: rgba(72,200,120,0.3); }
+.b-s-dot { width: 5px; height: 5px; border-radius: 50%; background: #48C878; display: inline-block; margin-right: 4px; }
+
+/* Metric cards — 2-col grid */
+.b-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+.b-metric { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 13px 14px; }
+.b-metric-label { font-size: 8.5px; color: var(--muted); margin-bottom: 5px; }
+.b-metric-num { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--text); }
+.b-metric-sub { font-size: 8px; color: var(--muted); margin-top: 3px; }
+/* Earned metric gets gradient accent */
+.b-metric-accent { border-color: rgba(120,75,160,0.4); background: linear-gradient(var(--surface),var(--surface)) padding-box, linear-gradient(135deg,rgba(255,60,172,0.2),rgba(43,134,197,0.2)) border-box; }
+.b-metric-num-accent { background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* Active work — compact */
+.b-section-head { font-size: 9px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 8px; }
+.b-work-list { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 14px; }
+.b-work-row { display: flex; align-items: center; gap: 9px; padding: 9px 12px; border-bottom: 1px solid var(--border); }
+.b-work-row:last-child { border-bottom: none; }
+.b-av { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 1.5px; flex-shrink: 0; }
+.b-av-i { width: 100%; height: 100%; border-radius: 50%; background: #2A1838; }
+.b-buyer { font-size: 11px; font-weight: 600; color: var(--text); flex: 1; }
+.b-prog-wrap { display: flex; align-items: center; gap: 6px; }
+.b-prog-bar { width: 48px; height: 3px; border-radius: 2px; background: var(--border); }
+.b-prog-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg,#FF3CAC,#2B86C5); }
+.b-prog-pct { font-size: 8px; color: var(--muted); }
+
+/* Sales sparkline-style */
+.b-sales { display: flex; gap: 3px; align-items: flex-end; height: 32px; margin-bottom: 14px; }
+.b-bar { flex: 1; border-radius: 2px 2px 0 0; background: rgba(120,75,160,0.3); }
+.b-bar-hi { background: linear-gradient(180deg,#FF3CAC,#784BA0); }
+
+/* ══ OPTION C — Minimal pro ══ */
+.c-wrap { width: 280px; background: var(--bg); padding: 20px 18px 24px; }
+.c-title { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.14em; margin-bottom: 16px; }
+
+/* Full-width stat row */
+.c-stat-row { display: flex; gap: 0; border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 14px; }
+.c-stat { flex: 1; padding: 14px 10px; text-align: center; border-right: 1px solid var(--border); }
+.c-stat:last-child { border-right: none; }
+.c-stat-num { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--text); }
+.c-stat-label { font-size: 8px; color: var(--muted); margin-top: 3px; }
+
+/* Section divider label */
+.c-divider { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.c-divider-line { flex: 1; height: 1px; background: var(--border); }
+.c-divider-label { font-size: 8px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; flex-shrink: 0; }
+
+/* Flat list rows — no card container, direct on bg */
+.c-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.c-row:last-child { border-bottom: none; }
+.c-av { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 1.5px; flex-shrink: 0; }
+.c-av-i { width: 100%; height: 100%; border-radius: 50%; background: #2A1838; }
+.c-info { flex: 1; min-width: 0; }
+.c-buyer { font-size: 11px; font-weight: 600; color: var(--text); }
+.c-desc { font-size: 9px; color: var(--muted); margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.c-badge { font-size: 7.5px; font-weight: 700; padding: 2px 6px; border-radius: 3px; flex-shrink: 0; }
+.c-badge-prog { background: rgba(43,134,197,0.12); color: #5AADDD; }
+.c-badge-pend { background: rgba(255,180,60,0.1); color: #FFB43C; }
+
+/* Status line — inline text instead of buttons */
+.c-status-line { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding: 10px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.c-status-open { font-size: 12px; font-weight: 600; color: #48C878; display: flex; align-items: center; gap: 5px; }
+.c-status-dot { width: 6px; height: 6px; border-radius: 50%; background: #48C878; }
+.c-status-edit { font-size: 10px; color: var(--muted); border: 1px solid var(--border); padding: 3px 10px; border-radius: 5px; }
+
+/* Shop rows */
+.c-sale-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.c-sale-row:last-child { border-bottom: none; }
+.c-sale-thumb { width: 34px; height: 34px; border-radius: 6px; background: linear-gradient(135deg,#2A1838,#1A1030); border: 1px solid var(--border); flex-shrink: 0; }
+.c-sale-title { font-size: 11px; font-weight: 600; color: var(--text); }
+.c-sale-buyer { font-size: 9px; color: var(--muted); margin-top: 1px; }
+.c-sale-amt { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: var(--text); }
+.c-sale-date { font-size: 9px; color: var(--muted); text-align: right; margin-top: 1px; }
+</style>
+
+<h2>Artist Dashboard — 3 options</h2>
+<p class="sub">Same sections. Three different visual treatments.</p>
+
+<div class="row">
+
+  <!-- A: Earnings hero -->
+  <div class="col">
+    <div class="card" style="width:280px;">
+      <div class="a-wrap">
+        <div class="a-title">Artist Dashboard</div>
+        <div class="a-sub">Manage commissions and track your business.</div>
+
+        <!-- Hero earning block -->
+        <div class="a-hero">
+          <div class="a-hero-bg"></div>
+          <div class="a-hero-border"></div>
+          <div class="a-hero-content">
+            <div class="a-earned-label">Total earned</div>
+            <div class="a-earned-num">$2,840</div>
+            <div class="a-earned-sub">$420 in escrow · $486 from shop</div>
+            <div class="a-mini-stats">
+              <div class="a-mini"><div class="a-mini-num">3</div><div class="a-mini-label">Active</div></div>
+              <div class="a-mini"><div class="a-mini-num">18</div><div class="a-mini-label">Sales</div></div>
+              <div class="a-mini"><div class="a-mini-num">4.8</div><div class="a-mini-label">Rating</div></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status strip -->
+        <div class="a-status-strip">
+          <div class="a-status-left">
+            <div class="a-status-dot"></div>
+            <div class="a-status-text">Open for commissions</div>
+          </div>
+          <div class="a-status-change">Change</div>
+        </div>
+
+        <!-- Active commissions -->
+        <div class="a-section-head">Active Commissions</div>
+        <div class="a-row">
+          <div class="a-av"><div class="a-av-i"></div></div>
+          <div class="a-info"><div class="a-buyer">@gavrielteller</div><div class="a-desc">Half-elf ranger, forest armour, glowing bow…</div></div>
+          <div class="badge badge-inprog">In Progress</div>
+        </div>
+        <div class="a-row">
+          <div class="a-av"><div class="a-av-i a-av-i-2"></div></div>
+          <div class="a-info"><div class="a-buyer">@suki_art</div><div class="a-desc">Full body portrait, fantasy style</div></div>
+          <div class="badge badge-pending">Pending</div>
+        </div>
+      </div>
+    </div>
+    <div class="lbl">A — Earnings hero<br>big gradient total at top</div>
+  </div>
+
+  <!-- B: Metrics dashboard -->
+  <div class="col">
+    <div class="card" style="width:280px;">
+      <div class="b-wrap">
+        <div class="b-title">Artist Dashboard</div>
+        <div class="b-sub">Manage commissions and track your business.</div>
+
+        <!-- Status toggle at top -->
+        <div class="b-status-row">
+          <div class="b-s b-s-open"><span class="b-s-dot"></span>Open</div>
+          <div class="b-s">Limited</div>
+          <div class="b-s">Closed</div>
+        </div>
+
+        <!-- 2×2 metric cards -->
+        <div class="b-metrics">
+          <div class="b-metric b-metric-accent">
+            <div class="b-metric-label">Total earned</div>
+            <div class="b-metric-num b-metric-num-accent">$2,840</div>
+            <div class="b-metric-sub">all time</div>
+          </div>
+          <div class="b-metric">
+            <div class="b-metric-label">In escrow</div>
+            <div class="b-metric-num">$420</div>
+            <div class="b-metric-sub">3 active</div>
+          </div>
+          <div class="b-metric">
+            <div class="b-metric-label">Shop revenue</div>
+            <div class="b-metric-num">$540</div>
+            <div class="b-metric-sub">18 sales</div>
+          </div>
+          <div class="b-metric">
+            <div class="b-metric-label">Trust rating</div>
+            <div class="b-metric-num">4.8</div>
+            <div class="b-metric-sub">Verified Artist</div>
+          </div>
+        </div>
+
+        <!-- Active work with progress bars -->
+        <div class="b-section-head">Active work</div>
+        <div class="b-work-list">
+          <div class="b-work-row">
+            <div class="b-av"><div class="b-av-i"></div></div>
+            <div class="b-buyer">@gavrielteller</div>
+            <div class="b-prog-wrap">
+              <div class="b-prog-bar"><div class="b-prog-fill" style="width:65%;"></div></div>
+              <div class="b-prog-pct">65%</div>
+            </div>
+          </div>
+          <div class="b-work-row">
+            <div class="b-av"><div class="b-av-i" style="background:#1E2838;"></div></div>
+            <div class="b-buyer">@suki_art</div>
+            <div class="b-prog-wrap">
+              <div class="b-prog-bar"><div class="b-prog-fill" style="width:10%;"></div></div>
+              <div class="b-prog-pct">10%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shop mini bar chart -->
+        <div class="b-section-head">Shop sales — last 7 days</div>
+        <div class="b-sales">
+          <div class="b-bar" style="height:30%;"></div>
+          <div class="b-bar" style="height:50%;"></div>
+          <div class="b-bar b-bar-hi" style="height:90%;"></div>
+          <div class="b-bar" style="height:40%;"></div>
+          <div class="b-bar b-bar-hi" style="height:100%;"></div>
+          <div class="b-bar" style="height:20%;"></div>
+          <div class="b-bar" style="height:60%;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="lbl">B — Metrics grid<br>2×2 cards + progress bars</div>
+  </div>
+
+  <!-- C: Minimal pro -->
+  <div class="col">
+    <div class="card" style="width:280px;">
+      <div class="c-wrap">
+        <div class="c-title">Artist Dashboard</div>
+
+        <!-- Flat stat row -->
+        <div class="c-stat-row">
+          <div class="c-stat"><div class="c-stat-num">$2,840</div><div class="c-stat-label">Earned</div></div>
+          <div class="c-stat"><div class="c-stat-num">$420</div><div class="c-stat-label">Escrow</div></div>
+          <div class="c-stat"><div class="c-stat-num">18</div><div class="c-stat-label">Sales</div></div>
+          <div class="c-stat"><div class="c-stat-num">4.8</div><div class="c-stat-label">Rating</div></div>
+        </div>
+
+        <!-- Status inline -->
+        <div class="c-status-line">
+          <div class="c-status-open"><div class="c-status-dot"></div> Open for commissions</div>
+          <div class="c-status-edit">Change status</div>
+        </div>
+
+        <!-- Active commissions — flat rows -->
+        <div class="c-divider">
+          <div class="c-divider-line"></div>
+          <div class="c-divider-label">Active commissions</div>
+          <div class="c-divider-line"></div>
+        </div>
+        <div class="c-row">
+          <div class="c-av"><div class="c-av-i"></div></div>
+          <div class="c-info"><div class="c-buyer">@gavrielteller</div><div class="c-desc">Half-elf ranger, glowing bow, sunset…</div></div>
+          <div class="c-badge c-badge-prog">In Progress</div>
+        </div>
+        <div class="c-row">
+          <div class="c-av"><div class="c-av-i" style="background:#1E2838;"></div></div>
+          <div class="c-info"><div class="c-buyer">@suki_art</div><div class="c-desc">Full body portrait, fantasy</div></div>
+          <div class="c-badge c-badge-pend">Pending</div>
+        </div>
+
+        <!-- Shop sales — flat rows -->
+        <div class="c-divider" style="margin-top:14px;">
+          <div class="c-divider-line"></div>
+          <div class="c-divider-label">Shop sales</div>
+          <div class="c-divider-line"></div>
+        </div>
+        <div class="c-sale-row">
+          <div class="c-sale-thumb"></div>
+          <div style="flex:1;min-width:0;"><div class="c-sale-title">Dragon Print — A3</div><div class="c-sale-buyer">@gavrielteller</div></div>
+          <div><div class="c-sale-amt">$27</div><div class="c-sale-date">Jun 20</div></div>
+        </div>
+        <div class="c-sale-row">
+          <div class="c-sale-thumb" style="background:linear-gradient(135deg,#1A2030,#0E1520);"></div>
+          <div style="flex:1;min-width:0;"><div class="c-sale-title">Fantasy Sticker Pack</div><div class="c-sale-buyer">@suki_art</div></div>
+          <div><div class="c-sale-amt">$12</div><div class="c-sale-date">Jun 18</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="lbl">C — Minimal flat<br>no card containers, just lines</div>
+  </div>
+
+</div>
+
+<p class="sub" style="margin-top:4px;">A = big earnings hero · B = 2×2 metric grid + progress bars · C = flat minimal, divider lines only</p>

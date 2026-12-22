@@ -1,0 +1,196 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 16px; font-family: Inter, sans-serif; }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; }
+.sub { font-size: 11px; color: #6B5F88; text-align: center; max-width: 560px; }
+
+.phone { width: 234px; background: var(--bg); border-radius: 28px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 20px 55px rgba(0,0,0,0.8); }
+
+/* Nav */
+.nav { background: var(--nav); padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.nav-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.nav-filter { font-size: 8px; color: var(--muted); border: 1px solid var(--border); padding: 4px 10px; border-radius: 6px; }
+
+/* Chips */
+.chips { display: flex; gap: 5px; padding: 9px 12px; overflow: hidden; border-bottom: 1px solid var(--border); }
+.chip { font-size: 7.5px; font-weight: 500; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+.chip-on { background: linear-gradient(var(--bg),var(--bg)) padding-box, linear-gradient(90deg,#FF3CAC,#2B86C5) border-box; border: 1px solid transparent; color: var(--text); }
+
+/* Avatar */
+.av { border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 2px; flex-shrink: 0; }
+.av-i { width: 100%; height: 100%; border-radius: 50%; }
+
+/* Status */
+.open     { font-size: 6.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; background: rgba(72,200,120,0.12); color: #48C878; border: 1px solid rgba(72,200,120,0.28); }
+.waitlist { font-size: 6.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; background: rgba(255,180,60,0.1); color: #FFB43C; border: 1px solid rgba(255,180,60,0.22); }
+.closed   { font-size: 6.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; background: rgba(240,60,60,0.08); color: #F06060; border: 1px solid rgba(240,60,60,0.18); }
+
+/* Studio card */
+.studio-card { border-bottom: 1px solid var(--border); }
+.studio-art { position: relative; width: 100%; height: 105px; overflow: hidden; }
+.sa1 { background: radial-gradient(ellipse at 60% 40%, rgba(120,75,160,0.5), transparent 65%), linear-gradient(135deg,#2A1838,#1E1430); }
+.sa2 { background: radial-gradient(ellipse at 40% 50%, rgba(43,134,197,0.4), transparent 65%), linear-gradient(135deg,#1A2030,#0E1520); }
+.sa3 { background: radial-gradient(ellipse at 55% 35%, rgba(255,60,172,0.35), transparent 60%), linear-gradient(135deg,#2A1820,#180E18); }
+.studio-art-overlay { position: absolute; bottom: 0; left: 0; right: 0; height: 65px; background: linear-gradient(transparent, rgba(8,6,15,0.95)); }
+.studio-ident { position: absolute; bottom: 0; left: 0; right: 0; padding: 7px 12px; display: flex; align-items: flex-end; gap: 7px; }
+.studio-names { flex: 1; }
+.studio-name { font-family: 'Playfair Display', serif; font-size: 12px; font-weight: 700; color: white; line-height: 1.2; }
+.studio-style { font-size: 7px; color: rgba(240,235,248,0.45); margin-top: 1px; }
+
+/* Body */
+.studio-body { padding: 10px 12px 11px; }
+.price-row { display: flex; align-items: baseline; gap: 5px; margin-bottom: 7px; }
+.price { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--text); }
+.price-sub { font-size: 7.5px; color: var(--muted); }
+.slots { margin-left: auto; font-size: 7px; color: var(--muted); }
+
+/* Tier pills */
+.tiers { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 9px; }
+.tier { font-size: 7px; padding: 3px 8px; border-radius: 4px; background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+.tier-price { color: var(--text); font-weight: 600; }
+
+/* Turnaround + meta row */
+.meta-row { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; }
+.meta-item { font-size: 7.5px; color: var(--muted); display: flex; align-items: center; gap: 3px; }
+.meta-dot { width: 2px; height: 2px; border-radius: 50%; background: var(--border); }
+
+/* CTA */
+.cta { width: 100%; padding: 9px 0; border-radius: 7px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; font-size: 9.5px; font-weight: 600; text-align: center; }
+.cta-muted { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+.cta-outline { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+
+/* Bottom nav */
+.bnav { background: var(--nav); padding: 10px 14px 14px; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid var(--border); }
+.bi { width: 20px; height: 20px; border-radius: 4px; background: var(--border); }
+.bi-on { width: 20px; height: 20px; border-radius: 4px; background: linear-gradient(135deg,#FF3CAC,#2B86C5); }
+.bplus { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); display:flex;align-items:center;justify-content:center;color:white;font-size:18px;font-weight:300;line-height:1; }
+</style>
+
+<h2>Commissions — Studio Card</h2>
+
+<div class="phone">
+  <div class="nav">
+    <span class="nav-title">Commissions</span>
+    <div class="nav-filter">⚡ Filter</div>
+  </div>
+  <div class="chips">
+    <div class="chip chip-on">All</div>
+    <div class="chip">Open Now</div>
+    <div class="chip">Digital</div>
+    <div class="chip">Traditional</div>
+    <div class="chip">3D</div>
+  </div>
+
+  <!-- Card 1: Open -->
+  <div class="studio-card">
+    <div class="studio-art sa1">
+      <div class="studio-art-overlay"></div>
+      <div class="studio-ident">
+        <div class="av" style="width:28px;height:28px;"><div class="av-i" style="background:#2A2040;"></div></div>
+        <div class="studio-names">
+          <div class="studio-name">Elena Vasquez</div>
+          <div class="studio-style">Fantasy · Portrait · Character design</div>
+        </div>
+        <div class="open">Open</div>
+      </div>
+    </div>
+    <div class="studio-body">
+      <div class="price-row">
+        <div class="price">from $80</div>
+        <div class="price-sub">· digital</div>
+        <div class="slots">3 slots left</div>
+      </div>
+      <div class="tiers">
+        <div class="tier">Bust <span class="tier-price">$80</span></div>
+        <div class="tier">Half body <span class="tier-price">$140</span></div>
+        <div class="tier">Full <span class="tier-price">$220</span></div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-item">⏱ 7–14 days</div>
+        <div class="meta-dot"></div>
+        <div class="meta-item">✦ 4.9 rating</div>
+        <div class="meta-dot"></div>
+        <div class="meta-item">💬 English</div>
+      </div>
+      <div class="cta">Request commission</div>
+    </div>
+  </div>
+
+  <!-- Card 2: Waitlist -->
+  <div class="studio-card">
+    <div class="studio-art sa2">
+      <div class="studio-art-overlay"></div>
+      <div class="studio-ident">
+        <div class="av" style="width:28px;height:28px;"><div class="av-i" style="background:#1E2838;"></div></div>
+        <div class="studio-names">
+          <div class="studio-name">Marco Silva</div>
+          <div class="studio-style">Concept art · Environments · Creatures</div>
+        </div>
+        <div class="waitlist">Waitlist</div>
+      </div>
+    </div>
+    <div class="studio-body">
+      <div class="price-row">
+        <div class="price">from $150</div>
+        <div class="price-sub">· digital</div>
+        <div class="slots">+8 in queue</div>
+      </div>
+      <div class="tiers">
+        <div class="tier">Environment <span class="tier-price">$150</span></div>
+        <div class="tier">Full scene <span class="tier-price">$300</span></div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-item">⏱ 2–3 weeks</div>
+        <div class="meta-dot"></div>
+        <div class="meta-item">✦ 5.0 rating</div>
+        <div class="meta-dot"></div>
+        <div class="meta-item">💬 English</div>
+      </div>
+      <div class="cta cta-outline">Join waitlist</div>
+    </div>
+  </div>
+
+  <!-- Card 3: Closed -->
+  <div class="studio-card" style="border-bottom:none;">
+    <div class="studio-art sa3">
+      <div class="studio-art-overlay"></div>
+      <div class="studio-ident">
+        <div class="av" style="width:28px;height:28px;"><div class="av-i" style="background:#2A1818;"></div></div>
+        <div class="studio-names">
+          <div class="studio-name">Priya Nakamura</div>
+          <div class="studio-style">Surreal · Editorial · Illustration</div>
+        </div>
+        <div class="closed">Closed</div>
+      </div>
+    </div>
+    <div class="studio-body">
+      <div class="price-row">
+        <div class="price">from $60</div>
+        <div class="price-sub">· digital</div>
+        <div class="slots" style="color:#F06060;">Reopens Jul 1</div>
+      </div>
+      <div class="tiers">
+        <div class="tier">Illustration <span class="tier-price">$60</span></div>
+        <div class="tier">Editorial <span class="tier-price">$120</span></div>
+      </div>
+      <div class="meta-row">
+        <div class="meta-item">⏱ 5–10 days</div>
+        <div class="meta-dot"></div>
+        <div class="meta-item">✦ 4.8 rating</div>
+        <div class="meta-dot"></div>
+        <div class="meta-item">💬 English</div>
+      </div>
+      <div class="cta cta-muted">Commissions closed</div>
+    </div>
+  </div>
+
+  <div class="bnav">
+    <div class="bi"></div><div class="bi"></div>
+    <div class="bplus">+</div>
+    <div class="bi-on"></div><div class="bi"></div>
+  </div>
+</div>
+
+<p class="sub">Locked? Or any tweaks?</p>

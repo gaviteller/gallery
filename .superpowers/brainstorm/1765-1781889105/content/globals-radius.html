@@ -1,0 +1,144 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 20px; }
+
+.rcard {
+  background: #0F0D14;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  font-family: Inter, sans-serif;
+}
+.rcard.selected { border-color: #FF3CAC; box-shadow: 0 0 0 4px rgba(255,60,172,0.15); }
+.rcard:hover { border-color: #444; }
+
+.preview { padding: 16px; display: flex; flex-direction: column; gap: 10px; }
+
+.grad { background: linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5); }
+
+.lbl { background: #16131E; border-top: 1px solid #2A2438; padding: 12px 14px; }
+.lbl h3 { font-size: 13px; font-weight: 700; color: #F0EBF8; }
+.lbl p { font-size: 11px; color: #6B5F88; margin-top: 3px; line-height: 1.4; }
+</style>
+
+<h2 style="font-family:'Playfair Display',serif;color:#F0EBF8;">Border Radius &amp; Button Style</h2>
+<p class="subtitle">Same colors, same fonts. How rounded should things feel?</p>
+
+<div class="grid">
+
+  <!-- A: Sharp — art-native -->
+  <div class="rcard" data-choice="a" onclick="toggleSelect(this)">
+    <div class="preview">
+      <!-- Card: sharp -->
+      <div style="background:#1C1825;border-radius:3px;overflow:hidden;">
+        <div style="padding:8px 10px;display:flex;align-items:center;gap:8px;">
+          <div style="width:26px;height:26px;border-radius:50%;background:#2A2438;flex-shrink:0;"></div>
+          <div>
+            <div style="font-family:'Playfair Display',serif;font-size:12px;font-weight:700;color:#F0EBF8;">Elena Vasquez</div>
+            <div style="font-family:Inter,sans-serif;font-size:10px;color:#6B5F88;">@elena · 2h</div>
+          </div>
+        </div>
+        <!-- Image: no radius at all -->
+        <div style="width:100%;height:90px;background:#2A2438;border-radius:0;"></div>
+        <div style="padding:7px 10px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-family:Inter,sans-serif;font-size:10px;color:#6B5F88;">248 likes</span>
+          <!-- Button: sharp -->
+          <span style="font-family:Inter,sans-serif;font-size:10px;font-weight:600;padding:4px 10px;border-radius:3px;background:linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5);color:white;">Commission</span>
+        </div>
+      </div>
+      <!-- Input: sharp -->
+      <div style="background:#1C1825;border-radius:3px;border:1px solid #2A2438;padding:8px 10px;">
+        <span style="font-family:Inter,sans-serif;font-size:11px;color:#6B5F88;">Email address</span>
+      </div>
+      <!-- CTA button: sharp -->
+      <div style="padding:9px;border-radius:3px;text-align:center;font-family:Inter,sans-serif;font-size:11px;font-weight:600;color:white;background:linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5);">
+        Log in
+      </div>
+      <!-- Tag chips: slight -->
+      <div style="display:flex;gap:6px;">
+        <span style="font-family:Inter,sans-serif;font-size:10px;padding:3px 8px;border-radius:3px;background:#2A2438;color:#9080B8;">#fantasy</span>
+        <span style="font-family:Inter,sans-serif;font-size:10px;padding:3px 8px;border-radius:3px;background:#2A2438;color:#9080B8;">#portrait</span>
+      </div>
+    </div>
+    <div class="lbl">
+      <h3 style="font-family:'Playfair Display',serif;">A — Sharp (3px)</h3>
+      <p>Almost no rounding. Cards feel like frames, images feel like real art. Very distinctive — nobody does this.</p>
+    </div>
+  </div>
+
+  <!-- B: Mixed — sharp art, soft UI -->
+  <div class="rcard" data-choice="b" onclick="toggleSelect(this)">
+    <div class="preview">
+      <div style="background:#1C1825;border-radius:8px;overflow:hidden;">
+        <div style="padding:8px 10px;display:flex;align-items:center;gap:8px;">
+          <div style="width:26px;height:26px;border-radius:50%;background:#2A2438;flex-shrink:0;"></div>
+          <div>
+            <div style="font-family:'Playfair Display',serif;font-size:12px;font-weight:700;color:#F0EBF8;">Elena Vasquez</div>
+            <div style="font-family:Inter,sans-serif;font-size:10px;color:#6B5F88;">@elena · 2h</div>
+          </div>
+        </div>
+        <!-- Image: no radius — art is flat -->
+        <div style="width:100%;height:90px;background:#2A2438;border-radius:0;"></div>
+        <div style="padding:7px 10px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-family:Inter,sans-serif;font-size:10px;color:#6B5F88;">248 likes</span>
+          <span style="font-family:Inter,sans-serif;font-size:10px;font-weight:600;padding:4px 10px;border-radius:6px;background:linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5);color:white;">Commission</span>
+        </div>
+      </div>
+      <div style="background:#1C1825;border-radius:8px;border:1px solid #2A2438;padding:8px 10px;">
+        <span style="font-family:Inter,sans-serif;font-size:11px;color:#6B5F88;">Email address</span>
+      </div>
+      <div style="padding:9px;border-radius:8px;text-align:center;font-family:Inter,sans-serif;font-size:11px;font-weight:600;color:white;background:linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5);">
+        Log in
+      </div>
+      <div style="display:flex;gap:6px;">
+        <span style="font-family:Inter,sans-serif;font-size:10px;padding:3px 8px;border-radius:99px;background:#2A2438;color:#9080B8;">#fantasy</span>
+        <span style="font-family:Inter,sans-serif;font-size:10px;padding:3px 8px;border-radius:99px;background:#2A2438;color:#9080B8;">#portrait</span>
+      </div>
+    </div>
+    <div class="lbl">
+      <h3 style="font-family:'Playfair Display',serif;">B — Mixed (8px cards, 0 images)</h3>
+      <p>Cards and inputs softly rounded. Images have zero radius — art sits flush, no clipping. Best balance.</p>
+    </div>
+  </div>
+
+  <!-- C: Current rounded — SaaS style -->
+  <div class="rcard" data-choice="c" onclick="toggleSelect(this)">
+    <div class="preview">
+      <div style="background:#1C1825;border-radius:16px;overflow:hidden;">
+        <div style="padding:8px 10px;display:flex;align-items:center;gap:8px;">
+          <div style="width:26px;height:26px;border-radius:50%;background:#2A2438;flex-shrink:0;"></div>
+          <div>
+            <div style="font-family:'Playfair Display',serif;font-size:12px;font-weight:700;color:#F0EBF8;">Elena Vasquez</div>
+            <div style="font-family:Inter,sans-serif;font-size:10px;color:#6B5F88;">@elena · 2h</div>
+          </div>
+        </div>
+        <div style="width:100%;height:90px;background:#2A2438;border-radius:12px;margin:0 8px 8px;width:calc(100% - 16px);"></div>
+        <div style="padding:7px 10px;display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-family:Inter,sans-serif;font-size:10px;color:#6B5F88;">248 likes</span>
+          <span style="font-family:Inter,sans-serif;font-size:10px;font-weight:600;padding:4px 10px;border-radius:99px;background:linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5);color:white;">Commission</span>
+        </div>
+      </div>
+      <div style="background:#1C1825;border-radius:16px;border:1px solid #2A2438;padding:8px 10px;">
+        <span style="font-family:Inter,sans-serif;font-size:11px;color:#6B5F88;">Email address</span>
+      </div>
+      <div style="padding:9px;border-radius:99px;text-align:center;font-family:Inter,sans-serif;font-size:11px;font-weight:600;color:white;background:linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5);">
+        Log in
+      </div>
+      <div style="display:flex;gap:6px;">
+        <span style="font-family:Inter,sans-serif;font-size:10px;padding:3px 8px;border-radius:99px;background:#2A2438;color:#9080B8;">#fantasy</span>
+        <span style="font-family:Inter,sans-serif;font-size:10px;padding:3px 8px;border-radius:99px;background:#2A2438;color:#9080B8;">#portrait</span>
+      </div>
+    </div>
+    <div class="lbl">
+      <h3 style="font-family:'Playfair Display',serif;">C — Rounded (current style)</h3>
+      <p>Full pill buttons, heavily rounded cards. Soft but very SaaS-coded. What you have now.</p>
+    </div>
+  </div>
+
+</div>
+
+<p class="subtitle" style="margin-top:20px;text-align:center;">Click to select · My pick: B — sharp art, soft UI</p>

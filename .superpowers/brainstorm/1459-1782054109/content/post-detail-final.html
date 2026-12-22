@@ -1,0 +1,126 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+
+body { background: #08060F; display: flex; flex-direction: column; align-items: center; padding: 24px 16px; gap: 16px; }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; }
+.sub { font-family: Inter, sans-serif; font-size: 11px; color: #6B5F88; text-align: center; }
+
+.phone { width: 240px; background: var(--bg); border-radius: 28px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.7); font-family: Inter, sans-serif; }
+
+/* Full-bleed image zone */
+.art-zone { position: relative; height: 300px; }
+.art-bg { position: absolute; inset: 0; background: #241830; }
+
+.top-bar {
+  position: absolute; top: 0; left: 0; right: 0; padding: 11px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(rgba(8,6,15,0.75), transparent);
+}
+.back { font-family: Inter, sans-serif; font-size: 10px; color: rgba(240,235,248,0.85); }
+.dots { display:flex;flex-direction:column;gap:2.5px; }
+.dot { width:3px;height:3px;border-radius:50%;background:rgba(240,235,248,0.6); }
+
+.bottom-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0; padding: 24px 14px 14px;
+  background: linear-gradient(transparent, rgba(8,6,15,0.65) 40%, rgba(8,6,15,0.97));
+}
+.actions-row { display: flex; align-items: center; gap: 14px; margin-bottom: 10px; }
+.act-like { font-size: 13px; background: linear-gradient(90deg,#FF3CAC,#784BA0); -webkit-background-clip:text; -webkit-text-fill-color:transparent; font-weight: 700; }
+.act { font-size: 10px; color: rgba(240,235,248,0.65); }
+.artist-row { display: flex; align-items: center; gap: 9px; }
+.av { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 2px; flex-shrink: 0; }
+.av-i { width: 100%; height: 100%; border-radius: 50%; background: #2A2040; }
+.aname { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: white; }
+.ahandle { font-family: Inter, sans-serif; font-size: 8px; color: rgba(240,235,248,0.55); margin-top: 1px; }
+.follow-btn { margin-left: auto; flex-shrink: 0; font-size: 8px; font-weight: 600; padding: 4px 11px; border-radius: 6px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; }
+
+/* ---- COMMENT PANEL — distinct from the image ---- */
+.comment-panel {
+  background: var(--surface);
+  border-radius: 0;
+}
+
+.caption-zone { padding: 12px 14px 10px; border-bottom: 1px solid var(--border); }
+.caption-title { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.3; margin-bottom: 3px; }
+.caption-body { font-family: Inter, sans-serif; font-size: 9px; color: #9080B8; line-height: 1.5; }
+.tags { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 6px; }
+.tag { font-size: 8px; padding: 2px 6px; border-radius: 99px; background: var(--bg); color: #9080B8; border: 1px solid var(--border); }
+
+.cmts-zone { padding: 10px 14px 6px; }
+.cmts-hdr { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: var(--text); margin-bottom: 7px; }
+.cmt { display: flex; gap: 7px; margin-bottom: 7px; }
+.cav { width: 20px; height: 20px; border-radius: 50%; background: var(--border); flex-shrink: 0; margin-top: 1px; }
+.cav-2 { background: #2E2444; }
+.cname { font-size: 8px; font-weight: 600; color: var(--text); }
+.ctxt { font-size: 8px; color: var(--muted); margin-top: 1px; line-height: 1.4; }
+.ctime { font-size: 7px; color: #4A3F68; margin-top: 2px; }
+
+.comment-input { display: flex; align-items: center; gap: 7px; padding: 8px 14px 12px; border-top: 1px solid var(--border); }
+.my-av { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 1.5px; flex-shrink: 0; }
+.my-av-i { width: 100%; height: 100%; border-radius: 50%; background: #2A2040; }
+.cfield { flex: 1; background: var(--bg); border: 1px solid var(--border); border-radius: 99px; padding: 5px 10px; font-size: 9px; color: var(--muted); }
+.csend { width: 22px; height: 22px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#2B86C5); flex-shrink: 0; }
+</style>
+
+<h2>Post Detail — Final</h2>
+<p class="sub">Full-bleed image · Comments in a separate panel below</p>
+
+<div class="phone">
+
+  <!-- Full-bleed image with overlay -->
+  <div class="art-zone">
+    <div class="art-bg"></div>
+    <div class="top-bar">
+      <span class="back">← Back</span>
+      <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+    </div>
+    <div class="bottom-overlay">
+      <div class="actions-row">
+        <span class="act-like">♥ 248</span>
+        <span class="act">💬 14</span>
+        <span class="act" style="margin-left:auto;">🔖</span>
+      </div>
+      <div class="artist-row">
+        <div class="av"><div class="av-i"></div></div>
+        <div>
+          <div class="aname">Elena Vasquez</div>
+          <div class="ahandle">@elena · 2h ago</div>
+        </div>
+        <div class="follow-btn">Follow</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Comment panel — visually separate from the image -->
+  <div class="comment-panel">
+    <div class="caption-zone">
+      <div class="caption-title">Moonlit Forest — commission series</div>
+      <div class="caption-body">Part 3 of the fantasy portrait series. Character design by @marco ✦</div>
+      <div class="tags">
+        <span class="tag">#fantasy</span><span class="tag">#portrait</span><span class="tag">#commission</span>
+      </div>
+    </div>
+    <div class="cmts-zone">
+      <div class="cmts-hdr">Comments</div>
+      <div class="cmt">
+        <div class="cav"></div>
+        <div><div class="cname">Suki</div><div class="ctxt">The lighting on this is insane 🔥</div><div class="ctime">1h ago</div></div>
+      </div>
+      <div class="cmt">
+        <div class="cav cav-2"></div>
+        <div><div class="cname">Marco Telli</div><div class="ctxt">Love how it turned out 🎨</div><div class="ctime">45m ago</div></div>
+      </div>
+    </div>
+    <div class="comment-input">
+      <div class="my-av"><div class="my-av-i"></div></div>
+      <div class="cfield">Add a comment…</div>
+      <div class="csend"></div>
+    </div>
+  </div>
+
+</div>
+
+<p class="sub" style="margin-top:8px;">Does this feel right?</p>

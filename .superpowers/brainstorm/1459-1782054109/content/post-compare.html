@@ -1,0 +1,145 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; }
+.sub { font-family: Inter, sans-serif; font-size: 11px; color: #6B5F88; text-align: center; }
+.row { display: flex; gap: 24px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.lbl { font-family: Inter, sans-serif; font-size: 10px; font-weight: 600; color: #6B5F88; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.phone { width: 210px; border-radius: 26px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 16px 40px rgba(0,0,0,0.7); font-family: Inter, sans-serif; }
+
+/* ========== ORIGINAL ========== */
+.orig { background: var(--bg); }
+.o-nav { background: var(--nav); padding: 9px 12px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.o-back { font-size: 9px; color: var(--muted); }
+.o-title { font-family: 'Playfair Display', serif; font-size: 12px; font-weight: 700; color: var(--text); }
+.o-dots { display:flex;flex-direction:column;gap:2px; }
+.o-dot { width:2.5px;height:2.5px;border-radius:50%;background:var(--muted); }
+.o-art { width:100%; height:180px; background:#241830; }
+.o-actions { padding:8px 12px; display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--border); }
+.o-like { font-size:11px; background:linear-gradient(90deg,#FF3CAC,#784BA0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700; }
+.o-act { font-size:9px; color:var(--muted); }
+.o-artist { padding:8px 12px; display:flex; gap:7px; align-items:center; border-bottom:1px solid var(--border); }
+.av { border-radius:50%; background:linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding:2px; flex-shrink:0; }
+.av-i { width:100%; height:100%; border-radius:50%; background:#2A2040; }
+.o-name { font-family:'Playfair Display',serif; font-size:10px; font-weight:700; color:var(--text); }
+.o-handle { font-size:8px; color:var(--muted); margin-top:1px; }
+.follow { font-size:8px; font-weight:600; padding:4px 10px; border-radius:6px; background:linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color:white; margin-left:auto; flex-shrink:0; }
+.o-cap { padding:8px 12px; border-bottom:1px solid var(--border); }
+.o-ctitle { font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:var(--text); margin-bottom:3px; }
+.o-cbody { font-size:8px; color:#9080B8; line-height:1.5; }
+.tags { display:flex; gap:4px; flex-wrap:wrap; margin-top:5px; }
+.tag { font-size:7px; padding:2px 5px; border-radius:99px; background:var(--surface); color:#9080B8; border:1px solid var(--border); }
+.o-cmts { padding:8px 12px 5px; font-family:'Playfair Display',serif; font-size:10px; font-weight:700; color:var(--text); }
+.cmt { padding:4px 12px; display:flex; gap:6px; }
+.cav { border-radius:50%; background:var(--border); flex-shrink:0; margin-top:1px; }
+.cname { font-size:8px; font-weight:600; color:var(--text); }
+.ctxt { font-size:8px; color:var(--muted); margin-top:1px; }
+.cinput { display:flex; align-items:center; gap:6px; padding:7px 12px 10px; border-top:1px solid var(--border); background:var(--nav); }
+.cfield { flex:1; background:var(--surface); border:1px solid var(--border); border-radius:99px; padding:4px 8px; font-size:8px; color:var(--muted); }
+.csend { border-radius:50%; background:linear-gradient(135deg,#FF3CAC,#2B86C5); flex-shrink:0; }
+
+/* ========== NEW (B+D, comments panel separate) ========== */
+.new { background: var(--bg); }
+.n-art-zone { position:relative; height:240px; }
+.n-art { position:absolute; inset:0; background:#1E2838; }
+.n-top { position:absolute; top:0; left:0; right:0; padding:10px 12px; display:flex; align-items:center; justify-content:space-between; background:linear-gradient(rgba(8,6,15,0.75),transparent); }
+.n-back { font-size:9px; color:rgba(240,235,248,0.85); }
+.n-overlay { position:absolute; bottom:0; left:0; right:0; padding:20px 12px 12px; background:linear-gradient(transparent,rgba(8,6,15,0.7) 40%,rgba(8,6,15,0.98)); }
+.n-actions { display:flex; align-items:center; gap:12px; margin-bottom:9px; }
+.n-like { font-size:12px; background:linear-gradient(90deg,#FF3CAC,#784BA0);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:700; }
+.n-act { font-size:9px; color:rgba(240,235,248,0.65); }
+.n-artist { display:flex; align-items:center; gap:8px; }
+.n-name { font-family:'Playfair Display',serif; font-size:11px; font-weight:700; color:white; }
+.n-handle { font-size:8px; color:rgba(240,235,248,0.5); margin-top:1px; }
+
+/* Comment panel — distinct background */
+.n-panel { background:var(--surface); }
+.n-cap { padding:10px 12px 8px; border-bottom:1px solid var(--border); }
+.n-ctitle { font-family:'Playfair Display',serif; font-size:12px; font-weight:700; color:var(--text); margin-bottom:3px; }
+.n-cbody { font-size:8px; color:#9080B8; line-height:1.5; }
+.n-cmts { padding:8px 12px 5px; font-family:'Playfair Display',serif; font-size:10px; font-weight:700; color:var(--text); }
+.n-cinput { display:flex; align-items:center; gap:6px; padding:7px 12px 10px; border-top:1px solid var(--border); }
+.n-cfield { flex:1; background:var(--bg); border:1px solid var(--border); border-radius:99px; padding:4px 8px; font-size:8px; color:var(--muted); }
+</style>
+
+<h2>Original vs New</h2>
+<p class="sub">Left: original layout · Right: full-bleed image + separate comment panel</p>
+
+<div class="row">
+
+  <!-- ORIGINAL -->
+  <div class="col">
+    <div class="phone orig">
+      <div class="o-nav">
+        <span class="o-back">← Back</span>
+        <span class="o-title">Post</span>
+        <div class="o-dots"><div class="o-dot"></div><div class="o-dot"></div><div class="o-dot"></div></div>
+      </div>
+      <div class="o-art"></div>
+      <div class="o-actions">
+        <div style="display:flex;gap:10px;align-items:center;"><span class="o-like">♥ 248</span><span class="o-act">💬 14</span></div>
+        <span class="o-act">🔖</span>
+      </div>
+      <div class="o-artist">
+        <div class="av" style="width:26px;height:26px;"><div class="av-i"></div></div>
+        <div><div class="o-name">Elena Vasquez</div><div class="o-handle">@elena · 2h</div></div>
+        <div class="follow">Follow</div>
+      </div>
+      <div class="o-cap">
+        <div class="o-ctitle">Moonlit Forest</div>
+        <div class="o-cbody">Part 3 of the fantasy portrait series ✦</div>
+        <div class="tags"><span class="tag">#fantasy</span><span class="tag">#portrait</span></div>
+      </div>
+      <div class="o-cmts">Comments</div>
+      <div class="cmt"><div class="cav" style="width:18px;height:18px;"></div><div><div class="cname">Suki</div><div class="ctxt">The lighting is insane 🔥</div></div></div>
+      <div class="cmt"><div class="cav" style="width:18px;height:18px;background:#2E2444;"></div><div><div class="cname">Marco</div><div class="ctxt">Love how it turned out 🎨</div></div></div>
+      <div class="cinput"><div class="cfield">Add a comment…</div><div class="csend" style="width:20px;height:20px;"></div></div>
+    </div>
+    <div class="lbl">Original</div>
+  </div>
+
+  <!-- NEW -->
+  <div class="col">
+    <div class="phone new">
+      <div class="n-art-zone">
+        <div class="n-art"></div>
+        <div class="n-top">
+          <span class="n-back">← Back</span>
+          <div class="o-dots"><div class="o-dot" style="background:rgba(240,235,248,0.6);"></div><div class="o-dot" style="background:rgba(240,235,248,0.6);"></div><div class="o-dot" style="background:rgba(240,235,248,0.6);"></div></div>
+        </div>
+        <div class="n-overlay">
+          <div class="n-actions">
+            <span class="n-like">♥ 248</span>
+            <span class="n-act">💬 14</span>
+            <span class="n-act" style="margin-left:auto;">🔖</span>
+          </div>
+          <div class="n-artist">
+            <div class="av" style="width:28px;height:28px;"><div class="av-i"></div></div>
+            <div><div class="n-name">Elena Vasquez</div><div class="n-handle">@elena · 2h ago</div></div>
+            <div class="follow" style="margin-left:auto;">Follow</div>
+          </div>
+        </div>
+      </div>
+      <!-- Separate comment panel -->
+      <div class="n-panel">
+        <div class="n-cap">
+          <div class="n-ctitle">Moonlit Forest</div>
+          <div class="n-cbody">Part 3 of the fantasy portrait series ✦</div>
+          <div class="tags"><span class="tag" style="background:var(--bg);">#fantasy</span><span class="tag" style="background:var(--bg);">#portrait</span></div>
+        </div>
+        <div class="n-cmts">Comments</div>
+        <div class="cmt" style="padding:4px 12px;"><div class="cav" style="width:18px;height:18px;"></div><div><div class="cname">Suki</div><div class="ctxt">The lighting is insane 🔥</div></div></div>
+        <div class="cmt" style="padding:4px 12px;"><div class="cav" style="width:18px;height:18px;background:#2E2444;"></div><div><div class="cname">Marco</div><div class="ctxt">Love how it turned out 🎨</div></div></div>
+        <div class="n-cinput"><div class="cfield" style="background:var(--bg);border:1px solid var(--border);border-radius:99px;padding:4px 8px;font-size:8px;color:var(--muted);flex:1;">Add a comment…</div><div class="csend" style="width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#FF3CAC,#2B86C5);flex-shrink:0;"></div></div>
+      </div>
+    </div>
+    <div class="lbl">New</div>
+  </div>
+
+</div>
+
+<p class="sub" style="margin-top:8px;">The key difference: image fills more space, artist info sits on the photo, comments live in a separate panel below.</p>

@@ -1,0 +1,287 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px; font-family: Inter, sans-serif; }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; }
+.sub { font-size: 11px; color: #6B5F88; text-align: center; max-width: 680px; }
+.row { display: flex; gap: 16px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.lbl { font-size: 9px; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; text-align: center; }
+
+.phone { width: 224px; background: var(--bg); border-radius: 26px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 16px 50px rgba(0,0,0,0.8); }
+
+/* Banner */
+.banner { width: 100%; height: 90px; position: relative; }
+.banner-art { width: 100%; height: 100%; background: radial-gradient(ellipse at 60% 40%, rgba(120,75,160,0.55), transparent 60%), radial-gradient(ellipse at 15% 70%, rgba(255,60,172,0.2), transparent 55%), linear-gradient(135deg,#1E0D30,#120820); }
+.banner-art-2 { width: 100%; height: 100%; background: radial-gradient(ellipse at 40% 50%, rgba(43,134,197,0.45), transparent 60%), radial-gradient(ellipse at 80% 30%, rgba(120,75,160,0.3), transparent 55%), linear-gradient(135deg,#0A1830,#0E0820); }
+
+/* Avatar overlap */
+.av-wrap { position: relative; margin-top: -28px; margin-left: 12px; z-index: 2; display: inline-block; }
+.av-ring { padding: 2px; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); border-radius: 50%; }
+.av-gap { padding: 2px; background: var(--bg); border-radius: 50%; }
+.av-img { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg,#2A1838,#1E1428); display: block; }
+
+/* Identity */
+.identity { padding: 8px 12px 0; }
+.display-name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: var(--text); line-height: 1.1; }
+.real-name { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+/* Commission open badge */
+.comm-badge { display: inline-flex; align-items: center; gap: 4px; background: rgba(120,75,160,0.15); border: 1px solid rgba(120,75,160,0.3); border-radius: 99px; padding: 2px 8px; margin-top: 6px; }
+.comm-dot { width: 5px; height: 5px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#2B86C5); flex-shrink: 0; }
+.comm-label { font-size: 9px; font-weight: 600; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* Stats row */
+.stats { display: flex; gap: 12px; padding: 8px 12px 0; }
+.stat { font-size: 10px; color: var(--muted); }
+.stat strong { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: var(--text); margin-right: 2px; }
+.mutual { font-size: 10px; color: #2B86C5; }
+
+/* Trust score */
+.trust { display: inline-flex; align-items: center; gap: 5px; background: rgba(240,235,248,0.04); border: 1px solid var(--border); border-radius: 8px; padding: 4px 10px; margin: 7px 12px 0; }
+.trust-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+.trust-label { font-size: 9.5px; font-weight: 700; }
+.trust-score { font-size: 9.5px; color: var(--muted); }
+
+/* Action buttons */
+.actions { display: flex; gap: 6px; padding: 10px 12px 0; }
+.btn-follow { padding: 7px 18px; border-radius: 8px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; font-size: 9px; font-weight: 700; }
+.btn-following { padding: 7px 18px; border-radius: 8px; background: rgba(240,235,248,0.08); border: 1px solid var(--border); color: rgba(240,235,248,0.6); font-size: 9px; font-weight: 600; }
+.btn-msg { padding: 7px 14px; border-radius: 8px; background: rgba(240,235,248,0.08); border: 1px solid var(--border); color: rgba(240,235,248,0.6); font-size: 9px; font-weight: 600; }
+.btn-more { padding: 7px 10px; border-radius: 8px; background: rgba(240,235,248,0.08); border: 1px solid var(--border); color: rgba(240,235,248,0.4); font-size: 11px; line-height: 1; }
+.btn-edit { padding: 7px 14px; border-radius: 8px; background: rgba(240,235,248,0.06); border: 1px solid var(--border); color: rgba(240,235,248,0.6); font-size: 9px; font-weight: 600; }
+.btn-story { padding: 6px 10px; border-radius: 8px; font-size: 9px; font-weight: 700; color: white; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); }
+
+/* Tab pills */
+.tabs { display: flex; gap: 4px; padding: 10px 12px 0; flex-wrap: wrap; }
+.tab { font-size: 9px; font-weight: 600; padding: 4px 12px; border-radius: 99px; color: rgba(240,235,248,0.35); }
+.tab-on { background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; }
+
+/* Post grid */
+.grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5px; margin-top: 10px; background: rgba(240,235,248,0.04); }
+.cell { aspect-ratio: 1; }
+.c1 { background: radial-gradient(ellipse at 60% 40%, rgba(120,75,160,0.5), transparent 60%), linear-gradient(135deg,#2A1838,#1A1030); }
+.c2 { background: radial-gradient(ellipse at 40% 55%, rgba(43,134,197,0.4), transparent 60%), linear-gradient(135deg,#1A2030,#0E1520); }
+.c3 { background: radial-gradient(ellipse at 55% 35%, rgba(255,60,172,0.35), transparent 60%), linear-gradient(135deg,#2A1820,#180E18); }
+.c4 { background: radial-gradient(ellipse at 45% 60%, rgba(220,130,40,0.35), transparent 55%), linear-gradient(135deg,#2A1A08,#181008); }
+.c5 { background: radial-gradient(ellipse at 60% 40%, rgba(72,200,120,0.3), transparent 60%), linear-gradient(135deg,#0A2018,#081810); }
+.c6 { background: radial-gradient(ellipse at 50% 50%, rgba(176,68,248,0.4), transparent 60%), linear-gradient(135deg,#201030,#140A24); }
+.c7 { background: radial-gradient(ellipse at 55% 40%, rgba(255,60,172,0.3), transparent 55%), linear-gradient(135deg,#280E28,#180818); }
+.c8 { background: radial-gradient(ellipse at 45% 55%, rgba(43,134,197,0.35), transparent 55%), linear-gradient(135deg,#0E1828,#080E18); }
+.c9 { background: radial-gradient(ellipse at 60% 45%, rgba(120,75,160,0.4), transparent 60%), linear-gradient(135deg,#1E1030,#120820); }
+
+/* Pinned label */
+.cell-wrap { position: relative; }
+.pin-label { position: absolute; bottom: 3px; left: 3px; font-size: 6px; font-weight: 700; color: white; background: rgba(0,0,0,0.5); padding: 1px 4px; border-radius: 3px; }
+
+/* About tab content */
+.about-body { padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.about-bio { font-size: 9px; color: var(--muted); line-height: 1.7; }
+.about-section { }
+.about-title { font-size: 7.5px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 4px; }
+.style-pill { display: inline-flex; font-size: 8px; padding: 2px 9px; border-radius: 99px; background: rgba(240,235,248,0.07); color: rgba(240,235,248,0.55); border: 1px solid var(--border); margin-right: 4px; margin-bottom: 4px; }
+</style>
+
+<h2>Artist Profile — visual redesign</h2>
+<p class="sub">Same layout. New visual identity: Playfair Display on names, updated gradient, darker tokens.</p>
+
+<div class="row">
+
+  <!-- Visitor view (other artist's profile) -->
+  <div class="col">
+    <div class="phone">
+      <!-- Banner -->
+      <div class="banner"><div class="banner-art" style="width:100%;height:100%;"></div></div>
+
+      <!-- Avatar -->
+      <div class="av-wrap">
+        <div class="av-ring"><div class="av-gap"><div class="av-img"></div></div></div>
+      </div>
+
+      <!-- Identity -->
+      <div class="identity">
+        <div class="display-name">Elena Vasquez</div>
+        <div class="real-name">@elenadraws</div>
+        <div class="comm-badge"><div class="comm-dot"></div><span class="comm-label">Commission open</span></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat"><strong>84</strong> posts</div>
+        <div class="stat"><strong>2.4k</strong> followers</div>
+        <div class="stat"><strong>312</strong> following</div>
+        <div class="mutual">3 mutual</div>
+      </div>
+
+      <!-- Trust score -->
+      <div style="padding:0 12px;margin-top:7px;">
+        <div class="trust">
+          <div class="trust-dot" style="background:#48C878;"></div>
+          <span class="trust-label" style="color:#48C878;">Verified Artist</span>
+          <span class="trust-score">4.8 / 5.0</span>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="actions">
+        <div class="btn-follow">Follow</div>
+        <div class="btn-msg">Message</div>
+        <div class="btn-more">···</div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <div class="tab tab-on">Posts</div>
+        <div class="tab">Shop</div>
+        <div class="tab">Commissions</div>
+        <div class="tab">About</div>
+      </div>
+
+      <!-- Post grid -->
+      <div class="grid">
+        <div class="cell-wrap"><div class="cell c1"></div><div class="pin-label">Pinned</div></div>
+        <div class="cell c2"></div>
+        <div class="cell c3"></div>
+        <div class="cell c4"></div>
+        <div class="cell c5"></div>
+        <div class="cell c6"></div>
+        <div class="cell c7"></div>
+        <div class="cell c8"></div>
+        <div class="cell c9"></div>
+      </div>
+    </div>
+    <div class="lbl">Visitor view<br>Posts tab</div>
+  </div>
+
+  <!-- Own profile (edit + story) -->
+  <div class="col">
+    <div class="phone">
+      <!-- Banner -->
+      <div class="banner"><div class="banner-art-2" style="width:100%;height:100%;"></div></div>
+
+      <!-- Avatar -->
+      <div class="av-wrap">
+        <div class="av-ring" style="opacity:0.4;"><div class="av-gap"><div class="av-img" style="background:linear-gradient(135deg,#1E2838,#0E1520);"></div></div></div>
+      </div>
+
+      <!-- Identity -->
+      <div class="identity">
+        <div class="display-name">Marco Silva</div>
+        <div class="real-name">@marcoart</div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat"><strong>127</strong> posts</div>
+        <div class="stat"><strong>5.1k</strong> followers</div>
+        <div class="stat"><strong>88</strong> following</div>
+      </div>
+
+      <!-- Action buttons — own profile -->
+      <div class="actions">
+        <div class="btn-edit">Edit profile</div>
+        <div class="btn-story">+ Story</div>
+      </div>
+
+      <!-- Tabs -->
+      <div class="tabs">
+        <div class="tab tab-on">Posts</div>
+        <div class="tab">Shop</div>
+        <div class="tab">Commissions</div>
+        <div class="tab">About</div>
+      </div>
+
+      <!-- Post grid -->
+      <div class="grid">
+        <div class="cell c2"></div>
+        <div class="cell c1"></div>
+        <div class="cell c4"></div>
+        <div class="cell c5"></div>
+        <div class="cell c3"></div>
+        <div class="cell c7"></div>
+        <div class="cell c6"></div>
+        <div class="cell c8"></div>
+        <div class="cell c9"></div>
+      </div>
+    </div>
+    <div class="lbl">Own profile<br>Posts tab</div>
+  </div>
+
+  <!-- Following state + About tab -->
+  <div class="col">
+    <div class="phone">
+      <!-- Banner -->
+      <div class="banner"><div class="banner-art" style="width:100%;height:100%;"></div></div>
+
+      <!-- Avatar (has story — bright ring) -->
+      <div class="av-wrap">
+        <div class="av-ring"><div class="av-gap"><div class="av-img"></div></div></div>
+      </div>
+
+      <!-- Identity -->
+      <div class="identity">
+        <div class="display-name">Elena Vasquez</div>
+        <div class="real-name">@elenadraws</div>
+        <div class="comm-badge"><div class="comm-dot"></div><span class="comm-label">Commission open</span></div>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats">
+        <div class="stat"><strong>84</strong> posts</div>
+        <div class="stat"><strong>2.4k</strong> followers</div>
+        <div class="stat"><strong>312</strong> following</div>
+      </div>
+
+      <!-- Trust -->
+      <div style="padding:0 12px;margin-top:7px;">
+        <div class="trust">
+          <div class="trust-dot" style="background:#48C878;"></div>
+          <span class="trust-label" style="color:#48C878;">Verified Artist</span>
+          <span class="trust-score">4.8 / 5.0</span>
+        </div>
+      </div>
+
+      <!-- Following state -->
+      <div class="actions">
+        <div class="btn-following">Following</div>
+        <div class="btn-msg">Message</div>
+        <div class="btn-more">···</div>
+      </div>
+
+      <!-- About tab -->
+      <div class="tabs">
+        <div class="tab">Posts</div>
+        <div class="tab">Shop</div>
+        <div class="tab">Commissions</div>
+        <div class="tab tab-on">About</div>
+      </div>
+
+      <div class="about-body">
+        <div class="about-section">
+          <div class="about-title">Bio</div>
+          <div class="about-bio">Fantasy illustrator based in Barcelona. I draw characters, worlds, and the things between them. 🌙</div>
+        </div>
+        <div class="about-section">
+          <div class="about-title">Styles</div>
+          <div>
+            <span class="style-pill">Fantasy</span>
+            <span class="style-pill">Portrait</span>
+            <span class="style-pill">Character design</span>
+            <span class="style-pill">Dark art</span>
+          </div>
+        </div>
+        <div class="about-section">
+          <div class="about-title">Commission details</div>
+          <div class="about-bio">Open for character commissions, fan art, OC work. I respond within 48h. Bust from $80, half body from $140.</div>
+        </div>
+      </div>
+    </div>
+    <div class="lbl">Following state<br>About tab</div>
+  </div>
+
+</div>
+
+<p class="sub" style="margin-top:4px;">
+  Changes: display name → Playfair Display serif · gradient updated (#FF3CAC→#784BA0→#2B86C5) · background #0F0D14 · "Follow" uses full gradient · "Following" muted outline · commission badge uses new tokens · trust score on design surface
+</p>

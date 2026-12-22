@@ -1,0 +1,288 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; }
+body { background: #08060F; padding: 24px 16px; display: flex; flex-direction: row; align-items: flex-start; justify-content: center; gap: 28px; font-family: Inter, sans-serif; color: var(--text); flex-wrap: wrap; }
+
+.col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.col-lbl { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-align: center; }
+
+.page { width: 420px; max-width: 100%; background: var(--bg); border-radius: 16px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.8); padding: 24px 24px 32px; }
+
+/* shared atoms */
+.back { font-size: 12px; color: var(--muted); margin-bottom: 14px; }
+.pg-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; margin-bottom: 20px; }
+
+/* tabs — underline style */
+.tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--border); margin-bottom: 24px; }
+.tab { font-size: 13px; font-weight: 500; padding-bottom: 10px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tab-active { color: var(--text); border-bottom: 2px solid; border-image: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5) 1; }
+
+/* section heading within tab */
+.sec-head { font-size: 9px; font-weight: 700; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; padding: 14px 0 10px; }
+.sec-head:first-of-type { padding-top: 0; }
+
+/* two-column rows */
+.row { display: grid; grid-template-columns: 120px 1fr; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--border); }
+.row-top { align-items: flex-start; padding: 14px 0; }
+.row:last-of-type { border-bottom: none; }
+
+.lbl { font-size: 12px; font-weight: 500; color: var(--muted); line-height: 1.4; }
+.sub-lbl { font-size: 10px; color: rgba(107,95,136,0.65); margin-top: 3px; }
+
+.inp { width: 100%; background: rgba(240,235,248,0.05); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 13px; color: var(--text); font-family: Inter, sans-serif; }
+.inp-muted { color: var(--muted); }
+.ta { width: 100%; background: rgba(240,235,248,0.05); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 13px; color: var(--muted); height: 72px; resize: none; font-family: Inter, sans-serif; }
+.char-count { font-size: 10px; color: var(--muted); text-align: right; margin-top: 4px; }
+
+/* avatar */
+.av-row { display: flex; align-items: center; gap: 10px; }
+.avatar { width: 48px; height: 48px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 2px; flex-shrink: 0; }
+.avatar-inner { width: 100%; height: 100%; border-radius: 50%; background: #2A1838; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: rgba(240,235,248,0.6); }
+.av-btns { display: flex; flex-direction: column; gap: 5px; }
+
+/* banner preview */
+.banner-prev { width: 100%; height: 52px; border-radius: 9px; border: 1px dashed var(--border); display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--muted); margin-bottom: 7px; background: rgba(240,235,248,0.02); }
+
+/* buttons */
+.bs { font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 7px; display: inline-block; }
+.bp { background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: #fff; }
+.bg { background: rgba(240,235,248,0.06); border: 1px solid var(--border); color: var(--muted); }
+
+/* toggle */
+.toggle { width: 42px; height: 24px; border-radius: 99px; display: flex; align-items: center; padding: 2px; flex-shrink: 0; }
+.t-on { background: linear-gradient(90deg,#FF3CAC,#784BA0); }
+.t-off { background: rgba(240,235,248,0.1); border: 1px solid var(--border); }
+.thumb { width: 20px; height: 20px; border-radius: 50%; background: white; box-shadow: 0 1px 4px rgba(0,0,0,.4); }
+.thumb-on { margin-left: auto; }
+
+/* links */
+.links-col { display: flex; flex-direction: column; gap: 6px; }
+.lr { display: flex; align-items: center; gap: 7px; }
+.li { font-size: 13px; width: 22px; text-align: center; flex-shrink: 0; }
+.linp { flex: 1; background: rgba(240,235,248,0.05); border: 1px solid var(--border); border-radius: 7px; padding: 7px 10px; font-size: 12px; color: var(--muted); }
+.linp-filled { color: var(--text); }
+
+/* save button */
+.save-btn { width: 100%; padding: 11px; border-radius: 9px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; font-size: 13px; font-weight: 700; text-align: center; margin-top: 20px; }
+
+/* ── account tab specific ── */
+.acc-row { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; padding: 13px 0; border-bottom: 1px solid var(--border); }
+.acc-row:last-of-type { border-bottom: none; }
+.acc-lbl { font-size: 13px; font-weight: 500; color: var(--text); }
+.acc-sub { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.acc-chevron { font-size: 17px; color: var(--muted); }
+.acc-val { font-size: 12px; color: var(--muted); }
+
+/* expanded username/password section */
+.expanded { padding: 14px 0; border-bottom: 1px solid var(--border); }
+.exp-back { font-size: 11px; color: var(--muted); margin-bottom: 10px; }
+.exp-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 12px; }
+.exp-inp { width: 100%; background: rgba(240,235,248,0.05); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 13px; color: var(--muted); margin-bottom: 7px; }
+.exp-save { width: 100%; padding: 9px; border-radius: 8px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; font-size: 12px; font-weight: 700; text-align: center; margin-top: 4px; }
+
+/* blocked */
+.blocked-head { font-size: 9px; font-weight: 700; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; padding: 14px 0 10px; }
+.bl-row { display: flex; align-items: center; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--border); }
+.bl-row:last-child { border-bottom: none; }
+.bl-av { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg,#2A1838,#1A2030); border: 1px solid var(--border); flex-shrink: 0; }
+.bl-name { flex: 1; font-size: 12px; color: var(--text); font-weight: 500; }
+.bl-btn { font-size: 11px; color: var(--muted); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: rgba(240,235,248,0.04); }
+</style>
+
+
+<!-- PROFILE TAB -->
+<div class="col">
+  <div class="col-lbl">Profile tab</div>
+  <div class="page">
+    <div class="back">← Back to profile</div>
+    <div class="pg-title">Settings</div>
+    <div class="tabs">
+      <div class="tab tab-active">Profile</div>
+      <div class="tab">Account</div>
+    </div>
+
+    <div class="sec-head">Appearance</div>
+
+    <div class="row">
+      <div class="lbl">Photo<div class="sub-lbl">Your public avatar</div></div>
+      <div class="av-row">
+        <div class="avatar"><div class="avatar-inner">GT</div></div>
+        <div class="av-btns">
+          <div class="bs bp">Upload photo</div>
+          <div class="bs bg">Remove</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="row row-top">
+      <div class="lbl">Banner<div class="sub-lbl">Top of your profile</div></div>
+      <div>
+        <div class="banner-prev">No banner — gradient will be used</div>
+        <div class="bs bg">Upload banner</div>
+      </div>
+    </div>
+
+    <div class="sec-head">Identity</div>
+
+    <div class="row">
+      <div class="lbl">Display name</div>
+      <div class="inp">Gavriel Teller</div>
+    </div>
+
+    <div class="row">
+      <div class="lbl">Show real name<div class="sub-lbl">On your public profile</div></div>
+      <div class="toggle t-off"><div class="thumb"></div></div>
+    </div>
+
+    <div class="row row-top">
+      <div class="lbl">Bio<div class="sub-lbl">Up to 160 chars</div></div>
+      <div>
+        <div class="ta">Fantasy illustrator. Open for commissions. I paint characters, worlds, and the things between them.</div>
+        <div class="char-count">78 / 160</div>
+      </div>
+    </div>
+
+    <div class="sec-head">Links</div>
+
+    <div class="row">
+      <div class="lbl">Website</div>
+      <div class="lr"><div class="li">🌐</div><div class="linp linp-filled">gavrielteller.art</div></div>
+    </div>
+    <div class="row">
+      <div class="lbl">Twitter / X</div>
+      <div class="lr"><div class="li" style="font-size:10px;font-weight:700;color:var(--muted);">𝕏</div><div class="linp">@handle</div></div>
+    </div>
+    <div class="row">
+      <div class="lbl">Instagram</div>
+      <div class="lr"><div class="li">📸</div><div class="linp">@handle</div></div>
+    </div>
+    <div class="row">
+      <div class="lbl">ArtStation</div>
+      <div class="lr"><div class="li">🎨</div><div class="linp">username</div></div>
+    </div>
+
+    <div class="save-btn">Save changes</div>
+  </div>
+</div>
+
+
+<!-- ACCOUNT TAB — collapsed -->
+<div class="col">
+  <div class="col-lbl">Account tab</div>
+  <div class="page">
+    <div class="back">← Back to profile</div>
+    <div class="pg-title">Settings</div>
+    <div class="tabs">
+      <div class="tab">Profile</div>
+      <div class="tab tab-active">Account</div>
+    </div>
+
+    <div class="sec-head">Preferences</div>
+
+    <div class="acc-row">
+      <div>
+        <div class="acc-lbl">Commissions</div>
+        <div class="acc-sub">Visible on your profile</div>
+      </div>
+      <div class="toggle t-on"><div class="thumb thumb-on"></div></div>
+    </div>
+
+    <div class="acc-row">
+      <div>
+        <div class="acc-lbl">Location-based ad targeting</div>
+        <div class="acc-sub">Opt out to disable location ads</div>
+      </div>
+      <div class="toggle t-off"><div class="thumb"></div></div>
+    </div>
+
+    <div class="sec-head">Account</div>
+
+    <div class="acc-row">
+      <div>
+        <div class="acc-lbl">Username</div>
+        <div class="acc-sub">@gavrielteller</div>
+      </div>
+      <div class="acc-chevron">›</div>
+    </div>
+
+    <div class="acc-row">
+      <div class="acc-lbl">Password</div>
+      <div class="acc-chevron">›</div>
+    </div>
+
+    <div class="acc-row">
+      <div class="acc-lbl">Email</div>
+      <div class="acc-val">gavrielteller@gmail.com</div>
+    </div>
+
+    <div class="blocked-head">Blocked accounts</div>
+
+    <div class="bl-row">
+      <div class="bl-av"></div>
+      <div class="bl-name">@spammy_user</div>
+      <div class="bl-btn">Unblock</div>
+    </div>
+    <div class="bl-row">
+      <div class="bl-av" style="background:linear-gradient(135deg,#1A2838,#0E1820);"></div>
+      <div class="bl-name">@another_person</div>
+      <div class="bl-btn">Unblock</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- ACCOUNT TAB — username expanded -->
+<div class="col">
+  <div class="col-lbl">Account tab — username expanded</div>
+  <div class="page">
+    <div class="back">← Back to profile</div>
+    <div class="pg-title">Settings</div>
+    <div class="tabs">
+      <div class="tab">Profile</div>
+      <div class="tab tab-active">Account</div>
+    </div>
+
+    <div class="sec-head">Preferences</div>
+
+    <div class="acc-row">
+      <div>
+        <div class="acc-lbl">Commissions</div>
+        <div class="acc-sub">Visible on your profile</div>
+      </div>
+      <div class="toggle t-on"><div class="thumb thumb-on"></div></div>
+    </div>
+
+    <div class="acc-row">
+      <div>
+        <div class="acc-lbl">Location-based ad targeting</div>
+        <div class="acc-sub">Opt out to disable location ads</div>
+      </div>
+      <div class="toggle t-off"><div class="thumb"></div></div>
+    </div>
+
+    <div class="sec-head">Account</div>
+
+    <!-- Username expanded inline -->
+    <div class="expanded">
+      <div class="exp-back">← Back</div>
+      <div class="exp-title">Change username</div>
+      <div class="exp-inp" style="color:rgba(240,235,248,0.3);">Current: @gavrielteller</div>
+      <div class="exp-inp">New username…</div>
+      <div class="exp-save">Save username</div>
+    </div>
+
+    <div class="acc-row">
+      <div class="acc-lbl">Password</div>
+      <div class="acc-chevron">›</div>
+    </div>
+
+    <div class="acc-row">
+      <div class="acc-lbl">Email</div>
+      <div class="acc-val">gavrielteller@gmail.com</div>
+    </div>
+
+    <div class="blocked-head">Blocked accounts</div>
+    <div style="font-size:12px;color:var(--muted);padding:8px 0;">You haven't blocked anyone.</div>
+  </div>
+</div>

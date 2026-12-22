@@ -1,0 +1,274 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px; font-family: Inter, sans-serif; color: var(--text); }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; }
+.sub { font-size: 11px; color: #6B5F88; text-align: center; max-width: 680px; }
+.row { display: flex; gap: 20px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.lbl { font-size: 9px; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; text-align: center; }
+
+.page { width: 300px; background: var(--bg); border-radius: 14px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.8); padding: 22px 18px 26px; }
+
+/* Title */
+.page-title { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.page-sub { font-size: 10px; color: var(--muted); margin-bottom: 18px; }
+
+/* Status toggle — top of page */
+.status-row { display: flex; gap: 5px; margin-bottom: 18px; }
+.s-btn { flex: 1; text-align: center; padding: 8px 0; border-radius: 8px; font-size: 10px; font-weight: 700; border: 1px solid var(--border); color: var(--muted); background: rgba(240,235,248,0.03); cursor: pointer; }
+.s-btn-open { background: rgba(72,200,120,0.12); color: #48C878; border-color: rgba(72,200,120,0.3); }
+.s-btn-dot { width: 5px; height: 5px; border-radius: 50%; background: #48C878; display: inline-block; margin-right: 4px; }
+
+/* 2×2 metric grid */
+.metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 18px; }
+.metric { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 13px 14px; }
+.metric-label { font-size: 8.5px; color: var(--muted); margin-bottom: 5px; }
+.metric-num { font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: var(--text); }
+.metric-sub { font-size: 8px; color: var(--muted); margin-top: 3px; }
+.metric-accent { border-color: rgba(120,75,160,0.35); background: linear-gradient(var(--surface),var(--surface)) padding-box, linear-gradient(135deg,rgba(255,60,172,0.18),rgba(43,134,197,0.18)) border-box; }
+.metric-num-accent { background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+/* Section head */
+.section-head { font-size: 9px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 8px; }
+
+/* Active work list */
+.work-list { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 18px; }
+.work-row { display: flex; align-items: center; gap: 10px; padding: 10px 13px; border-bottom: 1px solid var(--border); }
+.work-row:last-child { border-bottom: none; }
+.av { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 1.5px; flex-shrink: 0; }
+.av-i { width: 100%; height: 100%; border-radius: 50%; }
+.work-buyer { font-size: 11px; font-weight: 600; color: var(--text); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.prog-wrap { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+.prog-bar { width: 44px; height: 3px; border-radius: 2px; background: var(--border); }
+.prog-fill { height: 100%; border-radius: 2px; background: linear-gradient(90deg,#FF3CAC,#2B86C5); }
+.prog-pct { font-size: 8px; color: var(--muted); width: 22px; text-align: right; }
+.work-badge { font-size: 8px; font-weight: 700; padding: 2px 7px; border-radius: 4px; flex-shrink: 0; }
+.badge-pend { background: rgba(255,180,60,0.12); color: #FFB43C; border: 1px solid rgba(255,180,60,0.25); }
+.badge-deliv { background: rgba(120,75,160,0.15); color: #B090D8; border: 1px solid rgba(120,75,160,0.3); }
+
+/* Shop bar chart */
+.bar-chart { display: flex; gap: 3px; align-items: flex-end; height: 36px; margin-bottom: 18px; }
+.bar { flex: 1; border-radius: 2px 2px 0 0; background: rgba(120,75,160,0.25); }
+.bar-hi { background: linear-gradient(180deg,#FF3CAC,#784BA0); }
+.bar-labels { display: flex; gap: 3px; margin-top: 4px; }
+.bar-label { flex: 1; font-size: 6.5px; color: var(--muted); text-align: center; }
+
+/* Shop sales list */
+.sales-list { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; margin-bottom: 18px; }
+.sale-row { display: flex; align-items: center; gap: 10px; padding: 10px 13px; border-bottom: 1px solid var(--border); }
+.sale-row:last-child { border-bottom: none; }
+.sale-thumb { width: 34px; height: 34px; border-radius: 7px; flex-shrink: 0; border: 1px solid var(--border); }
+.sale-t1 { background: linear-gradient(135deg,#2A1838,#1A1030); }
+.sale-t2 { background: linear-gradient(135deg,#1A2030,#0E1520); }
+.sale-title { font-size: 11px; font-weight: 600; color: var(--text); }
+.sale-buyer { font-size: 9px; color: var(--muted); margin-top: 2px; }
+.sale-amt { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: var(--text); text-align: right; flex-shrink: 0; }
+.sale-date { font-size: 9px; color: var(--muted); text-align: right; margin-top: 2px; }
+
+/* Settings section */
+.settings-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px; margin-bottom: 18px; }
+.field-label { font-size: 8.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 8px; }
+.input-field { width: 100%; background: rgba(240,235,248,0.05); border: 1px solid var(--border); border-radius: 7px; padding: 8px 11px; font-size: 11px; color: var(--muted); margin-bottom: 12px; }
+.price-row { display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; border-radius: 7px; background: rgba(240,235,248,0.04); border: 1px solid var(--border); margin-bottom: 5px; }
+.price-lbl { font-size: 11px; color: var(--muted); }
+.price-val { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: var(--text); }
+.price-rm { font-size: 9px; color: var(--muted); }
+.add-row { display: flex; gap: 5px; margin-top: 6px; }
+.add-field { flex: 1; background: rgba(240,235,248,0.05); border: 1px solid var(--border); border-radius: 7px; padding: 7px 9px; font-size: 10px; color: var(--muted); }
+.add-btn { padding: 7px 12px; border-radius: 7px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; font-size: 10px; font-weight: 700; }
+.divider { border-top: 1px solid var(--border); margin: 13px 0; }
+.card-thumbs { display: flex; gap: 7px; flex-wrap: wrap; margin-bottom: 8px; }
+.card-thumb { width: 52px; height: 52px; border-radius: 7px; border: 1px solid var(--border); position: relative; }
+.ct1 { background: linear-gradient(135deg,#2A1838,#1A1030); }
+.ct2 { background: linear-gradient(135deg,#1A2030,#0E1520); }
+.ct-x { position: absolute; top: -4px; right: -4px; width: 13px; height: 13px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); font-size: 7.5px; color: var(--muted); display: flex; align-items: center; justify-content: center; }
+.card-add { width: 52px; height: 52px; border-radius: 7px; border: 1px dashed var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--muted); font-weight: 300; }
+.style-pills { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 8px; }
+.style-pill { display: flex; align-items: center; gap: 3px; font-size: 10px; padding: 2px 8px; border-radius: 99px; background: rgba(120,75,160,0.14); color: #B090D8; border: 1px solid rgba(120,75,160,0.28); }
+.save-btn { width: 100%; padding: 10px 0; border-radius: 8px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; font-size: 12px; font-weight: 700; text-align: center; margin-top: 14px; }
+
+/* Commission form options */
+.cat-card { background: rgba(240,235,248,0.03); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; margin-bottom: 8px; }
+.cat-name { font-size: 11px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.cat-opts { display: flex; flex-wrap: wrap; gap: 4px; }
+.cat-opt { font-size: 9px; padding: 2px 8px; border-radius: 99px; background: rgba(240,235,248,0.07); color: rgba(240,235,248,0.5); border: 1px solid var(--border); }
+.cat-actions { display: flex; gap: 8px; margin-top: 8px; }
+.cat-edit { font-size: 9px; color: var(--muted); }
+.cat-del { font-size: 9px; color: #F06060; }
+</style>
+
+<h2>Artist Dashboard — final</h2>
+<p class="sub">Option B locked. Status toggle at top · 2×2 metric grid · progress bars on active work · bar chart for shop sales.</p>
+
+<div class="row">
+
+  <!-- Top of page: status + metrics + active work -->
+  <div class="col">
+    <div class="page">
+      <div class="page-title">Artist Dashboard</div>
+      <div class="page-sub">Manage commissions and track your business.</div>
+
+      <div class="status-row">
+        <div class="s-btn s-btn-open"><span class="s-btn-dot"></span>Open</div>
+        <div class="s-btn">Limited</div>
+        <div class="s-btn">Closed</div>
+      </div>
+
+      <div class="metrics">
+        <div class="metric metric-accent">
+          <div class="metric-label">Total earned</div>
+          <div class="metric-num metric-num-accent">$2,840</div>
+          <div class="metric-sub">all time</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">In escrow</div>
+          <div class="metric-num">$420</div>
+          <div class="metric-sub">3 active</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Shop revenue</div>
+          <div class="metric-num">$540</div>
+          <div class="metric-sub">18 sales</div>
+        </div>
+        <div class="metric">
+          <div class="metric-label">Trust rating</div>
+          <div class="metric-num">4.8</div>
+          <div class="metric-sub">Verified Artist</div>
+        </div>
+      </div>
+
+      <div class="section-head">Active work</div>
+      <div class="work-list">
+        <div class="work-row">
+          <div class="av"><div class="av-i" style="background:#2A1838;"></div></div>
+          <div class="work-buyer">@gavrielteller</div>
+          <div class="prog-wrap">
+            <div class="prog-bar"><div class="prog-fill" style="width:65%;"></div></div>
+            <div class="prog-pct">65%</div>
+          </div>
+        </div>
+        <div class="work-row">
+          <div class="av"><div class="av-i" style="background:#1E2838;"></div></div>
+          <div class="work-buyer">@suki_art</div>
+          <div class="work-badge badge-pend">Pending</div>
+        </div>
+        <div class="work-row">
+          <div class="av"><div class="av-i" style="background:#2A1818;"></div></div>
+          <div class="work-buyer">@marco_paints</div>
+          <div class="work-badge badge-deliv">Delivered</div>
+        </div>
+      </div>
+
+      <div class="section-head">Shop sales — last 7 days</div>
+      <div class="bar-chart">
+        <div class="bar" style="height:30%;"></div>
+        <div class="bar" style="height:50%;"></div>
+        <div class="bar bar-hi" style="height:90%;"></div>
+        <div class="bar" style="height:40%;"></div>
+        <div class="bar bar-hi" style="height:100%;"></div>
+        <div class="bar" style="height:20%;"></div>
+        <div class="bar" style="height:55%;"></div>
+      </div>
+      <div class="bar-labels">
+        <div class="bar-label">Mon</div><div class="bar-label">Tue</div><div class="bar-label">Wed</div>
+        <div class="bar-label">Thu</div><div class="bar-label">Fri</div><div class="bar-label">Sat</div><div class="bar-label">Sun</div>
+      </div>
+    </div>
+    <div class="lbl">Top of page<br>status · metrics · active work</div>
+  </div>
+
+  <!-- Bottom of page: sales + settings + categories -->
+  <div class="col">
+    <div class="page">
+      <div class="section-head" style="margin-top:4px;">Recent shop sales</div>
+      <div class="sales-list">
+        <div class="sale-row">
+          <div class="sale-thumb sale-t1"></div>
+          <div style="flex:1;min-width:0;"><div class="sale-title">Dragon Print — A3</div><div class="sale-buyer">@gavrielteller</div></div>
+          <div><div class="sale-amt">$27</div><div class="sale-date">Jun 20</div></div>
+        </div>
+        <div class="sale-row">
+          <div class="sale-thumb sale-t2"></div>
+          <div style="flex:1;min-width:0;"><div class="sale-title">Fantasy Sticker Pack</div><div class="sale-buyer">@suki_art</div></div>
+          <div><div class="sale-amt">$12</div><div class="sale-date">Jun 18</div></div>
+        </div>
+        <div class="sale-row">
+          <div class="sale-thumb" style="background:linear-gradient(135deg,#2A1820,#180E18);"></div>
+          <div style="flex:1;min-width:0;"><div class="sale-title">Character Sheet PDF</div><div class="sale-buyer">@priya_draws</div></div>
+          <div><div class="sale-amt">$8</div><div class="sale-date">Jun 15</div></div>
+        </div>
+      </div>
+
+      <div class="section-head">Commission settings</div>
+      <div class="settings-card">
+        <div class="field-label">Description</div>
+        <div class="input-field" style="height:52px;font-size:10px;">Fantasy illustrator. Open for OC commissions and fan art. I respond within 48h.</div>
+
+        <div class="field-label">Turnaround time</div>
+        <div class="input-field">7–14 days</div>
+
+        <div class="field-label">Price ranges</div>
+        <div class="price-row"><span class="price-lbl">Bust</span><div style="display:flex;align-items:center;gap:10px;"><span class="price-val">$80</span><span class="price-rm">Remove</span></div></div>
+        <div class="price-row"><span class="price-lbl">Half body</span><div style="display:flex;align-items:center;gap:10px;"><span class="price-val">$140</span><span class="price-rm">Remove</span></div></div>
+        <div class="price-row"><span class="price-lbl">Full body</span><div style="display:flex;align-items:center;gap:10px;"><span class="price-val">$220</span><span class="price-rm">Remove</span></div></div>
+        <div class="add-row">
+          <div class="add-field">Label</div>
+          <div class="add-field" style="width:64px;">Price</div>
+          <div class="add-btn">Add</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field-label">Commission card images</div>
+        <div class="card-thumbs">
+          <div class="card-thumb ct1"><div class="ct-x">×</div></div>
+          <div class="card-thumb ct2"><div class="ct-x">×</div></div>
+          <div class="card-add">+</div>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="field-label">Art styles</div>
+        <div class="style-pills">
+          <div class="style-pill">Fantasy ×</div>
+          <div class="style-pill">Portrait ×</div>
+          <div class="style-pill">Character ×</div>
+          <div class="style-pill">Dark art ×</div>
+        </div>
+        <div class="add-row">
+          <div class="add-field" style="flex:1;">Type a style…</div>
+          <div class="add-btn" style="background:rgba(240,235,248,0.07);border:1px solid var(--border);color:var(--muted);">Add</div>
+        </div>
+
+        <div class="save-btn">Save settings</div>
+      </div>
+
+      <div class="section-head">Commission form options</div>
+      <div class="cat-card">
+        <div class="cat-name">Art Style</div>
+        <div class="cat-opts">
+          <div class="cat-opt">Anime</div>
+          <div class="cat-opt">Realistic</div>
+          <div class="cat-opt">Chibi</div>
+          <div class="cat-opt">Semi-realistic</div>
+        </div>
+        <div class="cat-actions"><span class="cat-edit">Edit</span><span class="cat-del">Delete</span></div>
+      </div>
+      <div class="cat-card">
+        <div class="cat-name">Background</div>
+        <div class="cat-opts">
+          <div class="cat-opt">None</div>
+          <div class="cat-opt">Simple</div>
+          <div class="cat-opt">Detailed</div>
+        </div>
+        <div class="cat-actions"><span class="cat-edit">Edit</span><span class="cat-del">Delete</span></div>
+      </div>
+    </div>
+    <div class="lbl">Bottom of page<br>sales · settings · form options</div>
+  </div>
+
+</div>
+
+<p class="sub" style="margin-top:4px;">Status toggle at top · 2×2 Playfair metric grid (total earned in gradient accent) · progress bars on in-flight work · 7-day bar chart · sales list · settings card · form categories</p>

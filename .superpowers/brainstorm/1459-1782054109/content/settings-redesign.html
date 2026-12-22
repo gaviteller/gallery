@@ -1,0 +1,328 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 24px 16px; display: flex; flex-direction: row; align-items: flex-start; justify-content: center; gap: 28px; font-family: Inter, sans-serif; color: var(--text); flex-wrap: wrap; }
+
+.col { display: flex; flex-direction: column; gap: 12px; align-items: center; }
+.col-label { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-align: center; }
+
+/* Page wrapper */
+.page { width: 420px; max-width: 100%; background: var(--bg); border-radius: 16px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.8); padding: 24px 20px 32px; }
+
+/* Back link */
+.back { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap-: 4px; margin-bottom: 16px; }
+
+/* Page title */
+.page-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 20px; }
+
+/* Tabs */
+.tabs { display: flex; gap: 24px; border-bottom: 1px solid var(--border); margin-bottom: 20px; }
+.tab { font-size: 13px; font-weight: 500; padding-bottom: 10px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.tab-active { color: var(--text); border-bottom: 2px solid transparent; background: linear-gradient(var(--bg), var(--bg)) padding-box, linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5) border-box; border-bottom: 2px solid; border-image: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5) 1; }
+
+/* Cards */
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 10px; }
+.card:last-child { margin-bottom: 0; }
+
+/* Section label */
+.sec-label { font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+
+/* Avatar row */
+.avatar-row { display: flex; align-items: center; gap: 16px; }
+.avatar { width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 2.5px; flex-shrink: 0; }
+.avatar-inner { width: 100%; height: 100%; border-radius: 50%; background: #2A1838; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: rgba(240,235,248,0.6); }
+.avatar-actions { display: flex; flex-direction: column; gap: 4px; }
+.avatar-name { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.btn-sm { display: inline-block; font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 7px; }
+.btn-primary-sm { background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: #fff; }
+.btn-ghost-sm { background: rgba(240,235,248,0.06); border: 1px solid var(--border); color: var(--muted); }
+
+/* Banner */
+.banner-preview { width: 100%; height: 72px; border-radius: 10px; background: linear-gradient(90deg,#FF3CAC22,#784BA022,#2B86C522); border: 1px dashed var(--border); display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+.banner-preview-filled { background: linear-gradient(135deg,#2A1838,#1A2030); display: flex; align-items: flex-end; padding: 8px; }
+.banner-row { display: flex; gap: 6px; }
+
+/* Form fields */
+.field { margin-bottom: 14px; }
+.field:last-child { margin-bottom: 0; }
+.field-label { font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 7px; }
+.input { width: 100%; background: rgba(240,235,248,0.05); border: 1px solid var(--border); border-radius: 9px; padding: 9px 12px; font-size: 13px; color: var(--text); font-family: Inter, sans-serif; }
+.textarea { width: 100%; background: rgba(240,235,248,0.05); border: 1px solid var(--border); border-radius: 9px; padding: 9px 12px; font-size: 13px; color: var(--muted); font-family: Inter, sans-serif; height: 68px; resize: none; }
+.char-count { font-size: 10px; color: var(--muted); text-align: right; margin-top: 4px; }
+
+/* Links */
+.link-row { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
+.link-row:last-child { margin-bottom: 0; }
+.link-icon { width: 28px; height: 28px; border-radius: 7px; background: rgba(240,235,248,0.06); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 13px; flex-shrink: 0; }
+.link-input { flex: 1; background: rgba(240,235,248,0.05); border: 1px solid var(--border); border-radius: 9px; padding: 8px 11px; font-size: 12px; color: var(--muted); }
+
+/* Toggle */
+.toggle-row { display: flex; align-items: center; justify-content: space-between; }
+.toggle-info { flex: 1; min-width: 0; margin-right: 14px; }
+.toggle-title { font-size: 13px; font-weight: 500; color: var(--text); }
+.toggle-sub { font-size: 11px; color: var(--muted); margin-top: 3px; line-height: 1.4; }
+.toggle-track { width: 42px; height: 24px; border-radius: 99px; display: flex; align-items: center; padding: 2px; flex-shrink: 0; }
+.toggle-on { background: linear-gradient(90deg,#FF3CAC,#784BA0); }
+.toggle-off { background: rgba(240,235,248,0.1); border: 1px solid var(--border); }
+.toggle-thumb { width: 20px; height: 20px; border-radius: 50%; background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+.toggle-thumb-on { margin-left: auto; }
+.toggle-thumb-off { margin-left: 0; }
+
+/* Save button */
+.save-btn { width: 100%; padding: 11px; border-radius: 9px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; font-size: 13px; font-weight: 700; text-align: center; margin-top: 6px; }
+
+/* Account tab — collapsible rows */
+.account-row { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; margin-bottom: 8px; }
+.account-row:last-child { margin-bottom: 0; }
+.account-row-label { font-size: 13px; font-weight: 500; color: var(--text); }
+.account-row-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.account-chevron { font-size: 16px; color: var(--muted); }
+
+/* Expanded account section */
+.account-expanded { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 8px; }
+.account-back { font-size: 11px; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; gap: 4px; }
+.account-expanded-title { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 12px; }
+.account-input { width: 100%; background: rgba(240,235,248,0.05); border: 1px solid var(--border); border-radius: 9px; padding: 9px 12px; font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+.account-input:last-of-type { margin-bottom: 12px; }
+
+/* Email row (read-only) */
+.email-row { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 18px; margin-bottom: 8px; }
+.email-label { font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 4px; }
+.email-val { font-size: 13px; color: var(--text); }
+
+/* Blocked accounts */
+.blocked-section { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
+.blocked-title { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 12px; }
+.blocked-row { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); }
+.blocked-row:last-child { border-bottom: none; padding-bottom: 0; }
+.blocked-av { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg,#2A1838,#1A2030); border: 1px solid var(--border); flex-shrink: 0; }
+.blocked-name { flex: 1; font-size: 12px; color: var(--text); font-weight: 500; }
+.unblock-btn { font-size: 11px; color: var(--muted); padding: 4px 10px; border-radius: 6px; border: 1px solid var(--border); background: rgba(240,235,248,0.04); }
+</style>
+
+<div class="col">
+  <div class="col-label">Profile tab</div>
+  <div class="page">
+    <!-- Back -->
+    <div class="back" style="font-size:12px;color:var(--muted);margin-bottom:16px;">← Back to profile</div>
+
+    <!-- Title -->
+    <div class="page-title">Settings</div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <div class="tab tab-active">Profile</div>
+      <div class="tab">Account</div>
+    </div>
+
+    <!-- Profile photo -->
+    <div class="card">
+      <div class="sec-label">Profile photo</div>
+      <div class="avatar-row">
+        <div class="avatar"><div class="avatar-inner">GT</div></div>
+        <div class="avatar-actions">
+          <div class="avatar-name">@gavrielteller</div>
+          <div style="display:flex;gap:6px;">
+            <div class="btn-sm btn-primary-sm">Upload photo</div>
+            <div class="btn-sm btn-ghost-sm">Remove</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile banner -->
+    <div class="card">
+      <div class="sec-label">Profile banner</div>
+      <div class="banner-preview">No banner — gradient will be used</div>
+      <div class="banner-row">
+        <div class="btn-sm btn-primary-sm">Upload banner</div>
+      </div>
+    </div>
+
+    <!-- Display name + real name toggle -->
+    <div class="card">
+      <div class="field">
+        <div class="field-label">Display name</div>
+        <div class="input" style="color:var(--text);">Gavriel Teller</div>
+      </div>
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-title">Show real name on profile</div>
+          <div class="toggle-sub">Your name appears on your public profile page.</div>
+        </div>
+        <div class="toggle-track toggle-off">
+          <div class="toggle-thumb toggle-thumb-off"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bio -->
+    <div class="card">
+      <div class="field-label">Bio</div>
+      <div class="textarea">Fantasy illustrator. Open for commissions. I paint characters, worlds, and the things between them.</div>
+      <div class="char-count">78 / 160</div>
+    </div>
+
+    <!-- Links -->
+    <div class="card">
+      <div class="sec-label">Links</div>
+      <div class="link-row">
+        <div class="link-icon">🌐</div>
+        <div class="link-input">https://gavrielteller.art</div>
+      </div>
+      <div class="link-row">
+        <div class="link-icon" style="font-size:11px;font-weight:700;color:var(--muted);">𝕏</div>
+        <div class="link-input" style="color:var(--muted);">@handle</div>
+      </div>
+      <div class="link-row">
+        <div class="link-icon">📸</div>
+        <div class="link-input" style="color:var(--muted);">@handle</div>
+      </div>
+      <div class="link-row">
+        <div class="link-icon">🎨</div>
+        <div class="link-input" style="color:var(--muted);">username</div>
+      </div>
+    </div>
+
+    <div class="save-btn">Save changes</div>
+  </div>
+</div>
+
+<div class="col">
+  <div class="col-label">Account tab — collapsed</div>
+  <div class="page">
+    <div class="back" style="font-size:12px;color:var(--muted);margin-bottom:16px;">← Back to profile</div>
+    <div class="page-title">Settings</div>
+    <div class="tabs">
+      <div class="tab">Profile</div>
+      <div class="tab tab-active">Account</div>
+    </div>
+
+    <!-- Commissions toggle -->
+    <div class="card" style="margin-bottom:10px;">
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-title">Commissions</div>
+          <div class="toggle-sub">Visible on your profile</div>
+        </div>
+        <div class="toggle-track toggle-on">
+          <div class="toggle-thumb toggle-thumb-on"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ad targeting toggle -->
+    <div class="card" style="margin-bottom:10px;">
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-title">Opt out of location-based ad targeting</div>
+          <div class="toggle-sub">Your location won't be used to personalise ads.</div>
+        </div>
+        <div class="toggle-track toggle-off">
+          <div class="toggle-thumb toggle-thumb-off"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Username row -->
+    <div class="account-row">
+      <div>
+        <div class="account-row-label">Username</div>
+        <div class="account-row-sub">@gavrielteller</div>
+      </div>
+      <div class="account-chevron">›</div>
+    </div>
+
+    <!-- Password row -->
+    <div class="account-row">
+      <div class="account-row-label">Password</div>
+      <div class="account-chevron">›</div>
+    </div>
+
+    <!-- Email -->
+    <div class="email-row">
+      <div class="email-label">Email</div>
+      <div class="email-val">gavrielteller@gmail.com</div>
+    </div>
+
+    <!-- Blocked accounts -->
+    <div class="blocked-section">
+      <div class="blocked-title">Blocked accounts</div>
+      <div class="blocked-row">
+        <div class="blocked-av"></div>
+        <div class="blocked-name">@spammy_user</div>
+        <div class="unblock-btn">Unblock</div>
+      </div>
+      <div class="blocked-row">
+        <div class="blocked-av" style="background:linear-gradient(135deg,#1A2838,#0E1820);"></div>
+        <div class="blocked-name">@another_person</div>
+        <div class="unblock-btn">Unblock</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="col">
+  <div class="col-label">Account tab — username expanded</div>
+  <div class="page">
+    <div class="back" style="font-size:12px;color:var(--muted);margin-bottom:16px;">← Back to profile</div>
+    <div class="page-title">Settings</div>
+    <div class="tabs">
+      <div class="tab">Profile</div>
+      <div class="tab tab-active">Account</div>
+    </div>
+
+    <!-- Commissions toggle -->
+    <div class="card" style="margin-bottom:10px;">
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-title">Commissions</div>
+          <div class="toggle-sub">Visible on your profile</div>
+        </div>
+        <div class="toggle-track toggle-on">
+          <div class="toggle-thumb toggle-thumb-on"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ad targeting toggle -->
+    <div class="card" style="margin-bottom:10px;">
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-title">Opt out of location-based ad targeting</div>
+          <div class="toggle-sub">Your location won't be used to personalise ads.</div>
+        </div>
+        <div class="toggle-track toggle-off">
+          <div class="toggle-thumb toggle-thumb-off"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Username EXPANDED -->
+    <div class="account-expanded">
+      <div class="account-back">← Back</div>
+      <div class="account-expanded-title">Change username</div>
+      <div class="account-input">Current: @gavrielteller</div>
+      <div class="save-btn" style="margin-top:0;">Save username</div>
+    </div>
+
+    <!-- Password row (collapsed) -->
+    <div class="account-row">
+      <div class="account-row-label">Password</div>
+      <div class="account-chevron">›</div>
+    </div>
+
+    <!-- Email -->
+    <div class="email-row">
+      <div class="email-label">Email</div>
+      <div class="email-val">gavrielteller@gmail.com</div>
+    </div>
+
+    <!-- Blocked accounts (empty state) -->
+    <div class="blocked-section">
+      <div class="blocked-title">Blocked accounts</div>
+      <div style="font-size:12px;color:var(--muted);">You haven't blocked anyone.</div>
+    </div>
+  </div>
+</div>

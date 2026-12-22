@@ -1,0 +1,297 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 20px; font-family: Inter, sans-serif; }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; font-size: 18px; }
+.sub { font-size: 11px; color: #6B5F88; text-align: center; max-width: 600px; }
+.row { display: flex; gap: 20px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.lbl { font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+.phone { width: 230px; background: var(--bg); border-radius: 28px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.7); }
+
+/* ── shared nav ── */
+.nav { background: var(--nav); padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.nav-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.cart-btn { font-size: 8px; font-weight: 600; padding: 3px 9px; border-radius: 6px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; display: flex; align-items: center; gap: 3px; }
+.cart-dot { background: white; color: #784BA0; border-radius: 99px; width: 13px; height: 13px; display: flex; align-items: center; justify-content: center; font-size: 7px; font-weight: 700; }
+
+/* ── shared chips ── */
+.chips { display: flex; gap: 5px; padding: 9px 12px; border-bottom: 1px solid var(--border); overflow: hidden; }
+.chip { font-size: 7.5px; font-weight: 500; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+.chip-on { background: linear-gradient(var(--bg),var(--bg)) padding-box, linear-gradient(90deg,#FF3CAC,#2B86C5) border-box; border: 1px solid transparent; color: var(--text); }
+
+/* ── shared avatar ── */
+.av { border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 1.5px; flex-shrink: 0; }
+.av-i { width: 100%; height: 100%; border-radius: 50%; background: #2A2040; }
+
+/* ── shared bottom nav ── */
+.bnav { background: var(--nav); padding: 10px 14px 14px; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid var(--border); }
+.bicon { width: 20px; height: 20px; border-radius: 4px; background: var(--border); }
+.bicon-on { width: 20px; height: 20px; border-radius: 4px; background: linear-gradient(135deg,#FF3CAC,#2B86C5); }
+.bplus { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); display:flex;align-items:center;justify-content:center;color:white;font-size:17px;font-weight:300;line-height:1; }
+
+/* ══════════════════════════════
+   A — GALLERY WALL (full-bleed art, price overlay)
+══════════════════════════════ */
+.ga-scroll { display: flex; flex-direction: column; gap: 0; }
+.ga-card { position: relative; width: 100%; }
+.ga-img { width: 100%; height: 130px; display: block; }
+.ga-img-1 { background: linear-gradient(135deg,#241830,#3A2050); }
+.ga-img-2 { background: linear-gradient(135deg,#1E2838,#2A3850); }
+.ga-img-3 { background: linear-gradient(135deg,#2E1818,#441828); }
+.ga-overlay { position: absolute; bottom: 0; left: 0; right: 0; padding: 20px 10px 9px; background: linear-gradient(transparent, rgba(8,6,15,0.92)); }
+.ga-row { display: flex; align-items: flex-end; justify-content: space-between; }
+.ga-info { display: flex; flex-direction: column; gap: 1px; }
+.ga-title { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: white; }
+.ga-sub { font-size: 7px; color: rgba(240,235,248,0.55); }
+.ga-price { font-size: 13px; font-weight: 700; font-family: 'Playfair Display', serif; color: white; }
+.ga-buy { margin-top: 4px; font-size: 7px; font-weight: 600; padding: 3px 9px; border-radius: 5px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; }
+.ga-divider { height: 1px; background: var(--border); margin: 0 12px; }
+
+/* ══════════════════════════════
+   B — ARTIST STOREFRONTS (grouped by artist)
+══════════════════════════════ */
+.bs-section { padding: 10px 12px 4px; border-bottom: 1px solid var(--border); }
+.bs-artist-row { display: flex; align-items: center; gap: 7px; margin-bottom: 8px; }
+.bs-name { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: var(--text); flex: 1; }
+.bs-shop { font-size: 7px; color: var(--muted); }
+.bs-items { display: flex; gap: 6px; overflow: hidden; }
+.bs-item { flex-shrink: 0; width: 80px; }
+.bs-img { width: 80px; height: 72px; border-radius: 5px; background: #241830; }
+.bs-img-2 { background: #1E2838; }
+.bs-img-3 { background: #2E1F1F; }
+.bs-iname { font-size: 8px; color: var(--text); margin-top: 4px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.bs-iprice { font-size: 9px; font-weight: 700; color: var(--text); margin-top: 1px; }
+.bs-itype { font-size: 7px; color: var(--muted); }
+
+/* ══════════════════════════════
+   C — MINIMAL MARKETPLACE (large cards, clean)
+══════════════════════════════ */
+.mm-list { display: flex; flex-direction: column; gap: 0; }
+.mm-card { display: flex; gap: 10px; padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.mm-img { width: 68px; height: 68px; border-radius: 6px; flex-shrink: 0; background: #241830; }
+.mm-img-2 { background: #1E2838; }
+.mm-img-3 { background: #2E1F1F; }
+.mm-img-4 { background: #202E20; }
+.mm-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.mm-top { display: flex; flex-direction: column; gap: 2px; }
+.mm-title { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: var(--text); line-height: 1.2; }
+.mm-artist { font-size: 7.5px; color: var(--muted); display: flex; align-items: center; gap: 4px; }
+.mm-type { font-size: 7px; padding: 2px 6px; border-radius: 3px; background: var(--surface); color: var(--muted); border: 1px solid var(--border); align-self: flex-start; }
+.mm-bottom { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; }
+.mm-price { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: var(--text); }
+.mm-btn { font-size: 7.5px; font-weight: 600; padding: 4px 10px; border-radius: 5px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; }
+</style>
+
+<h2>Shop — 3 layouts</h2>
+<p class="sub">Same content, different feel. Which direction resonates?</p>
+
+<div class="row">
+
+  <!-- A: Gallery Wall -->
+  <div class="col">
+    <div class="phone">
+      <div class="nav"><span class="nav-title">Shop</span><div class="cart-btn">Cart <div class="cart-dot">2</div></div></div>
+      <div class="chips">
+        <div class="chip chip-on">All</div>
+        <div class="chip">Digital</div>
+        <div class="chip">Prints</div>
+        <div class="chip">Originals</div>
+      </div>
+      <div class="ga-scroll">
+        <div class="ga-card">
+          <div class="ga-img ga-img-1"></div>
+          <div class="ga-overlay">
+            <div class="ga-row">
+              <div class="ga-info">
+                <div class="ga-title">Moonlit Forest</div>
+                <div class="ga-sub">Elena · Print</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                <div class="ga-price">$45</div>
+                <div class="ga-buy">Add to cart</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ga-divider"></div>
+        <div class="ga-card">
+          <div class="ga-img ga-img-2"></div>
+          <div class="ga-overlay">
+            <div class="ga-row">
+              <div class="ga-info">
+                <div class="ga-title">Neon City</div>
+                <div class="ga-sub">Priya · Digital</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                <div class="ga-price">$18</div>
+                <div class="ga-buy">Add to cart</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="ga-divider"></div>
+        <div class="ga-card">
+          <div class="ga-img ga-img-3"></div>
+          <div class="ga-overlay">
+            <div class="ga-row">
+              <div class="ga-info">
+                <div class="ga-title">Warrior Study</div>
+                <div class="ga-sub">Marco · Original</div>
+              </div>
+              <div style="display:flex;flex-direction:column;align-items:flex-end;gap:4px;">
+                <div class="ga-price">$250</div>
+                <div class="ga-buy">Add to cart</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bnav"><div class="bicon"></div><div class="bicon"></div><div class="bplus">+</div><div class="bicon-on"></div><div class="bicon"></div></div>
+    </div>
+    <div class="lbl">A — Gallery Wall</div>
+  </div>
+
+  <!-- B: Artist Storefronts -->
+  <div class="col">
+    <div class="phone">
+      <div class="nav"><span class="nav-title">Shop</span><div class="cart-btn">Cart <div class="cart-dot">2</div></div></div>
+      <div class="chips">
+        <div class="chip chip-on">All</div>
+        <div class="chip">Digital</div>
+        <div class="chip">Prints</div>
+        <div class="chip">Originals</div>
+      </div>
+      <!-- Artist 1 -->
+      <div class="bs-section">
+        <div class="bs-artist-row">
+          <div class="av" style="width:26px;height:26px;"><div class="av-i"></div></div>
+          <div class="bs-name">Elena Vasquez</div>
+          <div class="bs-shop">Visit shop →</div>
+        </div>
+        <div class="bs-items">
+          <div class="bs-item">
+            <div class="bs-img"></div>
+            <div class="bs-iname">Moonlit Forest</div>
+            <div class="bs-iprice">$45</div>
+            <div class="bs-itype">Print</div>
+          </div>
+          <div class="bs-item">
+            <div class="bs-img bs-img-2"></div>
+            <div class="bs-iname">Dream Seq.</div>
+            <div class="bs-iprice">$22</div>
+            <div class="bs-itype">Digital</div>
+          </div>
+          <div class="bs-item">
+            <div class="bs-img" style="background:#2A2040;"></div>
+            <div class="bs-iname">Spirit Bloom</div>
+            <div class="bs-iprice">$60</div>
+            <div class="bs-itype">Print</div>
+          </div>
+        </div>
+      </div>
+      <!-- Artist 2 -->
+      <div class="bs-section">
+        <div class="bs-artist-row">
+          <div class="av" style="width:26px;height:26px;"><div class="av-i" style="background:#301828;"></div></div>
+          <div class="bs-name">Marco Silva</div>
+          <div class="bs-shop">Visit shop →</div>
+        </div>
+        <div class="bs-items">
+          <div class="bs-item">
+            <div class="bs-img bs-img-3"></div>
+            <div class="bs-iname">Warrior Study</div>
+            <div class="bs-iprice">$250</div>
+            <div class="bs-itype">Original</div>
+          </div>
+          <div class="bs-item">
+            <div class="bs-img" style="background:#241828;"></div>
+            <div class="bs-iname">Golden Hour</div>
+            <div class="bs-iprice">$120</div>
+            <div class="bs-itype">Print</div>
+          </div>
+        </div>
+      </div>
+      <div class="bnav"><div class="bicon"></div><div class="bicon"></div><div class="bplus">+</div><div class="bicon-on"></div><div class="bicon"></div></div>
+    </div>
+    <div class="lbl">B — By Artist</div>
+  </div>
+
+  <!-- C: Minimal List -->
+  <div class="col">
+    <div class="phone">
+      <div class="nav"><span class="nav-title">Shop</span><div class="cart-btn">Cart <div class="cart-dot">2</div></div></div>
+      <div class="chips">
+        <div class="chip chip-on">All</div>
+        <div class="chip">Digital</div>
+        <div class="chip">Prints</div>
+        <div class="chip">Originals</div>
+      </div>
+      <div class="mm-list">
+        <div class="mm-card">
+          <div class="mm-img"></div>
+          <div class="mm-body">
+            <div class="mm-top">
+              <div class="mm-title">Moonlit Forest</div>
+              <div class="mm-artist"><div class="av" style="width:12px;height:12px;"><div class="av-i"></div></div> elena</div>
+              <div class="mm-type">Print</div>
+            </div>
+            <div class="mm-bottom">
+              <div class="mm-price">$45</div>
+              <div class="mm-btn">Add to cart</div>
+            </div>
+          </div>
+        </div>
+        <div class="mm-card">
+          <div class="mm-img mm-img-2"></div>
+          <div class="mm-body">
+            <div class="mm-top">
+              <div class="mm-title">Neon City</div>
+              <div class="mm-artist"><div class="av" style="width:12px;height:12px;"><div class="av-i" style="background:#1E2830;"></div></div> priya</div>
+              <div class="mm-type">Digital download</div>
+            </div>
+            <div class="mm-bottom">
+              <div class="mm-price">$18</div>
+              <div class="mm-btn">Add to cart</div>
+            </div>
+          </div>
+        </div>
+        <div class="mm-card">
+          <div class="mm-img mm-img-3"></div>
+          <div class="mm-body">
+            <div class="mm-top">
+              <div class="mm-title">Warrior Study</div>
+              <div class="mm-artist"><div class="av" style="width:12px;height:12px;"><div class="av-i" style="background:#2A1818;"></div></div> marco</div>
+              <div class="mm-type">Original</div>
+            </div>
+            <div class="mm-bottom">
+              <div class="mm-price">$250</div>
+              <div class="mm-btn">Add to cart</div>
+            </div>
+          </div>
+        </div>
+        <div class="mm-card">
+          <div class="mm-img mm-img-4"></div>
+          <div class="mm-body">
+            <div class="mm-top">
+              <div class="mm-title">Spirit Fox</div>
+              <div class="mm-artist"><div class="av" style="width:12px;height:12px;"><div class="av-i" style="background:#182018;"></div></div> suki</div>
+              <div class="mm-type">Digital download</div>
+            </div>
+            <div class="mm-bottom">
+              <div class="mm-price">$18</div>
+              <div class="mm-btn">Add to cart</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bnav"><div class="bicon"></div><div class="bicon"></div><div class="bplus">+</div><div class="bicon-on"></div><div class="bicon"></div></div>
+    </div>
+    <div class="lbl">C — Minimal List</div>
+  </div>
+
+</div>
+
+<p class="sub" style="margin-top:4px;">A = full-bleed art, price on the image &nbsp;·&nbsp; B = grouped by artist storefront &nbsp;·&nbsp; C = clean list with thumbnail</p>

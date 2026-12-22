@@ -1,0 +1,187 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 16px; font-family: Inter, sans-serif; }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; }
+.sub { font-size: 11px; color: #6B5F88; text-align: center; max-width: 560px; }
+
+.phone { width: 234px; background: var(--bg); border-radius: 28px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 20px 55px rgba(0,0,0,0.8); }
+
+/* Nav */
+.nav { background: var(--nav); padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.nav-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.nav-filter { font-size: 8px; color: var(--muted); border: 1px solid var(--border); padding: 3px 9px; border-radius: 6px; }
+
+/* Chips */
+.chips { display: flex; gap: 5px; padding: 9px 12px; overflow: hidden; border-bottom: 1px solid var(--border); }
+.chip { font-size: 7.5px; font-weight: 500; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+.chip-on { background: linear-gradient(var(--bg),var(--bg)) padding-box, linear-gradient(90deg,#FF3CAC,#2B86C5) border-box; border: 1px solid transparent; color: var(--text); }
+
+/* Avatar */
+.av { border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 2px; flex-shrink: 0; }
+.av-i { width: 100%; height: 100%; border-radius: 50%; }
+
+/* Status badge */
+.status { font-size: 6.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; }
+.open    { background: rgba(72,200,120,0.15); color: #48C878; border: 1px solid rgba(72,200,120,0.3); }
+.waitlist{ background: rgba(255,180,60,0.12); color: #FFB43C; border: 1px solid rgba(255,180,60,0.25); }
+.closed  { background: rgba(240,60,60,0.1);  color: #F03C3C; border: 1px solid rgba(240,60,60,0.2); }
+
+/* ── Commission card ── */
+.card { border-bottom: 1px solid var(--border); padding: 12px 12px 10px; }
+.card-top { display: flex; gap: 9px; margin-bottom: 9px; }
+.card-img { width: 68px; height: 68px; border-radius: 6px; flex-shrink: 0; }
+.i1 { background: linear-gradient(135deg,#2A1838,#3A2050); }
+.i2 { background: linear-gradient(135deg,#1E2838,#2A3858); }
+.i3 { background: linear-gradient(135deg,#2A1818,#3A2028); }
+.i4 { background: linear-gradient(135deg,#181E28,#283040); }
+.card-info { flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+.card-head { display: flex; align-items: center; gap: 5px; margin-bottom: 3px; }
+.card-name { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: var(--text); }
+.card-handle { font-size: 7px; color: var(--muted); }
+.card-style { font-size: 7.5px; color: rgba(240,235,248,0.5); line-height: 1.4; }
+.card-meta { display: flex; align-items: center; gap: 6px; margin-top: 5px; }
+.card-price { font-family: 'Playfair Display', serif; font-size: 12px; font-weight: 700; color: var(--text); }
+.card-turn { font-size: 7px; color: var(--muted); }
+
+/* Samples row */
+.samples { display: flex; gap: 4px; }
+.sample { flex: 1; height: 44px; border-radius: 4px; }
+
+/* Request button */
+.req-btn { margin-top: 9px; width: 100%; padding: 8px 0; border-radius: 7px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; font-size: 9px; font-weight: 600; text-align: center; }
+.req-btn-off { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+
+/* Section header */
+.sec-hdr { padding: 10px 12px 6px; display: flex; align-items: center; justify-content: space-between; }
+.sec-title { font-family: 'Playfair Display', serif; font-size: 12px; font-weight: 700; color: var(--text); }
+.sec-see { font-size: 7.5px; color: var(--muted); }
+
+/* Bottom nav */
+.bnav { background: var(--nav); padding: 10px 14px 14px; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid var(--border); }
+.bi { width: 20px; height: 20px; border-radius: 4px; background: var(--border); }
+.bi-on { width: 20px; height: 20px; border-radius: 4px; background: linear-gradient(135deg,#FF3CAC,#2B86C5); }
+.bplus { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); display:flex;align-items:center;justify-content:center;color:white;font-size:18px;font-weight:300;line-height:1; }
+</style>
+
+<h2>Commissions</h2>
+<p class="sub">Browse open commission slots — artist card with samples, price, turnaround, and status.</p>
+
+<div class="phone">
+
+  <div class="nav">
+    <span class="nav-title">Commissions</span>
+    <div class="nav-filter">⚡ Filter</div>
+  </div>
+
+  <div class="chips">
+    <div class="chip chip-on">All</div>
+    <div class="chip">Open Now</div>
+    <div class="chip">Digital</div>
+    <div class="chip">Traditional</div>
+    <div class="chip">3D</div>
+  </div>
+
+  <!-- Card 1: Open -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-img i1"></div>
+      <div class="card-info">
+        <div>
+          <div class="card-head">
+            <div class="av" style="width:18px;height:18px;"><div class="av-i" style="background:#2A2040;"></div></div>
+            <div>
+              <div class="card-name">Elena Vasquez</div>
+              <div class="card-handle">@elena</div>
+            </div>
+          </div>
+          <div class="card-style">Fantasy · Portrait · Character design</div>
+        </div>
+        <div class="card-meta">
+          <div class="card-price">from $80</div>
+          <div class="card-turn">· 7–14 days</div>
+          <div style="margin-left:auto;"><div class="status open">Open</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="samples">
+      <div class="sample" style="background:linear-gradient(135deg,#2A1838,#3A2050);"></div>
+      <div class="sample" style="background:linear-gradient(135deg,#1E2838,#2A3858);"></div>
+      <div class="sample" style="background:linear-gradient(135deg,#281828,#3A2850);"></div>
+      <div class="sample" style="background:linear-gradient(135deg,#2A2018,#3A3028);"></div>
+    </div>
+    <div class="req-btn">Request commission</div>
+  </div>
+
+  <!-- Card 2: Waitlist -->
+  <div class="card">
+    <div class="card-top">
+      <div class="card-img i2"></div>
+      <div class="card-info">
+        <div>
+          <div class="card-head">
+            <div class="av" style="width:18px;height:18px;"><div class="av-i" style="background:#1E2838;"></div></div>
+            <div>
+              <div class="card-name">Marco Silva</div>
+              <div class="card-handle">@marco</div>
+            </div>
+          </div>
+          <div class="card-style">Concept art · Environments · Creatures</div>
+        </div>
+        <div class="card-meta">
+          <div class="card-price">from $150</div>
+          <div class="card-turn">· 2–3 weeks</div>
+          <div style="margin-left:auto;"><div class="status waitlist">Waitlist</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="samples">
+      <div class="sample" style="background:linear-gradient(135deg,#1E2838,#2A3858);"></div>
+      <div class="sample" style="background:linear-gradient(135deg,#182028,#283040);"></div>
+      <div class="sample" style="background:linear-gradient(135deg,#1A1828,#2A2840);"></div>
+      <div class="sample" style="background:linear-gradient(135deg,#202838,#304048);"></div>
+    </div>
+    <div class="req-btn">Join waitlist</div>
+  </div>
+
+  <!-- Card 3: Closed -->
+  <div class="card" style="border-bottom:none;">
+    <div class="card-top">
+      <div class="card-img i3"></div>
+      <div class="card-info">
+        <div>
+          <div class="card-head">
+            <div class="av" style="width:18px;height:18px;"><div class="av-i" style="background:#2A1818;"></div></div>
+            <div>
+              <div class="card-name">Priya Nakamura</div>
+              <div class="card-handle">@priya</div>
+            </div>
+          </div>
+          <div class="card-style">Surreal · Editorial · Illustration</div>
+        </div>
+        <div class="card-meta">
+          <div class="card-price">from $60</div>
+          <div class="card-turn">· 5–10 days</div>
+          <div style="margin-left:auto;"><div class="status closed">Closed</div></div>
+        </div>
+      </div>
+    </div>
+    <div class="samples">
+      <div class="sample" style="background:linear-gradient(135deg,#2A1818,#3A2028);"></div>
+      <div class="sample" style="background:linear-gradient(135deg,#281820,#382830);"></div>
+      <div class="sample" style="background:linear-gradient(135deg,#201818,#302028);"></div>
+      <div class="sample" style="background:linear-gradient(135deg,#281820,#382828);"></div>
+    </div>
+    <div class="req-btn req-btn-off">Commissions closed</div>
+  </div>
+
+  <div class="bnav">
+    <div class="bi"></div><div class="bi"></div>
+    <div class="bplus">+</div>
+    <div class="bi-on"></div><div class="bi"></div>
+  </div>
+
+</div>
+
+<p class="sub">Artist card · sample strip · price + turnaround · Open / Waitlist / Closed status. Thoughts?</p>

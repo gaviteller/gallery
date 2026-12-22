@@ -1,0 +1,280 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 24px; font-family: Inter, sans-serif; }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; }
+.sub { font-size: 11px; color: #6B5F88; text-align: center; max-width: 640px; }
+.row { display: flex; gap: 16px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.lbl { font-size: 9px; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; text-align: center; max-width: 140px; }
+.divider { width: 100%; max-width: 760px; height: 1px; background: var(--border); }
+
+.phone { width: 220px; background: var(--bg); border-radius: 26px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 20px 55px rgba(0,0,0,0.8); }
+
+/* Shared nav */
+.nav { background: var(--nav); padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.nav-title { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+
+/* Shared chips */
+.chips { display: flex; gap: 5px; padding: 8px 12px; overflow: hidden; border-bottom: 1px solid var(--border); }
+.chip { font-size: 7.5px; font-weight: 500; padding: 3px 8px; border-radius: 99px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+.chip-on { background: linear-gradient(var(--bg),var(--bg)) padding-box, linear-gradient(90deg,#FF3CAC,#2B86C5) border-box; border: 1px solid transparent; color: var(--text); }
+
+/* Status */
+.open    { font-size: 6.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; background: rgba(72,200,120,0.12); color: #48C878; border: 1px solid rgba(72,200,120,0.28); }
+.waitlist{ font-size: 6.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; background: rgba(255,180,60,0.1); color: #FFB43C; border: 1px solid rgba(255,180,60,0.22); }
+
+/* Bottom nav */
+.bnav { background: var(--nav); padding: 10px 14px 14px; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid var(--border); }
+.bi { width: 20px; height: 20px; border-radius: 4px; background: var(--border); }
+.bi-on { width: 20px; height: 20px; border-radius: 4px; background: linear-gradient(135deg,#FF3CAC,#2B86C5); }
+.bplus { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); display:flex;align-items:center;justify-content:center;color:white;font-size:18px;font-weight:300;line-height:1; }
+.av { border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 2px; flex-shrink: 0; }
+.av-i { width: 100%; height: 100%; border-radius: 50%; }
+
+/* ══════════════════════════
+   A — ARTIST STUDIO CARD
+   Full-width art backdrop, artist info overlaid
+══════════════════════════ */
+.studio-card { position: relative; margin: 0; border-bottom: 1px solid var(--border); }
+.studio-art { width: 100%; height: 100px; }
+.sa1 { background: linear-gradient(135deg,#2A1838 0%,#3A2050 50%,#1E2038 100%); }
+.sa2 { background: linear-gradient(135deg,#1A2030 0%,#2A3850 50%,#241828 100%); }
+.studio-overlay { position: absolute; bottom: 0; left: 0; right: 0; height: 100px; background: linear-gradient(transparent, rgba(8,6,15,0.95)); }
+.studio-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 8px 12px; display: flex; align-items: flex-end; gap: 8px; }
+.studio-text { flex: 1; }
+.studio-name { font-family: 'Playfair Display', serif; font-size: 12px; font-weight: 700; color: white; line-height: 1.2; }
+.studio-style { font-size: 7px; color: rgba(240,235,248,0.5); margin-top: 1px; }
+.studio-body { padding: 8px 12px 10px; }
+.studio-row { display: flex; align-items: center; justify-content: space-between; margin-bottom: 7px; }
+.studio-price { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: var(--text); }
+.studio-turn { font-size: 7px; color: var(--muted); }
+.studio-slots { font-size: 7px; color: var(--muted); }
+.studio-types { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 8px; }
+.type-pill { font-size: 6.5px; padding: 2px 7px; border-radius: 3px; background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+.studio-btn { width: 100%; padding: 8px 0; border-radius: 6px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; font-size: 9px; font-weight: 600; text-align: center; }
+
+/* ══════════════════════════
+   B — GALLERY WALL GRID
+   Square tiles, tap to expand — art first
+══════════════════════════ */
+.gw-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); }
+.gw-cell { position: relative; aspect-ratio: 1; overflow: hidden; background: var(--bg); }
+.gc1 { background: linear-gradient(135deg,#2A1838,#3A2050); }
+.gc2 { background: linear-gradient(135deg,#1E2838,#2A3858); }
+.gc3 { background: linear-gradient(135deg,#2A1818,#3A2028); }
+.gc4 { background: linear-gradient(135deg,#181E28,#283040); }
+.gc5 { background: linear-gradient(135deg,#281818,#382030); }
+.gc6 { background: linear-gradient(135deg,#182028,#283840); }
+.gw-label { position: absolute; bottom: 0; left: 0; right: 0; padding: 14px 8px 7px; background: linear-gradient(transparent, rgba(8,6,15,0.92)); }
+.gw-name { font-family: 'Playfair Display', serif; font-size: 9px; font-weight: 700; color: white; }
+.gw-price { font-size: 8px; color: rgba(240,235,248,0.55); margin-top: 1px; }
+.gw-status { position: absolute; top: 6px; right: 6px; }
+
+/* ══════════════════════════
+   C — EDITORIAL / POSTER
+   Each commission is a "poster" with bold type
+══════════════════════════ */
+.poster-card { border-bottom: 1px solid var(--border); display: flex; gap: 0; }
+.poster-left { width: 5px; flex-shrink: 0; }
+.pl1 { background: linear-gradient(180deg,#FF3CAC,#784BA0); }
+.pl2 { background: linear-gradient(180deg,#784BA0,#2B86C5); }
+.pl3 { background: linear-gradient(180deg,#2B86C5,#FF3CAC); }
+.poster-body { flex: 1; padding: 10px 10px 10px 10px; display: flex; gap: 9px; }
+.poster-art { width: 56px; height: 56px; border-radius: 4px; flex-shrink: 0; }
+.poster-text { flex: 1; }
+.poster-from { font-size: 6.5px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 2px; }
+.poster-name { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: var(--text); line-height: 1.2; margin-bottom: 3px; }
+.poster-tags { font-size: 7px; color: var(--muted); margin-bottom: 5px; }
+.poster-bottom { display: flex; align-items: center; gap: 6px; }
+.poster-price { font-family: 'Playfair Display', serif; font-size: 12px; font-weight: 700; color: var(--text); }
+.poster-dot { width: 2px; height: 2px; border-radius: 50%; background: var(--border); }
+.poster-turn { font-size: 7px; color: var(--muted); }
+.poster-btn { margin-left: auto; font-size: 7px; font-weight: 600; padding: 3px 8px; border-radius: 4px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; }
+</style>
+
+<h2>Commissions — 3 directions</h2>
+<p class="sub">All three move away from the social-feed look.</p>
+
+<div class="row">
+
+  <!-- A: Studio Card -->
+  <div class="col">
+    <div class="phone">
+      <div class="nav"><span class="nav-title">Commissions</span><div style="font-size:8px;color:var(--muted);border:1px solid var(--border);padding:3px 8px;border-radius:5px;">Filter</div></div>
+      <div class="chips"><div class="chip chip-on">All</div><div class="chip">Open Now</div><div class="chip">Digital</div><div class="chip">Trad.</div></div>
+
+      <div class="studio-card">
+        <div class="studio-art sa1"></div>
+        <div class="studio-overlay"></div>
+        <div class="studio-info">
+          <div class="av" style="width:26px;height:26px;"><div class="av-i" style="background:#2A2040;"></div></div>
+          <div class="studio-text">
+            <div class="studio-name">Elena Vasquez</div>
+            <div class="studio-style">Fantasy · Portrait · Character</div>
+          </div>
+          <div class="open">Open</div>
+        </div>
+        <div class="studio-body">
+          <div class="studio-row">
+            <div>
+              <div class="studio-price">from $80</div>
+              <div class="studio-turn">7–14 day turnaround</div>
+            </div>
+            <div class="studio-slots">3 slots left</div>
+          </div>
+          <div class="studio-types">
+            <div class="type-pill">Bust · $80</div>
+            <div class="type-pill">Half body · $140</div>
+            <div class="type-pill">Full · $220</div>
+          </div>
+          <div class="studio-btn">Request commission</div>
+        </div>
+      </div>
+
+      <div class="studio-card" style="border-bottom:none;">
+        <div class="studio-art sa2"></div>
+        <div class="studio-overlay"></div>
+        <div class="studio-info">
+          <div class="av" style="width:26px;height:26px;"><div class="av-i" style="background:#1E2838;"></div></div>
+          <div class="studio-text">
+            <div class="studio-name">Marco Silva</div>
+            <div class="studio-style">Concept · Environments · Creatures</div>
+          </div>
+          <div class="waitlist">Waitlist</div>
+        </div>
+        <div class="studio-body">
+          <div class="studio-row">
+            <div>
+              <div class="studio-price">from $150</div>
+              <div class="studio-turn">2–3 week turnaround</div>
+            </div>
+            <div class="studio-slots">+8 waiting</div>
+          </div>
+          <div class="studio-types">
+            <div class="type-pill">Environment · $150</div>
+            <div class="type-pill">Scene · $300</div>
+          </div>
+          <div class="studio-btn" style="background:var(--surface);color:var(--muted);border:1px solid var(--border);">Join waitlist</div>
+        </div>
+      </div>
+
+      <div class="bnav"><div class="bi"></div><div class="bi"></div><div class="bplus">+</div><div class="bi-on"></div><div class="bi"></div></div>
+    </div>
+    <div class="lbl">A — Studio Card<br>art backdrop, pricing tiers</div>
+  </div>
+
+  <!-- B: Gallery Wall Grid -->
+  <div class="col">
+    <div class="phone">
+      <div class="nav"><span class="nav-title">Commissions</span><div style="font-size:8px;color:var(--muted);border:1px solid var(--border);padding:3px 8px;border-radius:5px;">Filter</div></div>
+      <div class="chips"><div class="chip chip-on">All</div><div class="chip">Open Now</div><div class="chip">Digital</div><div class="chip">Trad.</div></div>
+
+      <div class="gw-grid">
+        <div class="gw-cell gc1">
+          <div style="position:absolute;inset:0;" class="gc1"></div>
+          <div class="gw-label"><div class="gw-name">Elena Vasquez</div><div class="gw-price">from $80</div></div>
+          <div class="gw-status"><div class="open">Open</div></div>
+        </div>
+        <div class="gw-cell gc2">
+          <div style="position:absolute;inset:0;" class="gc2"></div>
+          <div class="gw-label"><div class="gw-name">Marco Silva</div><div class="gw-price">from $150</div></div>
+          <div class="gw-status"><div class="waitlist">Waitlist</div></div>
+        </div>
+        <div class="gw-cell gc3">
+          <div style="position:absolute;inset:0;" class="gc3"></div>
+          <div class="gw-label"><div class="gw-name">Priya Nakamura</div><div class="gw-price">from $60</div></div>
+          <div class="gw-status"><div class="open">Open</div></div>
+        </div>
+        <div class="gw-cell gc4">
+          <div style="position:absolute;inset:0;" class="gc4"></div>
+          <div class="gw-label"><div class="gw-name">Suki Arai</div><div class="gw-price">from $45</div></div>
+          <div class="gw-status"><div class="open">Open</div></div>
+        </div>
+        <div class="gw-cell gc5">
+          <div style="position:absolute;inset:0;" class="gc5"></div>
+          <div class="gw-label"><div class="gw-name">Yuki Chen</div><div class="gw-price">from $90</div></div>
+          <div class="gw-status"><div class="waitlist">Waitlist</div></div>
+        </div>
+        <div class="gw-cell gc6">
+          <div style="position:absolute;inset:0;" class="gc6"></div>
+          <div class="gw-label"><div class="gw-name">Ravi Osei</div><div class="gw-price">from $70</div></div>
+          <div class="gw-status"><div class="open">Open</div></div>
+        </div>
+      </div>
+
+      <div style="padding:8px 12px;font-size:7.5px;color:var(--muted);text-align:center;border-top:1px solid var(--border);">Tap any artist to see tiers & request</div>
+      <div class="bnav"><div class="bi"></div><div class="bi"></div><div class="bplus">+</div><div class="bi-on"></div><div class="bi"></div></div>
+    </div>
+    <div class="lbl">B — Gallery Wall<br>art-first grid, tap to expand</div>
+  </div>
+
+  <!-- C: Editorial Poster -->
+  <div class="col">
+    <div class="phone">
+      <div class="nav"><span class="nav-title">Commissions</span><div style="font-size:8px;color:var(--muted);border:1px solid var(--border);padding:3px 8px;border-radius:5px;">Filter</div></div>
+      <div class="chips"><div class="chip chip-on">All</div><div class="chip">Open Now</div><div class="chip">Digital</div><div class="chip">Trad.</div></div>
+
+      <div class="poster-card">
+        <div class="poster-left pl1"></div>
+        <div class="poster-body">
+          <div class="poster-art" style="background:linear-gradient(135deg,#2A1838,#3A2050);"></div>
+          <div class="poster-text">
+            <div class="poster-from">Available now</div>
+            <div class="poster-name">Elena<br>Vasquez</div>
+            <div class="poster-tags">Fantasy · Portrait · Character</div>
+            <div class="poster-bottom">
+              <div class="poster-price">$80+</div>
+              <div class="poster-dot"></div>
+              <div class="poster-turn">7–14d</div>
+              <div class="poster-btn">Request</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="poster-card">
+        <div class="poster-left pl2"></div>
+        <div class="poster-body">
+          <div class="poster-art" style="background:linear-gradient(135deg,#1E2838,#2A3858);"></div>
+          <div class="poster-text">
+            <div class="poster-from" style="color:#FFB43C;">Waitlist open</div>
+            <div class="poster-name">Marco<br>Silva</div>
+            <div class="poster-tags">Concept · Environments</div>
+            <div class="poster-bottom">
+              <div class="poster-price">$150+</div>
+              <div class="poster-dot"></div>
+              <div class="poster-turn">2–3w</div>
+              <div class="poster-btn" style="background:var(--surface);color:var(--muted);border:1px solid var(--border);">Waitlist</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="poster-card">
+        <div class="poster-left pl3"></div>
+        <div class="poster-body">
+          <div class="poster-art" style="background:linear-gradient(135deg,#2A1818,#3A2028);"></div>
+          <div class="poster-text">
+            <div class="poster-from">Available now</div>
+            <div class="poster-name">Priya<br>Nakamura</div>
+            <div class="poster-tags">Surreal · Illustration</div>
+            <div class="poster-bottom">
+              <div class="poster-price">$60+</div>
+              <div class="poster-dot"></div>
+              <div class="poster-turn">5–10d</div>
+              <div class="poster-btn">Request</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bnav"><div class="bi"></div><div class="bi"></div><div class="bplus">+</div><div class="bi-on"></div><div class="bi"></div></div>
+    </div>
+    <div class="lbl">C — Editorial<br>gradient accent bar, bold names</div>
+  </div>
+
+</div>
+
+<p class="sub" style="margin-top:4px;">A = studio backdrop, full info visible &nbsp;·&nbsp; B = gallery wall grid, tap to expand &nbsp;·&nbsp; C = editorial with gradient accent bar</p>

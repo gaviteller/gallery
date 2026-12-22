@@ -1,0 +1,234 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px; font-family: Inter, sans-serif; color: var(--text); }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; }
+.sub { font-size: 11px; color: #6B5F88; text-align: center; max-width: 680px; }
+
+/* Page wrapper */
+.page { width: 600px; max-width: 100%; background: var(--bg); border-radius: 16px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.8); padding: 28px 24px 32px; }
+
+/* Page title */
+.page-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+.page-sub { font-size: 12px; color: var(--muted); margin-bottom: 24px; }
+
+/* Sections */
+.section { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-bottom: 14px; }
+.section-head { padding: 14px 18px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.section-title { font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
+
+/* Active commissions list */
+.commission-row { display: flex; align-items: center; gap: 12px; padding: 12px 18px; border-bottom: 1px solid var(--border); }
+.commission-row:last-child { border-bottom: none; }
+.av { width: 36px; height: 36px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 2px; flex-shrink: 0; }
+.av-i { width: 100%; height: 100%; border-radius: 50%; background: #2A1838; }
+.commission-info { flex: 1; min-width: 0; }
+.commission-buyer { font-size: 13px; font-weight: 600; color: var(--text); }
+.commission-desc { font-size: 11px; color: var(--muted); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.badge { font-size: 9px; font-weight: 700; padding: 3px 8px; border-radius: 4px; flex-shrink: 0; }
+.badge-pending { background: rgba(255,180,60,0.12); color: #FFB43C; border: 1px solid rgba(255,180,60,0.25); }
+.badge-inprog { background: rgba(43,134,197,0.15); color: #5AADDD; border: 1px solid rgba(43,134,197,0.3); }
+.badge-delivered { background: rgba(120,75,160,0.15); color: #B090D8; border: 1px solid rgba(120,75,160,0.3); }
+.chevron { width: 14px; height: 14px; border-radius: 2px; background: var(--border); flex-shrink: 0; }
+
+/* Stats grid */
+.stats-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; }
+.stat-cell { padding: 16px 18px; text-align: center; border-right: 1px solid var(--border); }
+.stat-cell:last-child { border-right: none; }
+.stat-num { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; color: var(--text); }
+.stat-label { font-size: 10px; color: var(--muted); margin-top: 4px; }
+
+/* Shop sales rows */
+.sale-row { display: flex; align-items: center; gap: 12px; padding: 10px 18px; border-bottom: 1px solid var(--border); }
+.sale-row:last-child { border-bottom: none; }
+.sale-thumb { width: 38px; height: 38px; border-radius: 8px; background: linear-gradient(135deg,#2A1838,#1A1030); flex-shrink: 0; border: 1px solid var(--border); }
+.sale-title { font-size: 12px; font-weight: 600; color: var(--text); }
+.sale-buyer { font-size: 10px; color: var(--muted); margin-top: 2px; }
+.sale-amount { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: var(--text); text-align: right; flex-shrink: 0; }
+.sale-date { font-size: 10px; color: var(--muted); text-align: right; margin-top: 2px; }
+
+/* Commission settings */
+.settings-body { padding: 18px; }
+.field-label { font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 7px; }
+.status-pills { display: flex; gap: 6px; margin-bottom: 16px; }
+.status-pill { font-size: 11px; font-weight: 600; padding: 6px 16px; border-radius: 8px; border: 1px solid var(--border); color: var(--muted); background: rgba(240,235,248,0.04); }
+.status-pill-open { background: rgba(72,200,120,0.12); color: #48C878; border-color: rgba(72,200,120,0.3); }
+.input-field { width: 100%; background: rgba(240,235,248,0.05); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; font-size: 12px; color: var(--text); margin-bottom: 14px; }
+.price-item { display: flex; align-items: center; justify-content: space-between; padding: 8px 12px; border-radius: 8px; background: rgba(240,235,248,0.04); border: 1px solid var(--border); margin-bottom: 6px; }
+.price-label { font-size: 12px; color: var(--muted); }
+.price-val { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: var(--text); }
+.price-remove { font-size: 10px; color: var(--muted); }
+.add-row { display: flex; gap: 6px; margin-top: 4px; }
+.add-field { flex: 1; background: rgba(240,235,248,0.05); border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 11px; color: var(--muted); }
+.add-btn { padding: 7px 14px; border-radius: 8px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; font-size: 11px; font-weight: 700; }
+.divider { border-top: 1px solid var(--border); margin: 16px 0; }
+.card-thumbs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.card-thumb { width: 60px; height: 60px; border-radius: 8px; background: linear-gradient(135deg,#2A1838,#1A1030); border: 1px solid var(--border); position: relative; }
+.card-thumb-2 { background: linear-gradient(135deg,#1A2030,#0E1520); }
+.card-thumb-x { position: absolute; top: -4px; right: -4px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 1px solid var(--border); font-size: 8px; color: var(--muted); display: flex; align-items: center; justify-content: center; }
+.card-add { width: 60px; height: 60px; border-radius: 8px; border: 1px dashed var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; color: var(--muted); font-weight: 300; }
+.style-pills { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 10px; }
+.style-pill { display: flex; align-items: center; gap: 3px; font-size: 11px; padding: 3px 10px; border-radius: 99px; background: rgba(120,75,160,0.15); color: #B090D8; border: 1px solid rgba(120,75,160,0.3); }
+.save-btn { width: 100%; padding: 11px 0; border-radius: 9px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; font-size: 13px; font-weight: 700; text-align: center; margin-top: 18px; }
+</style>
+
+<h2>Artist Dashboard — visual redesign</h2>
+<p class="sub">Same 4 sections, same data. New visual identity: --surface cards, Playfair stats, updated gradient, design-system badges.</p>
+
+<div class="page">
+  <div class="page-title">Artist Dashboard</div>
+  <div class="page-sub">Manage your commission settings and track your business.</div>
+
+  <!-- Active Commissions -->
+  <div class="section">
+    <div class="section-head"><span class="section-title">Active Commissions</span></div>
+    <div class="commission-row">
+      <div class="av"><div class="av-i"></div></div>
+      <div class="commission-info">
+        <div class="commission-buyer">@gavrielteller</div>
+        <div class="commission-desc">Half-elf ranger in forest armour, glowing bow, sunset…</div>
+      </div>
+      <div class="badge badge-inprog">In Progress</div>
+      <div class="chevron"></div>
+    </div>
+    <div class="commission-row">
+      <div class="av"><div class="av-i" style="background:#1E2838;"></div></div>
+      <div class="commission-info">
+        <div class="commission-buyer">@suki_art</div>
+        <div class="commission-desc">Portrait commission — full body, fantasy style</div>
+      </div>
+      <div class="badge badge-pending">Pending</div>
+      <div class="chevron"></div>
+    </div>
+    <div class="commission-row">
+      <div class="av"><div class="av-i" style="background:#2A1818;"></div></div>
+      <div class="commission-info">
+        <div class="commission-buyer">@marco_paints</div>
+        <div class="commission-desc">Character sheet — 3 poses, ref attached</div>
+      </div>
+      <div class="badge badge-delivered">Delivered</div>
+      <div class="chevron"></div>
+    </div>
+  </div>
+
+  <!-- Business Overview -->
+  <div class="section">
+    <div class="section-head"><span class="section-title">Business Overview</span></div>
+    <div class="stats-grid">
+      <div class="stat-cell">
+        <div class="stat-num">3</div>
+        <div class="stat-label">Active commissions</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">$420</div>
+        <div class="stat-label">In escrow</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">$2,840</div>
+        <div class="stat-label">Total earned</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shop Sales -->
+  <div class="section">
+    <div class="section-head"><span class="section-title">Shop Sales</span></div>
+    <div class="stats-grid" style="border-bottom:1px solid var(--border);">
+      <div class="stat-cell">
+        <div class="stat-num">18</div>
+        <div class="stat-label">Total sales</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">$540</div>
+        <div class="stat-label">Total revenue</div>
+      </div>
+      <div class="stat-cell">
+        <div class="stat-num">$486</div>
+        <div class="stat-label">Net payout</div>
+      </div>
+    </div>
+    <div class="sale-row">
+      <div class="sale-thumb"></div>
+      <div style="flex:1;min-width:0;">
+        <div class="sale-title">Dragon Print — A3</div>
+        <div class="sale-buyer">@gavrielteller</div>
+      </div>
+      <div>
+        <div class="sale-amount">$27.00</div>
+        <div class="sale-date">Jun 20, 2026</div>
+      </div>
+    </div>
+    <div class="sale-row">
+      <div class="sale-thumb card-thumb-2" style="width:38px;height:38px;border-radius:8px;"></div>
+      <div style="flex:1;min-width:0;">
+        <div class="sale-title">Fantasy Sticker Pack</div>
+        <div class="sale-buyer">@suki_art</div>
+      </div>
+      <div>
+        <div class="sale-amount">$12.00</div>
+        <div class="sale-date">Jun 18, 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Commission Settings -->
+  <div class="section">
+    <div class="section-head"><span class="section-title">Commission Settings</span></div>
+    <div class="settings-body">
+
+      <div class="field-label">Status</div>
+      <div class="status-pills">
+        <div class="status-pill status-pill-open">Open</div>
+        <div class="status-pill">Limited</div>
+        <div class="status-pill">Closed</div>
+      </div>
+
+      <div class="field-label">Description</div>
+      <div class="input-field" style="height:64px;color:var(--muted);">Fantasy illustrator. Open for OC commissions and fan art. I respond within 48h.</div>
+
+      <div class="field-label">Turnaround time</div>
+      <div class="input-field" style="margin-bottom:16px;color:var(--muted);">7–14 days</div>
+
+      <div class="field-label">Price ranges</div>
+      <div class="price-item"><span class="price-label">Bust</span><div style="display:flex;align-items:center;gap:12px;"><span class="price-val">$80</span><span class="price-remove">Remove</span></div></div>
+      <div class="price-item"><span class="price-label">Half body</span><div style="display:flex;align-items:center;gap:12px;"><span class="price-val">$140</span><span class="price-remove">Remove</span></div></div>
+      <div class="price-item"><span class="price-label">Full body</span><div style="display:flex;align-items:center;gap:12px;"><span class="price-val">$220</span><span class="price-remove">Remove</span></div></div>
+      <div class="add-row">
+        <div class="add-field" style="flex:1;">Label (e.g. Bust)</div>
+        <div class="add-field" style="width:80px;">Price ($)</div>
+        <div class="add-btn">Add</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="field-label">Commission card images <span style="font-weight:400;text-transform:none;letter-spacing:0;color:var(--muted);">(up to 5)</span></div>
+      <div class="card-thumbs">
+        <div class="card-thumb"><div class="card-thumb-x">×</div></div>
+        <div class="card-thumb card-thumb-2"><div class="card-thumb-x">×</div></div>
+        <div class="card-add">+</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="field-label">Art styles</div>
+      <div class="style-pills">
+        <div class="style-pill">Fantasy <span>×</span></div>
+        <div class="style-pill">Portrait <span>×</span></div>
+        <div class="style-pill">Character design <span>×</span></div>
+        <div class="style-pill">Dark art <span>×</span></div>
+      </div>
+      <div class="add-row">
+        <div class="add-field" style="flex:1;">Type a style, press Enter…</div>
+        <div class="add-btn" style="background:rgba(240,235,248,0.08);border:1px solid var(--border);color:var(--muted);">Add</div>
+      </div>
+
+      <div class="save-btn">Save settings</div>
+    </div>
+  </div>
+
+</div>
+
+<p class="sub" style="margin-top:4px;">
+  Changes: --surface (#1C1825) cards · --border (#2A2438) lines · Playfair Display for stat numbers · page title in Playfair · gradient updated · status badges match design system · style/price pills use new tokens
+</p>

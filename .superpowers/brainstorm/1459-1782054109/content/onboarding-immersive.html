@@ -1,0 +1,222 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 16px; font-family: Inter, sans-serif; }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; }
+.sub { font-size: 11px; color: #6B5F88; text-align: center; max-width: 600px; }
+.row { display: flex; gap: 14px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.lbl { font-size: 9px; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+.phone { width: 210px; background: var(--bg); border-radius: 26px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 20px 55px rgba(0,0,0,0.85); }
+
+/* Full screen per step */
+.screen { position: relative; height: 360px; overflow: hidden; }
+
+/* Art backgrounds — each screen has its own palette */
+.s1-bg { background: radial-gradient(ellipse at 65% 30%, rgba(120,75,160,0.55) 0%, transparent 60%),
+          radial-gradient(ellipse at 20% 75%, rgba(255,60,172,0.3) 0%, transparent 50%),
+          radial-gradient(ellipse at 80% 80%, rgba(43,134,197,0.25) 0%, transparent 45%),
+          #0D0A18; }
+.s2-bg { background: radial-gradient(ellipse at 35% 35%, rgba(43,134,197,0.45) 0%, transparent 60%),
+          radial-gradient(ellipse at 70% 70%, rgba(120,75,160,0.35) 0%, transparent 55%),
+          radial-gradient(ellipse at 15% 60%, rgba(255,60,172,0.2) 0%, transparent 40%),
+          #0A0E18; }
+.s3-bg { background: radial-gradient(ellipse at 55% 40%, rgba(255,60,172,0.4) 0%, transparent 55%),
+          radial-gradient(ellipse at 25% 25%, rgba(120,75,160,0.3) 0%, transparent 50%),
+          radial-gradient(ellipse at 75% 75%, rgba(43,134,197,0.3) 0%, transparent 45%),
+          #100A18; }
+.s4-bg { background: radial-gradient(ellipse at 50% 30%, rgba(120,75,160,0.4) 0%, transparent 60%),
+          radial-gradient(ellipse at 20% 65%, rgba(43,134,197,0.3) 0%, transparent 50%),
+          radial-gradient(ellipse at 75% 70%, rgba(255,60,172,0.25) 0%, transparent 45%),
+          #0C0A14; }
+
+/* Simulated art texture — floating shapes */
+.art-shapes { position: absolute; inset: 0; }
+.shape { position: absolute; border-radius: 50%; filter: blur(30px); }
+
+/* Vignette + bottom fade */
+.vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center 40%, transparent 25%, rgba(8,6,15,0.45) 100%); }
+.fade-bottom { position: absolute; bottom: 0; left: 0; right: 0; height: 220px; background: linear-gradient(transparent, rgba(8,6,15,0.88) 40%, rgba(8,6,15,0.99) 80%); }
+
+/* Dots */
+.dots { position: absolute; top: 14px; left: 0; right: 0; display: flex; gap: 5px; justify-content: center; z-index: 5; }
+.dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(240,235,248,0.2); }
+.dot-on { width: 18px; height: 5px; border-radius: 3px; background: linear-gradient(90deg,#FF3CAC,#2B86C5); }
+
+/* Content anchored to bottom */
+.content { position: absolute; bottom: 0; left: 0; right: 0; padding: 0 18px 20px; z-index: 5; }
+
+/* Shared text styles */
+.logo { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 700; letter-spacing: 0.06em; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom: 5px; display: block; }
+.tagline { font-family: 'Playfair Display', serif; font-style: italic; font-size: 11px; color: rgba(240,235,248,0.55); margin-bottom: 22px; display: block; }
+.heading { font-family: 'Playfair Display', serif; font-size: 19px; font-weight: 700; color: white; line-height: 1.3; margin-bottom: 5px; }
+.sub-text { font-size: 8.5px; color: rgba(240,235,248,0.45); line-height: 1.5; margin-bottom: 16px; }
+
+/* Buttons */
+.btn { display: block; width: 100%; padding: 11px 0; border-radius: 8px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; font-size: 10px; font-weight: 600; text-align: center; }
+.btn-ghost { display: block; width: 100%; padding: 10px 0; border-radius: 8px; border: 1px solid rgba(240,235,248,0.14); color: rgba(240,235,248,0.4); font-size: 10px; text-align: center; margin-top: 7px; }
+
+/* Role cards */
+.roles { display: flex; gap: 8px; margin-bottom: 14px; }
+.role-c { flex: 1; padding: 12px 8px 10px; border-radius: 8px; text-align: center; border: 1.5px solid rgba(240,235,248,0.1); background: rgba(240,235,248,0.03); }
+.role-c-on { border-color: transparent; background: linear-gradient(rgba(22,18,35,0.92),rgba(22,18,35,0.92)) padding-box, linear-gradient(135deg,#FF3CAC,#2B86C5) border-box; }
+.role-icon { font-size: 20px; margin-bottom: 5px; }
+.role-title { font-family: 'Playfair Display', serif; font-size: 10px; font-weight: 700; color: white; margin-bottom: 2px; }
+.role-desc { font-size: 7px; color: rgba(240,235,248,0.4); line-height: 1.4; }
+
+/* Style chips */
+.style-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.sch { font-size: 8px; font-weight: 500; padding: 5px 11px; border-radius: 99px; }
+.sch-off { border: 1px solid rgba(240,235,248,0.12); color: rgba(240,235,248,0.35); }
+.sch-on { background: linear-gradient(var(--bg),var(--bg)) padding-box, linear-gradient(90deg,#FF3CAC,#2B86C5) border-box; border: 1px solid transparent; color: var(--text); }
+.chip-hint { font-size: 7.5px; color: rgba(240,235,248,0.3); text-align: center; margin-bottom: 12px; }
+
+/* Follow list */
+.follow-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+.follow-row { display: flex; align-items: center; gap: 8px; }
+.fav { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 2px; flex-shrink: 0; }
+.fav-i { width: 100%; height: 100%; border-radius: 50%; background: #2A2040; }
+.fav-info { flex: 1; }
+.fav-name { font-family: 'Playfair Display', serif; font-size: 10px; font-weight: 700; color: white; }
+.fav-style { font-size: 7px; color: rgba(240,235,248,0.4); margin-top: 1px; }
+.fav-btn { font-size: 7.5px; font-weight: 600; padding: 4px 10px; border-radius: 5px; flex-shrink: 0; }
+.fav-btn-on { background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; }
+.fav-btn-off { border: 1px solid rgba(240,235,248,0.18); color: rgba(240,235,248,0.45); }
+</style>
+
+<h2>Onboarding — Immersive</h2>
+<p class="sub">Art glows behind every step. Content anchors to the bottom.</p>
+
+<div class="row">
+
+  <!-- Screen 1: Welcome -->
+  <div class="col">
+    <div class="phone">
+      <div class="screen">
+        <div class="s1-bg" style="position:absolute;inset:0;"></div>
+        <!-- floating art shapes -->
+        <div class="shape" style="width:120px;height:120px;background:rgba(120,75,160,0.3);top:40px;left:30px;"></div>
+        <div class="shape" style="width:80px;height:80px;background:rgba(255,60,172,0.2);top:80px;right:20px;"></div>
+        <div class="shape" style="width:60px;height:60px;background:rgba(43,134,197,0.25);top:150px;left:80px;"></div>
+        <div class="vignette"></div>
+        <div class="fade-bottom"></div>
+        <div class="dots"><div class="dot-on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+        <div class="content">
+          <span class="logo">Gallery</span>
+          <span class="tagline">Where art finds its people.</span>
+          <div class="btn">Get started</div>
+          <div class="btn-ghost">I already have an account</div>
+        </div>
+      </div>
+    </div>
+    <div class="lbl">Welcome</div>
+  </div>
+
+  <!-- Screen 2: Role -->
+  <div class="col">
+    <div class="phone">
+      <div class="screen">
+        <div class="s2-bg" style="position:absolute;inset:0;"></div>
+        <div class="shape" style="width:100px;height:100px;background:rgba(43,134,197,0.3);top:50px;right:25px;"></div>
+        <div class="shape" style="width:70px;height:70px;background:rgba(120,75,160,0.3);top:100px;left:20px;"></div>
+        <div class="shape" style="width:50px;height:50px;background:rgba(255,60,172,0.2);top:170px;right:60px;"></div>
+        <div class="vignette"></div>
+        <div class="fade-bottom"></div>
+        <div class="dots"><div class="dot"></div><div class="dot-on"></div><div class="dot"></div><div class="dot"></div></div>
+        <div class="content">
+          <div class="heading">What brings<br>you here?</div>
+          <div class="sub-text">You can always change this later.</div>
+          <div class="roles">
+            <div class="role-c role-c-on">
+              <div class="role-icon">🎨</div>
+              <div class="role-title">Artist</div>
+              <div class="role-desc">Share work, sell, take commissions</div>
+            </div>
+            <div class="role-c">
+              <div class="role-icon">✦</div>
+              <div class="role-title">Collector</div>
+              <div class="role-desc">Discover art and follow creators</div>
+            </div>
+          </div>
+          <div class="btn">Continue</div>
+        </div>
+      </div>
+    </div>
+    <div class="lbl">Role</div>
+  </div>
+
+  <!-- Screen 3: Styles -->
+  <div class="col">
+    <div class="phone">
+      <div class="screen">
+        <div class="s3-bg" style="position:absolute;inset:0;"></div>
+        <div class="shape" style="width:110px;height:110px;background:rgba(255,60,172,0.28);top:45px;left:35px;"></div>
+        <div class="shape" style="width:75px;height:75px;background:rgba(120,75,160,0.25);top:120px;right:20px;"></div>
+        <div class="shape" style="width:55px;height:55px;background:rgba(43,134,197,0.2);top:165px;left:75px;"></div>
+        <div class="vignette"></div>
+        <div class="fade-bottom"></div>
+        <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot-on"></div><div class="dot"></div></div>
+        <div class="content">
+          <div class="heading">What moves<br>you?</div>
+          <div class="sub-text">Pick styles you love — we'll tune your feed.</div>
+          <div class="style-chips">
+            <div class="sch sch-on">Fantasy</div>
+            <div class="sch sch-off">Anime</div>
+            <div class="sch sch-on">Dark Art</div>
+            <div class="sch sch-off">Portrait</div>
+            <div class="sch sch-on">Concept Art</div>
+            <div class="sch sch-off">Pixel Art</div>
+            <div class="sch sch-on">Surreal</div>
+            <div class="sch sch-off">Watercolor</div>
+          </div>
+          <div class="chip-hint">4 selected</div>
+          <div class="btn">Continue</div>
+        </div>
+      </div>
+    </div>
+    <div class="lbl">Styles</div>
+  </div>
+
+  <!-- Screen 4: Follow -->
+  <div class="col">
+    <div class="phone">
+      <div class="screen">
+        <div class="s4-bg" style="position:absolute;inset:0;"></div>
+        <div class="shape" style="width:90px;height:90px;background:rgba(120,75,160,0.32);top:55px;left:40px;"></div>
+        <div class="shape" style="width:65px;height:65px;background:rgba(43,134,197,0.28);top:90px;right:25px;"></div>
+        <div class="shape" style="width:50px;height:50px;background:rgba(255,60,172,0.22);top:160px;left:90px;"></div>
+        <div class="vignette"></div>
+        <div class="fade-bottom"></div>
+        <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot-on"></div></div>
+        <div class="content">
+          <div class="heading">Artists you'll<br>love</div>
+          <div class="sub-text" style="margin-bottom:12px;">Based on your taste.</div>
+          <div class="follow-list">
+            <div class="follow-row">
+              <div class="fav"><div class="fav-i"></div></div>
+              <div class="fav-info"><div class="fav-name">Elena Vasquez</div><div class="fav-style">Fantasy · Portrait</div></div>
+              <div class="fav-btn fav-btn-on">Following</div>
+            </div>
+            <div class="follow-row">
+              <div class="fav"><div class="fav-i" style="background:#1E2838;"></div></div>
+              <div class="fav-info"><div class="fav-name">Marco Silva</div><div class="fav-style">Concept · Dark Art</div></div>
+              <div class="fav-btn fav-btn-on">Following</div>
+            </div>
+            <div class="follow-row">
+              <div class="fav"><div class="fav-i" style="background:#2A1818;"></div></div>
+              <div class="fav-info"><div class="fav-name">Priya Nakamura</div><div class="fav-style">Surreal · Illustration</div></div>
+              <div class="fav-btn fav-btn-off">Follow</div>
+            </div>
+          </div>
+          <div class="btn">Enter Gallery →</div>
+        </div>
+      </div>
+    </div>
+    <div class="lbl">Follow</div>
+  </div>
+
+</div>
+
+<p class="sub" style="margin-top:4px;">Good? Any changes before we lock it?</p>

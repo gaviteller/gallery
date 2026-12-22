@@ -1,0 +1,222 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0F0D14; --surface: #1C1825; --border: #2A2438;
+  --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E;
+}
+.wrap { display: flex; gap: 36px; justify-content: center; align-items: flex-start; flex-wrap: wrap; margin-top: 20px; }
+.phone {
+  width: 240px; background: var(--bg); border-radius: 28px;
+  border: 1.5px solid var(--border); overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6); font-family: Inter, sans-serif; flex-shrink: 0;
+}
+
+.p-nav {
+  background: var(--nav); padding: 10px 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid var(--border);
+}
+.p-logo { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; letter-spacing: 0.1em; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.p-back { font-family: Inter, sans-serif; font-size: 10px; color: var(--muted); }
+.p-more-dots { display: flex; flex-direction: column; gap: 2.5px; }
+.p-dot { width: 3px; height: 3px; border-radius: 50%; background: var(--muted); }
+
+/* Banner */
+.p-banner-wrap { position: relative; overflow: visible; }
+.p-banner { width: 100%; height: 100px; background: #241E30; border-radius: 0; display: block; }
+.p-avatar-wrap {
+  width: 52px; height: 52px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg, #FF3CAC, #784BA0, #2B86C5);
+  padding: 2.5px;
+}
+.p-avatar-inner { width: 100%; height: 100%; border-radius: 50%; background: #2A2040; }
+
+/* Profile header */
+.p-profile-header { padding: 36px 14px 12px; border-bottom: 1px solid var(--border); }
+.p-profile-row {
+  position: absolute; bottom: -26px; left: 14px; right: 14px;
+  display: flex; align-items: center; justify-content: space-between;
+  z-index: 2;
+}
+.p-action-row { display: flex; gap: 6px; }
+.p-follow-btn {
+  font-family: Inter, sans-serif; font-size: 10px; font-weight: 600;
+  padding: 6px 16px; border-radius: 8px;
+  background: linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5);
+  color: white;
+}
+.p-msg-btn {
+  font-family: Inter, sans-serif; font-size: 10px; font-weight: 500;
+  padding: 6px 12px; border-radius: 8px;
+  background: var(--surface); border: 1px solid var(--border); color: var(--text);
+}
+.p-name { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: var(--text); line-height: 1.2; }
+.p-handle { font-family: Inter, sans-serif; font-size: 10px; color: var(--muted); margin-top: 2px; }
+.p-badge {
+  display: inline-block; font-family: Inter, sans-serif; font-size: 8px; font-weight: 600;
+  padding: 1px 6px; border-radius: 4px; margin-left: 5px; letter-spacing: 0.05em;
+  background: linear-gradient(90deg, #FF3CAC, #784BA0); color: white; vertical-align: middle;
+}
+.p-bio { font-family: Inter, sans-serif; font-size: 10px; color: #9080B8; margin-top: 6px; line-height: 1.5; }
+.p-links { margin-top: 5px; font-family: Inter, sans-serif; font-size: 9px; color: #784BA0; }
+
+.p-stats { display: flex; gap: 0; margin-top: 10px; }
+.p-stat { flex: 1; display: flex; flex-direction: column; align-items: center; border-right: 1px solid var(--border); padding: 4px 0; }
+.p-stat:last-child { border-right: none; }
+.p-stat-n { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: var(--text); }
+.p-stat-l { font-family: Inter, sans-serif; font-size: 8px; color: var(--muted); margin-top: 1px; letter-spacing: 0.05em; text-transform: uppercase; }
+
+/* Tabs */
+.p-tabs { display: flex; border-bottom: 1px solid var(--border); }
+.p-tab {
+  flex: 1; padding: 9px 4px; text-align: center;
+  font-family: Inter, sans-serif; font-size: 9px; font-weight: 500;
+  color: var(--muted); border-bottom: 2px solid transparent;
+  letter-spacing: 0.04em; text-transform: uppercase;
+}
+.p-tab-active {
+  color: var(--text);
+  border-bottom: 2px solid transparent;
+  background: linear-gradient(var(--bg), var(--bg)) padding-box,
+              linear-gradient(90deg, #FF3CAC, #2B86C5) border-box;
+  border-bottom: 2px solid;
+  -webkit-border-image: linear-gradient(90deg, #FF3CAC, #2B86C5) 1;
+  border-image: linear-gradient(90deg, #FF3CAC, #2B86C5) 1;
+}
+
+/* Post grid — 0px radius */
+.p-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; }
+.p-cell { aspect-ratio: 1; background: var(--border); border-radius: 0; }
+.p-cell:nth-child(2) { background: #241830; }
+.p-cell:nth-child(3) { background: #1E2838; }
+.p-cell:nth-child(4) { background: #2E2020; }
+.p-cell:nth-child(5) { background: #1E2430; }
+.p-cell:nth-child(6) { background: #201E30; }
+.p-cell:nth-child(7) { background: #2A1830; }
+.p-cell:nth-child(8) { background: #182830; }
+.p-cell:nth-child(9) { background: #201828; }
+
+.bottom-nav {
+  background: var(--nav); padding: 9px 14px 13px;
+  display: flex; justify-content: space-around; align-items: center;
+  border-top: 1px solid var(--border);
+}
+.btn { width: 20px; height: 20px; border-radius: 3px; background: var(--border); }
+.btn-active { width: 20px; height: 20px; border-radius: 3px; background: linear-gradient(135deg,#FF3CAC,#2B86C5); }
+.btn-plus { width: 28px; height: 28px; border-radius: 7px; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); display:flex;align-items:center;justify-content:center;color:white;font-size:16px;line-height:1; }
+
+/* Notes */
+.note { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 13px; font-family: Inter, sans-serif; max-width: 260px; }
+.note h4 { font-family: 'Playfair Display', serif; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 5px; }
+.note li { font-size: 10px; color: var(--muted); padding: 2px 0; list-style: none; }
+.note li::before { content: "→ "; color: #FF3CAC; }
+</style>
+
+<h2 style="font-family:'Playfair Display',serif;color:#F0EBF8;">Profile Page</h2>
+<p class="subtitle">Artist profile with banner, avatar, stats, tabs, and post grid.</p>
+
+<div class="wrap">
+  <div class="phone">
+    <!-- Nav -->
+    <div class="p-nav">
+      <span class="p-back">← Feed</span>
+      <span class="p-logo">Gallery</span>
+      <div class="p-more-dots"><div class="p-dot"></div><div class="p-dot"></div><div class="p-dot"></div></div>
+    </div>
+
+    <!-- Banner + avatar/buttons row overlapping bottom -->
+    <div class="p-banner-wrap">
+      <div class="p-banner"></div>
+      <div class="p-profile-row">
+        <div class="p-avatar-wrap"><div class="p-avatar-inner"></div></div>
+        <div class="p-action-row">
+          <div class="p-follow-btn">Follow</div>
+          <div class="p-msg-btn">Message</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile header -->
+    <div class="p-profile-header">
+      <div class="p-name">Elena Vasquez <span class="p-badge">PRO</span></div>
+      <div class="p-handle">@elena · Digital Artist</div>
+      <div class="p-bio">Fantasy & portrait illustration. Commissions open — DM or use the button below ✦</div>
+      <div class="p-links">🔗 elenavasquez.art</div>
+      <div class="p-stats">
+        <div class="p-stat"><div class="p-stat-n">2.4k</div><div class="p-stat-l">Followers</div></div>
+        <div class="p-stat"><div class="p-stat-n">312</div><div class="p-stat-l">Following</div></div>
+        <div class="p-stat"><div class="p-stat-n">98</div><div class="p-stat-l">Posts</div></div>
+        <div class="p-stat"><div class="p-stat-n">4.9</div><div class="p-stat-l">Rating</div></div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="p-tabs">
+      <div class="p-tab p-tab-active">Posts</div>
+      <div class="p-tab">Shop</div>
+      <div class="p-tab">Commissions</div>
+      <div class="p-tab">About</div>
+    </div>
+
+    <!-- Grid -->
+    <div class="p-grid">
+      <div class="p-cell"></div><div class="p-cell"></div><div class="p-cell"></div>
+      <div class="p-cell"></div><div class="p-cell"></div><div class="p-cell"></div>
+      <div class="p-cell"></div><div class="p-cell"></div><div class="p-cell"></div>
+    </div>
+
+    <!-- Bottom nav -->
+    <div class="bottom-nav">
+      <div class="btn"></div><div class="btn"></div><div class="btn-plus">+</div><div class="btn"></div><div class="btn-active"></div>
+    </div>
+  </div>
+
+  <!-- Notes -->
+  <div style="display:flex;flex-direction:column;gap:12px;">
+    <div class="note">
+      <h4>Avatar</h4>
+      <ul>
+        <li>Gradient ring border (always on profile)</li>
+        <li>Overlaps banner by ~22px</li>
+        <li>52px diameter</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h4>Name & info</h4>
+      <ul>
+        <li>Playfair Display name — large, bold</li>
+        <li>PRO badge inline in gradient</li>
+        <li>Inter handle, bio, links</li>
+        <li>Bio color slightly lighter than muted</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h4>Stats bar</h4>
+      <ul>
+        <li>Playfair numbers, Inter labels</li>
+        <li>Divided by border lines</li>
+        <li>4 stats: followers, following, posts, rating</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h4>Tabs</h4>
+      <ul>
+        <li>Active tab: gradient underline</li>
+        <li>Inactive: muted, uppercase Inter</li>
+        <li>Posts / Shop / Commissions / About</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h4>Post grid</h4>
+      <ul>
+        <li>3-column square grid</li>
+        <li>0px radius — no clipping on art</li>
+        <li>2px gap between cells</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:20px;text-align:center;">Does this feel right? Any changes before we move to search?</p>

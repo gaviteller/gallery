@@ -1,0 +1,250 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 16px; font-family: Inter, sans-serif; }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; }
+.sub { font-size: 11px; color: #6B5F88; text-align: center; max-width: 600px; }
+.row { display: flex; gap: 16px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.lbl { font-size: 9px; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+.arrow { font-size: 18px; color: var(--border); align-self: center; margin-top: 30px; }
+
+.phone { width: 220px; background: var(--bg); border-radius: 26px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 16px 50px rgba(0,0,0,0.8); }
+
+/* Gradient avatar ring */
+.av { border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 2px; flex-shrink: 0; }
+.av-i { width: 100%; height: 100%; border-radius: 50%; }
+
+/* ── INBOX ── */
+.inbox-nav { background: var(--nav); padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.inbox-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.inbox-icon { width: 18px; height: 18px; border-radius: 4px; background: var(--border); }
+
+.convo { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.convo:last-child { border-bottom: none; }
+.convo-body { flex: 1; min-width: 0; }
+.convo-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 2px; }
+.convo-name { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: var(--text); }
+.convo-time { font-size: 7px; color: var(--muted); }
+.convo-preview { font-size: 7.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.convo-preview-bold { color: rgba(240,235,248,0.65); }
+.unread-dot { width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#2B86C5); flex-shrink: 0; }
+.online-dot { position: absolute; bottom: 0; right: 0; width: 9px; height: 9px; border-radius: 50%; background: #48C878; border: 1.5px solid var(--bg); }
+
+/* Commission pill */
+.comm-pill { font-size: 6.5px; font-weight: 600; padding: 1px 5px; border-radius: 3px; background: rgba(120,75,160,0.2); color: #B090D8; border: 1px solid rgba(120,75,160,0.3); margin-right: 4px; flex-shrink: 0; display: inline; }
+
+/* Bottom nav */
+.bnav { background: var(--nav); padding: 9px 14px 13px; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid var(--border); }
+.bi { width: 18px; height: 18px; border-radius: 4px; background: var(--border); }
+.bi-on { width: 18px; height: 18px; border-radius: 4px; background: linear-gradient(135deg,#FF3CAC,#2B86C5); }
+.bplus { width: 28px; height: 28px; border-radius: 7px; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); display:flex;align-items:center;justify-content:center;color:white;font-size:16px;font-weight:300;line-height:1; }
+
+/* ── CHAT — Immersive header ── */
+.chat-hero { position: relative; height: 80px; overflow: hidden; }
+
+/* Artist 1: fantasy/dark — purple-violet */
+.hero-elena { background: radial-gradient(ellipse at 65% 35%, rgba(140,60,200,0.6), transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(255,60,172,0.25), transparent 50%), linear-gradient(160deg,#1E0D30,#120820); }
+/* Artist 2: illustrator — amber/teal */
+.hero-suki { background: radial-gradient(ellipse at 70% 30%, rgba(220,130,40,0.5), transparent 55%), radial-gradient(ellipse at 10% 70%, rgba(30,160,140,0.3), transparent 55%), linear-gradient(160deg,#1A1208,#081818); }
+
+.hero-fade { position: absolute; bottom: 0; left: 0; right: 0; height: 50px; background: linear-gradient(transparent, rgba(8,6,15,0.98)); }
+.hero-back { position: absolute; top: 11px; left: 12px; font-size: 9px; color: rgba(240,235,248,0.6); }
+.hero-more { position: absolute; top: 11px; right: 12px; display: flex; flex-direction: column; gap: 2.5px; padding: 2px; }
+.hero-more-dot { width: 3px; height: 3px; border-radius: 50%; background: rgba(240,235,248,0.5); }
+.hero-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 5px 12px 7px; display: flex; align-items: flex-end; gap: 7px; }
+.hero-name { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: white; line-height: 1; }
+.hero-status { font-size: 7px; color: #48C878; margin-bottom: 1px; flex-shrink: 0; }
+
+/* Messages */
+.messages { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.msg { max-width: 78%; }
+.msg-them { align-self: flex-start; }
+.msg-me { align-self: flex-end; }
+.bubble { padding: 8px 10px; border-radius: 12px; font-size: 8px; line-height: 1.55; }
+.msg-them .bubble { background: var(--surface); color: var(--text); border-bottom-left-radius: 3px; border: 1px solid var(--border); }
+.msg-me .bubble { background: linear-gradient(135deg,#2A1040,#1A1840); color: var(--text); border-bottom-right-radius: 3px; }
+.msg-time { font-size: 6.5px; color: var(--muted); margin-top: 2px; }
+.msg-them .msg-time { padding-left: 2px; }
+.msg-me .msg-time { text-align: right; padding-right: 2px; }
+
+/* Sketch image in message */
+.msg-sketch { width: 110px; height: 82px; border-radius: 8px; background: linear-gradient(135deg,#2A1838,#1E2040); margin-bottom: 3px; border: 1px solid var(--border); }
+
+/* Input bar */
+.input-bar { display: flex; align-items: center; gap: 6px; padding: 7px 12px 14px; border-top: 1px solid var(--border); background: var(--nav); }
+.input-field { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 6px 10px; font-size: 8px; color: var(--muted); }
+.attach { font-size: 13px; color: var(--muted); flex-shrink: 0; }
+.send-btn { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#2B86C5); flex-shrink: 0; }
+</style>
+
+<h2>DMs — final design</h2>
+<p class="sub">Inbox with Playfair names · Immersive art-backdrop header in each thread</p>
+
+<div class="row">
+
+  <!-- Inbox -->
+  <div class="col">
+    <div class="phone">
+      <div class="inbox-nav">
+        <span class="inbox-title">Messages</span>
+        <div class="inbox-icon"></div>
+      </div>
+
+      <!-- Convo 1: unread, online, commission -->
+      <div class="convo">
+        <div style="position:relative;">
+          <div class="av" style="width:38px;height:38px;"><div class="av-i"></div></div>
+          <div class="online-dot"></div>
+        </div>
+        <div class="convo-body">
+          <div class="convo-top"><div class="convo-name">Elena Vasquez</div><div class="convo-time">2m</div></div>
+          <div class="convo-preview convo-preview-bold"><span class="comm-pill">Commission</span>Here's the first sketch…</div>
+        </div>
+        <div class="unread-dot"></div>
+      </div>
+
+      <!-- Convo 2 -->
+      <div class="convo">
+        <div class="av" style="width:38px;height:38px;"><div class="av-i" style="background:#1E2838;"></div></div>
+        <div class="convo-body">
+          <div class="convo-top"><div class="convo-name">Marco Silva</div><div class="convo-time">1h</div></div>
+          <div class="convo-preview">Thanks for the kind words!</div>
+        </div>
+      </div>
+
+      <!-- Convo 3: unread, commission -->
+      <div class="convo">
+        <div class="av" style="width:38px;height:38px;"><div class="av-i" style="background:#2A1818;"></div></div>
+        <div class="convo-body">
+          <div class="convo-top"><div class="convo-name">Priya Nakamura</div><div class="convo-time">3h</div></div>
+          <div class="convo-preview convo-preview-bold"><span class="comm-pill">Commission</span>Accepted! Starting soon.</div>
+        </div>
+        <div class="unread-dot"></div>
+      </div>
+
+      <!-- Convo 4 -->
+      <div class="convo">
+        <div class="av" style="width:38px;height:38px;"><div class="av-i" style="background:#181820;"></div></div>
+        <div class="convo-body">
+          <div class="convo-top"><div class="convo-name">Suki Arai</div><div class="convo-time">Yesterday</div></div>
+          <div class="convo-preview">Did you see my new piece? 🌙</div>
+        </div>
+      </div>
+
+      <!-- Convo 5 -->
+      <div class="convo" style="border-bottom:none;">
+        <div class="av" style="width:38px;height:38px;"><div class="av-i" style="background:#202818;"></div></div>
+        <div class="convo-body">
+          <div class="convo-top"><div class="convo-name">Ravi Osei</div><div class="convo-time">2d</div></div>
+          <div class="convo-preview">Files are on the way!</div>
+        </div>
+      </div>
+
+      <div class="bnav">
+        <div class="bi"></div>
+        <div class="bi"></div>
+        <div class="bplus">+</div>
+        <div class="bi-on"></div>
+        <div class="bi"></div>
+      </div>
+    </div>
+    <div class="lbl">Inbox</div>
+  </div>
+
+  <div class="arrow">→</div>
+
+  <!-- Chat thread — Elena (dark fantasy) -->
+  <div class="col">
+    <div class="phone">
+      <div class="chat-hero">
+        <div class="hero-elena" style="position:absolute;inset:0;"></div>
+        <div class="hero-fade"></div>
+        <span class="hero-back">←</span>
+        <div class="hero-more"><div class="hero-more-dot"></div><div class="hero-more-dot"></div><div class="hero-more-dot"></div></div>
+        <div class="hero-info">
+          <div class="av" style="width:28px;height:28px;"><div class="av-i"></div></div>
+          <div style="flex:1;"><div class="hero-name">Elena Vasquez</div></div>
+          <div class="hero-status">● Online</div>
+        </div>
+      </div>
+
+      <div class="messages">
+        <div class="msg msg-them">
+          <div class="bubble">Hey! Got your request, love the concept ✨</div>
+          <div class="msg-time">Yesterday 2:14pm</div>
+        </div>
+        <div class="msg msg-me">
+          <div class="bubble">So excited — take your time 🙏</div>
+          <div class="msg-time">Yesterday 2:30pm</div>
+        </div>
+        <div class="msg msg-them">
+          <div class="bubble">Here's the first rough — does the pose feel right?</div>
+          <div class="msg-time">2m ago</div>
+        </div>
+        <div class="msg msg-them" style="max-width:55%;">
+          <div class="msg-sketch"></div>
+          <div class="msg-time">2m ago</div>
+        </div>
+        <div class="msg msg-me">
+          <div class="bubble">Yes! Love the energy 🔥</div>
+          <div class="msg-time">Just now</div>
+        </div>
+      </div>
+
+      <div class="input-bar">
+        <div class="attach">📎</div>
+        <div class="input-field">Message…</div>
+        <div class="send-btn"></div>
+      </div>
+    </div>
+    <div class="lbl">Thread — Elena (dark fantasy)</div>
+  </div>
+
+  <!-- Chat thread — Suki (warm illustrator) -->
+  <div class="col">
+    <div class="phone">
+      <div class="chat-hero">
+        <div class="hero-suki" style="position:absolute;inset:0;"></div>
+        <div class="hero-fade"></div>
+        <span class="hero-back">←</span>
+        <div class="hero-more"><div class="hero-more-dot"></div><div class="hero-more-dot"></div><div class="hero-more-dot"></div></div>
+        <div class="hero-info">
+          <div class="av" style="width:28px;height:28px;"><div class="av-i" style="background:#181820;"></div></div>
+          <div style="flex:1;"><div class="hero-name">Suki Arai</div></div>
+          <div class="hero-status" style="color:var(--muted);">● Away</div>
+        </div>
+      </div>
+
+      <div class="messages">
+        <div class="msg msg-them">
+          <div class="bubble">Posted my new autumn series last night 🍂</div>
+          <div class="msg-time">Yesterday 9:11pm</div>
+        </div>
+        <div class="msg msg-me">
+          <div class="bubble">The lighting in the last one — stunning 😭</div>
+          <div class="msg-time">Yesterday 9:45pm</div>
+        </div>
+        <div class="msg msg-them">
+          <div class="bubble">You're too kind! Working on a winter set next ❄️</div>
+          <div class="msg-time">Yesterday 10:02pm</div>
+        </div>
+        <div class="msg msg-me">
+          <div class="bubble">Can't wait. Tag me when it drops!</div>
+          <div class="msg-time">Yesterday 10:05pm</div>
+        </div>
+      </div>
+
+      <div class="input-bar">
+        <div class="attach">📎</div>
+        <div class="input-field">Message…</div>
+        <div class="send-btn"></div>
+      </div>
+    </div>
+    <div class="lbl">Thread — Suki (warm tones)</div>
+  </div>
+
+</div>
+
+<p class="sub" style="margin-top:4px;">Each artist's thread gets its own color palette in the header — the backdrop shifts to match their work's mood.</p>

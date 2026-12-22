@@ -1,0 +1,257 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+
+.wrap { display: flex; gap: 40px; justify-content: center; align-items: flex-start; flex-wrap: wrap; margin-top: 20px; }
+.phone {
+  width: 240px; background: var(--bg); border-radius: 28px;
+  border: 1.5px solid var(--border); overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.6); font-family: Inter, sans-serif; flex-shrink: 0;
+}
+
+/* NAV */
+.p-nav { background: var(--nav); padding: 11px 14px; border-bottom: 1px solid var(--border); }
+.p-logo { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; letter-spacing: 0.1em; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom: 8px; }
+
+/* Search bar */
+.search-bar {
+  display: flex; align-items: center; gap: 8px;
+  background: var(--surface); border: 1px solid var(--border);
+  border-radius: 8px; padding: 7px 10px;
+}
+.search-icon { width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--muted); flex-shrink: 0; position: relative; }
+.search-icon::after { content:''; position:absolute; bottom:-3px; right:-3px; width:4px; height:1.5px; background:var(--muted); transform:rotate(45deg); }
+.search-placeholder { font-family: Inter, sans-serif; font-size: 10px; color: var(--muted); }
+
+/* Filter tabs */
+.filter-tabs { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--border); overflow: hidden; }
+.ftab {
+  font-family: Inter, sans-serif; font-size: 9px; font-weight: 500;
+  padding: 4px 10px; border-radius: 99px;
+  border: 1px solid var(--border); color: var(--muted);
+  white-space: nowrap; flex-shrink: 0;
+}
+.ftab-active {
+  background: linear-gradient(var(--bg),var(--bg)) padding-box,
+              linear-gradient(90deg,#FF3CAC,#2B86C5) border-box;
+  border: 1px solid transparent;
+  color: var(--text);
+}
+
+/* Section headers */
+.section-hdr { padding: 12px 14px 8px; display: flex; align-items: center; justify-content: space-between; }
+.section-title { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: var(--text); }
+.section-see { font-family: Inter, sans-serif; font-size: 9px; color: var(--muted); }
+
+/* Rising Stars horizontal scroll */
+.rising-stars { display: flex; gap: 8px; padding: 0 14px 12px; overflow: hidden; }
+.rs-card { flex-shrink: 0; width: 58px; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.rs-avatar { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 2px; }
+.rs-avatar-inner { width: 100%; height: 100%; border-radius: 50%; background: #2A2040; }
+.rs-avatar-2 .rs-avatar-inner { background: #1E2838; }
+.rs-avatar-3 .rs-avatar-inner { background: #2E2020; }
+.rs-avatar-4 .rs-avatar-inner { background: #1E2830; }
+.rs-name { font-family: Inter, sans-serif; font-size: 8px; color: var(--text); text-align: center; white-space: nowrap; overflow: hidden; width: 100%; text-overflow: ellipsis; }
+.rs-tag { font-family: Inter, sans-serif; font-size: 7px; color: var(--muted); text-align: center; }
+
+/* Spotlight cards */
+.spotlight { display: flex; gap: 8px; padding: 0 14px 12px; overflow: hidden; }
+.sp-card { flex-shrink: 0; width: 130px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+.sp-img { width: 100%; height: 80px; background: #241830; }
+.sp-img-2 { background: #1E2838; }
+.sp-body { padding: 7px 8px; }
+.sp-name { font-family: 'Playfair Display', serif; font-size: 10px; font-weight: 700; color: var(--text); }
+.sp-sub { font-family: Inter, sans-serif; font-size: 8px; color: var(--muted); margin-top: 2px; }
+.sp-follow { margin-top: 6px; font-family: Inter, sans-serif; font-size: 8px; font-weight: 600; padding: 4px 8px; border-radius: 6px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; display: inline-block; }
+
+/* Art style chips */
+.style-chips { display: flex; gap: 5px; padding: 0 14px 10px; overflow: hidden; flex-wrap: nowrap; }
+.chip { font-family: Inter, sans-serif; font-size: 8px; padding: 3px 9px; border-radius: 99px; background: var(--surface); border: 1px solid var(--border); color: #9080B8; white-space: nowrap; flex-shrink: 0; }
+.chip-active { border-color: #784BA0; color: var(--text); }
+
+/* Results grid */
+.divider { height: 1px; background: var(--border); margin: 0 0 8px; }
+.results-label { font-family: Inter, sans-serif; font-size: 8px; color: var(--muted); padding: 0 14px 8px; text-transform: uppercase; letter-spacing: 0.06em; }
+.grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; }
+.cell { aspect-ratio: 1; background: var(--border); }
+.cell:nth-child(2) { background: #241830; }
+.cell:nth-child(3) { background: #1E2838; }
+.cell:nth-child(4) { background: #2E2020; }
+.cell:nth-child(5) { background: #1E2430; }
+.cell:nth-child(6) { background: #201E30; }
+
+/* Bottom nav */
+.bottom-nav { background: var(--nav); padding: 10px 14px 14px; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid var(--border); }
+.btn { width: 22px; height: 22px; border-radius: 4px; background: var(--border); }
+.btn-active { width: 22px; height: 22px; border-radius: 4px; background: linear-gradient(135deg,#FF3CAC,#2B86C5); }
+.btn-plus { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); display:flex;align-items:center;justify-content:center;color:white;font-size:18px;font-weight:300;line-height:1; }
+
+/* Notes */
+.note { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 14px; font-family: Inter, sans-serif; max-width: 280px; }
+.note h4 { font-family: 'Playfair Display', serif; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.note li { font-size: 10px; color: var(--muted); padding: 2px 0; list-style: none; }
+.note li::before { content: "→ "; color: #FF3CAC; }
+</style>
+
+<h2 style="font-family:'Playfair Display',serif;color:#F0EBF8;">Search / Discover</h2>
+<p class="subtitle">Default state (no active search). Shows discovery content.</p>
+
+<div class="wrap">
+  <div class="phone">
+
+    <!-- Nav + search -->
+    <div class="p-nav">
+      <div class="p-logo">Gallery</div>
+      <div class="search-bar">
+        <div class="search-icon"></div>
+        <div class="search-placeholder">Artists, styles, tags…</div>
+      </div>
+    </div>
+
+    <!-- Filter tabs -->
+    <div class="filter-tabs">
+      <div class="ftab ftab-active">All</div>
+      <div class="ftab">Artists</div>
+      <div class="ftab">Posts</div>
+      <div class="ftab">Shop</div>
+      <div class="ftab">Commissions</div>
+    </div>
+
+    <!-- Rising Stars -->
+    <div class="section-hdr">
+      <div class="section-title">Rising Stars</div>
+      <div class="section-see">See all</div>
+    </div>
+    <div class="rising-stars">
+      <div class="rs-card">
+        <div class="rs-avatar"><div class="rs-avatar-inner"></div></div>
+        <div class="rs-name">Elena</div>
+        <div class="rs-tag">Digital</div>
+      </div>
+      <div class="rs-card">
+        <div class="rs-avatar rs-avatar-2"><div class="rs-avatar-inner"></div></div>
+        <div class="rs-name">Marco</div>
+        <div class="rs-tag">Oil</div>
+      </div>
+      <div class="rs-card">
+        <div class="rs-avatar rs-avatar-3"><div class="rs-avatar-inner"></div></div>
+        <div class="rs-name">Suki</div>
+        <div class="rs-tag">Anime</div>
+      </div>
+      <div class="rs-card">
+        <div class="rs-avatar rs-avatar-4"><div class="rs-avatar-inner"></div></div>
+        <div class="rs-name">Priya</div>
+        <div class="rs-tag">Concept</div>
+      </div>
+    </div>
+
+    <!-- Spotlight -->
+    <div class="section-hdr" style="padding-top:0;">
+      <div class="section-title">Spotlight</div>
+      <div class="section-see">See all</div>
+    </div>
+    <div class="spotlight">
+      <div class="sp-card">
+        <div class="sp-img"></div>
+        <div class="sp-body">
+          <div class="sp-name">Elena Vasquez</div>
+          <div class="sp-sub">Fantasy & Portrait · 2.4k followers</div>
+          <div class="sp-follow">Follow</div>
+        </div>
+      </div>
+      <div class="sp-card">
+        <div class="sp-img sp-img-2"></div>
+        <div class="sp-body">
+          <div class="sp-name">Marco Telli</div>
+          <div class="sp-sub">Oil & Realism · 890 followers</div>
+          <div class="sp-follow">Follow</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Browse by style -->
+    <div class="section-hdr" style="padding-top:0;padding-bottom:6px;">
+      <div class="section-title">Browse by style</div>
+    </div>
+    <div class="style-chips">
+      <div class="chip chip-active">All</div>
+      <div class="chip">Fantasy</div>
+      <div class="chip">Anime</div>
+      <div class="chip">Portrait</div>
+      <div class="chip">Oil</div>
+    </div>
+
+    <!-- Results grid -->
+    <div class="divider"></div>
+    <div class="results-label">Recent posts</div>
+    <div class="grid">
+      <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+      <div class="cell"></div><div class="cell"></div><div class="cell"></div>
+    </div>
+
+    <!-- Bottom nav -->
+    <div class="bottom-nav">
+      <div class="btn"></div>
+      <div class="btn-active"></div>
+      <div class="btn-plus">+</div>
+      <div class="btn"></div>
+      <div class="btn"></div>
+    </div>
+  </div>
+
+  <!-- Notes -->
+  <div style="display:flex;flex-direction:column;gap:12px;max-width:260px;">
+    <div class="note">
+      <h4>Search bar</h4>
+      <ul>
+        <li>Sits in the nav bar (not a separate page header)</li>
+        <li>Placeholder: "Artists, styles, tags…"</li>
+        <li>Typing activates results mode (replaces discovery)</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h4>Filter tabs</h4>
+      <ul>
+        <li>All / Artists / Posts / Shop / Commissions</li>
+        <li>Gradient border on active</li>
+        <li>Scrollable horizontally</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h4>Rising Stars</h4>
+      <ul>
+        <li>Horizontal avatar row — new/growing artists</li>
+        <li>Gradient ring avatars with name + style tag</li>
+        <li>Scrollable, "See all" link</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h4>Spotlight</h4>
+      <ul>
+        <li>Card format — banner image + follow button</li>
+        <li>Curated or algorithmically selected artists</li>
+        <li>Horizontal scroll, "See all" link</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h4>Browse by style</h4>
+      <ul>
+        <li>Filter chips: Fantasy, Anime, Portrait, Oil…</li>
+        <li>Filters the post grid below</li>
+        <li>Active chip gets gradient border</li>
+      </ul>
+    </div>
+    <div class="note">
+      <h4>Post grid</h4>
+      <ul>
+        <li>3-col, 0px radius, 2px gap</li>
+        <li>Shows recent/trending posts</li>
+        <li>Filtered by active style chip</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<p class="subtitle" style="margin-top:20px;text-align:center;">Does this layout feel right? Any changes before we lock it?</p>

@@ -1,0 +1,261 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px; font-family: Inter, sans-serif; }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; }
+.sub { font-size: 11px; color: #6B5F88; text-align: center; max-width: 700px; }
+.row { display: flex; gap: 14px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.lbl { font-size: 9px; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; text-align: center; }
+.phone { width: 216px; background: var(--bg); border-radius: 26px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 16px 50px rgba(0,0,0,0.8); }
+.av { border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 2px; flex-shrink: 0; }
+.av-i { width: 100%; height: 100%; border-radius: 50%; }
+
+/* Tab bar — shared */
+.tab-bar { background: rgba(22,19,30,0.96); padding: 10px 0 0; display: flex; justify-content: center; gap: 28px; flex-shrink: 0; border-bottom: 1px solid var(--border); }
+.tab { font-size: 11px; font-weight: 700; color: rgba(240,235,248,0.35); padding-bottom: 8px; }
+.tab-on { color: var(--text); border-bottom: 2px solid transparent; border-image: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5) 1; }
+
+/* ══ FOR YOU card ══ */
+.fy-card { position: relative; height: 340px; overflow: hidden; }
+.fy-art { position: absolute; inset: 0; }
+.art-elena { background: radial-gradient(ellipse at 55% 35%, rgba(120,75,160,0.6), transparent 60%), radial-gradient(ellipse at 80% 80%, rgba(255,60,172,0.3), transparent 50%), linear-gradient(160deg,#2A1838,#150E28); }
+.art-marco { background: radial-gradient(ellipse at 45% 40%, rgba(43,134,197,0.55), transparent 60%), radial-gradient(ellipse at 70% 75%, rgba(120,75,160,0.3), transparent 55%), linear-gradient(160deg,#0E1A30,#161024); }
+.fy-grad-top { position: absolute; top: 0; left: 0; right: 0; height: 90px; background: linear-gradient(rgba(0,0,0,0.6), transparent); }
+.fy-grad-bot { position: absolute; bottom: 0; left: 0; right: 0; height: 140px; background: linear-gradient(transparent, rgba(8,6,15,0.97)); }
+
+/* Top bar */
+.fy-top { position: absolute; top: 0; left: 0; right: 0; padding: 10px 12px; display: flex; align-items: center; gap: 8px; z-index: 2; }
+.fy-name { font-family: 'Playfair Display', serif; font-size: 12px; font-weight: 700; color: white; line-height: 1.1; }
+.fy-handle { font-size: 7.5px; color: rgba(255,255,255,0.55); margin-top: 1px; }
+
+/* Status badges */
+.badge-open { font-size: 6.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; background: rgba(72,200,120,0.15); color: #48C878; border: 1px solid rgba(72,200,120,0.3); flex-shrink: 0; }
+.badge-wait { font-size: 6.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; background: rgba(255,180,60,0.12); color: #FFB43C; border: 1px solid rgba(255,180,60,0.25); flex-shrink: 0; }
+.badge-closed { font-size: 6.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 2px 6px; border-radius: 3px; background: rgba(240,60,60,0.1); color: #F06060; border: 1px solid rgba(240,60,60,0.2); flex-shrink: 0; }
+
+/* Right action buttons */
+.fy-actions { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: center; gap: 14px; z-index: 2; }
+.fy-btn { width: 38px; height: 38px; border-radius: 50%; background: rgba(240,235,248,0.12); backdrop-filter: blur(6px); border: 1px solid rgba(240,235,248,0.1); display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 3px; }
+.fy-btn-on { background: linear-gradient(135deg,rgba(255,60,172,0.5),rgba(43,134,197,0.5)); border-color: rgba(255,60,172,0.3); }
+.fy-btn-icon { width: 14px; height: 14px; border-radius: 3px; background: rgba(240,235,248,0.6); }
+.fy-btn-label { font-size: 6px; color: rgba(240,235,248,0.7); font-weight: 500; }
+
+/* Dots scroll indicator */
+.fy-dots { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.fy-dot { width: 3px; border-radius: 2px; background: rgba(255,255,255,0.4); }
+.fy-dot-on { background: white; }
+
+/* Bottom */
+.fy-bottom { position: absolute; bottom: 0; left: 0; right: 12px; padding: 10px 12px 12px; z-index: 2; }
+.fy-styles { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+.fy-style-pill { font-size: 7px; padding: 2px 8px; border-radius: 99px; background: rgba(240,235,248,0.12); backdrop-filter: blur(4px); color: rgba(240,235,248,0.75); }
+.fy-desc { font-size: 8px; color: rgba(240,235,248,0.55); line-height: 1.5; margin-bottom: 7px; }
+.fy-foot { display: flex; align-items: center; justify-content: space-between; }
+.fy-price { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: white; }
+.fy-meta { font-size: 7px; color: rgba(240,235,248,0.4); margin-top: 1px; }
+.fy-req { padding: 7px 16px; border-radius: 99px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; font-size: 9px; font-weight: 700; }
+
+/* ══ EXPLORE tab ══ */
+.ex-search { margin: 10px 10px 6px; display: flex; align-items: center; gap: 6px; padding: 7px 10px; border-radius: 10px; background: rgba(240,235,248,0.06); border: 1px solid var(--border); }
+.ex-search-icon { width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--muted); flex-shrink: 0; }
+.ex-search-text { font-size: 8px; color: var(--muted); }
+
+.ex-chips { display: flex; gap: 5px; padding: 0 10px 8px; overflow: hidden; }
+.ex-chip { font-size: 7px; font-weight: 600; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+.ex-chip-on { background: linear-gradient(var(--bg),var(--bg)) padding-box, linear-gradient(90deg,#FF3CAC,#2B86C5) border-box; border-color: transparent; color: var(--text); }
+
+.ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: rgba(240,235,248,0.05); }
+.ex-card { background: var(--bg); }
+.ex-thumb { width: 100%; aspect-ratio: 1; }
+.at1 { background: radial-gradient(ellipse at 55% 40%, rgba(120,75,160,0.5), transparent 60%), linear-gradient(135deg,#2A1838,#1A1030); }
+.at2 { background: radial-gradient(ellipse at 45% 50%, rgba(43,134,197,0.4), transparent 60%), linear-gradient(135deg,#1A2030,#0E1520); }
+.at3 { background: radial-gradient(ellipse at 60% 35%, rgba(255,60,172,0.4), transparent 55%), linear-gradient(135deg,#2A1820,#180E18); }
+.at4 { background: radial-gradient(ellipse at 40% 45%, rgba(220,130,40,0.4), transparent 55%), linear-gradient(135deg,#2A1A08,#181008); }
+.ex-info { padding: 7px 8px 9px; }
+.ex-info-top { display: flex; align-items: center; gap: 5px; margin-bottom: 3px; }
+.ex-artist-name { font-family: 'Playfair Display', serif; font-size: 9px; font-weight: 700; color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ex-price { font-size: 7px; color: var(--muted); margin-bottom: 5px; }
+.ex-styles { display: flex; flex-wrap: wrap; gap: 3px; margin-bottom: 5px; }
+.ex-s-pill { font-size: 6.5px; padding: 1.5px 6px; border-radius: 99px; background: rgba(240,235,248,0.07); color: rgba(240,235,248,0.5); }
+.ex-req { width: 100%; padding: 5px 0; border-radius: 5px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; font-size: 7.5px; font-weight: 700; text-align: center; }
+</style>
+
+<h2>Commissions — visual redesign</h2>
+<p class="sub">For You (full-screen TikTok scroll) and Explore (2-column grid) — same layouts, new visual identity.</p>
+
+<div class="row">
+
+  <!-- FOR YOU tab -->
+  <div class="col">
+    <div class="phone">
+      <div class="tab-bar">
+        <div class="tab tab-on">For You</div>
+        <div class="tab">Explore</div>
+      </div>
+
+      <!-- Card 1: Elena (Open) -->
+      <div class="fy-card">
+        <div class="fy-art art-elena"></div>
+        <div class="fy-grad-top"></div>
+        <div class="fy-grad-bot"></div>
+
+        <div class="fy-top">
+          <div class="av" style="width:30px;height:30px;"><div class="av-i" style="background:#2A2040;"></div></div>
+          <div style="flex:1;min-width:0;">
+            <div class="fy-name">Elena Vasquez</div>
+            <div class="fy-handle">@elenadraws</div>
+          </div>
+          <div class="badge-open">Open</div>
+        </div>
+
+        <div class="fy-actions">
+          <div style="display:flex;flex-direction:column;align-items:center;gap:3px;">
+            <div class="fy-btn"><div class="fy-btn-icon" style="border-radius:50%;"></div></div>
+            <span class="fy-btn-label">Follow</span>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:center;gap:3px;">
+            <div class="fy-btn fy-btn-on"><div class="fy-btn-icon" style="border-radius:2px;background:white;transform:scale(0.85);"></div></div>
+            <span class="fy-btn-label" style="color:rgba(255,255,255,0.9);">Saved</span>
+          </div>
+          <div class="fy-dots">
+            <div class="fy-dot fy-dot-on" style="height:14px;"></div>
+            <div class="fy-dot" style="height:4px;"></div>
+            <div class="fy-dot" style="height:4px;"></div>
+          </div>
+        </div>
+
+        <div class="fy-bottom">
+          <div class="fy-styles">
+            <div class="fy-style-pill">Fantasy</div>
+            <div class="fy-style-pill">Portrait</div>
+            <div class="fy-style-pill">Character</div>
+          </div>
+          <div class="fy-desc">Character design &amp; fantasy illustrations. Open for OC commissions and fan art.</div>
+          <div class="fy-foot">
+            <div>
+              <div class="fy-price">from $80</div>
+              <div class="fy-meta">7–14 days · 3 slots left</div>
+            </div>
+            <div class="fy-req">Request</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Peek of next card -->
+      <div class="fy-card" style="height:44px;border-top:1px solid rgba(240,235,248,0.05);">
+        <div class="fy-art art-marco"></div>
+        <div style="position:absolute;inset:0;background:rgba(8,6,15,0.55);"></div>
+        <div style="position:absolute;top:13px;left:12px;display:flex;align-items:center;gap:7px;z-index:2;">
+          <div class="av" style="width:20px;height:20px;"><div class="av-i" style="background:#1E2838;"></div></div>
+          <div class="fy-name" style="font-size:9px;color:rgba(255,255,255,0.7);">Marco Silva</div>
+          <div class="badge-wait" style="font-size:5.5px;">Waitlist</div>
+        </div>
+      </div>
+    </div>
+    <div class="lbl">For You tab<br>full-screen scroll</div>
+  </div>
+
+  <!-- EXPLORE tab -->
+  <div class="col">
+    <div class="phone">
+      <div class="tab-bar">
+        <div class="tab">For You</div>
+        <div class="tab tab-on">Explore</div>
+      </div>
+
+      <div class="ex-search">
+        <div class="ex-search-icon"></div>
+        <div class="ex-search-text">Search artists, styles…</div>
+      </div>
+
+      <div class="ex-chips">
+        <div class="ex-chip ex-chip-on">🌟 Rising</div>
+        <div class="ex-chip">🔥 Top Rated</div>
+        <div class="ex-chip">💰 Affordable</div>
+        <div class="ex-chip">Fantasy</div>
+      </div>
+
+      <div class="ex-grid">
+        <!-- Card 1 -->
+        <div class="ex-card">
+          <div class="ex-thumb at1"></div>
+          <div class="ex-info">
+            <div class="ex-info-top">
+              <div class="av" style="width:16px;height:16px;"><div class="av-i" style="background:#2A2040;"></div></div>
+              <div class="ex-artist-name">Elena V.</div>
+              <div class="badge-open" style="font-size:5.5px;">Open</div>
+            </div>
+            <div class="ex-price">avg $140 · 7–14d</div>
+            <div class="ex-styles">
+              <div class="ex-s-pill">Fantasy</div>
+              <div class="ex-s-pill">Portrait</div>
+            </div>
+            <div class="ex-req">Request</div>
+          </div>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="ex-card">
+          <div class="ex-thumb at2"></div>
+          <div class="ex-info">
+            <div class="ex-info-top">
+              <div class="av" style="width:16px;height:16px;"><div class="av-i" style="background:#1E2838;"></div></div>
+              <div class="ex-artist-name">Marco S.</div>
+              <div class="badge-wait" style="font-size:5.5px;">Wait</div>
+            </div>
+            <div class="ex-price">avg $225 · 2–3wk</div>
+            <div class="ex-styles">
+              <div class="ex-s-pill">Concept</div>
+              <div class="ex-s-pill">Environ.</div>
+            </div>
+            <div class="ex-req">Join waitlist</div>
+          </div>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="ex-card">
+          <div class="ex-thumb at3"></div>
+          <div class="ex-info">
+            <div class="ex-info-top">
+              <div class="av" style="width:16px;height:16px;"><div class="av-i" style="background:#2A1818;"></div></div>
+              <div class="ex-artist-name">Priya N.</div>
+              <div class="badge-closed" style="font-size:5.5px;">Closed</div>
+            </div>
+            <div class="ex-price">avg $90 · 5–10d</div>
+            <div class="ex-styles">
+              <div class="ex-s-pill">Surreal</div>
+              <div class="ex-s-pill">Editorial</div>
+            </div>
+            <div class="ex-req" style="background:var(--surface);color:var(--muted);border:1px solid var(--border);">Notify me</div>
+          </div>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="ex-card">
+          <div class="ex-thumb at4"></div>
+          <div class="ex-info">
+            <div class="ex-info-top">
+              <div class="av" style="width:16px;height:16px;"><div class="av-i" style="background:#181820;"></div></div>
+              <div class="ex-artist-name">Suki A.</div>
+              <div class="badge-open" style="font-size:5.5px;">Open</div>
+            </div>
+            <div class="ex-price">avg $110 · 1–2wk</div>
+            <div class="ex-styles">
+              <div class="ex-s-pill">Illustr.</div>
+              <div class="ex-s-pill">Anime</div>
+            </div>
+            <div class="ex-req">Request</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="lbl">Explore tab<br>2-column grid</div>
+  </div>
+
+</div>
+
+<p class="sub" style="margin-top:4px;">
+  Changes from current: Playfair Display on artist names · updated gradient (#FF3CAC → #784BA0 → #2B86C5) · status badges match design system · darker background (#0F0D14) · "Request" pill uses full gradient · Explore card prices use Playfair serif
+</p>

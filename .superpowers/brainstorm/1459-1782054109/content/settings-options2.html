@@ -1,0 +1,332 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; }
+body { background: #08060F; padding: 24px 16px; display: flex; flex-direction: row; align-items: flex-start; justify-content: center; gap: 28px; font-family: Inter, sans-serif; color: var(--text); flex-wrap: wrap; }
+
+.col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.opt-lbl { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-align: center; }
+
+.page { width: 400px; max-width: 100%; border-radius: 16px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
+
+/* shared atoms */
+.avatar { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 2.5px; flex-shrink:0; }
+.avatar-inner { width:100%; height:100%; border-radius:50%; background:#2A1838; display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-size:20px; font-weight:700; color:rgba(240,235,248,0.6); }
+.save-grad { width:100%; padding:11px; border-radius:9px; background:linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color:white; font-size:13px; font-weight:700; text-align:center; }
+.toggle { width:42px; height:24px; border-radius:99px; display:flex; align-items:center; padding:2px; flex-shrink:0; }
+.t-on { background:linear-gradient(90deg,#FF3CAC,#784BA0); }
+.t-off { background:rgba(240,235,248,0.1); border:1px solid var(--border); }
+.thumb { width:20px; height:20px; border-radius:50%; background:white; box-shadow:0 1px 4px rgba(0,0,0,.4); }
+.thumb-on { margin-left:auto; }
+.bs { font-size:11px; font-weight:600; padding:5px 12px; border-radius:7px; display:inline-block; }
+.bp { background:linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color:#fff; }
+.bg { background:rgba(240,235,248,0.06); border:1px solid var(--border); color:var(--muted); }
+
+
+/* ══════════════════════════════════════════════
+   D — NUMBERED EDITORIAL  (big gradient numbers)
+   ══════════════════════════════════════════════ */
+.d { background:var(--bg); padding:24px 22px; }
+.d .back { font-size:12px; color:var(--muted); margin-bottom:14px; }
+.d .pg-title { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; margin-bottom:20px; }
+.d .tabs { display:flex; gap:0; margin-bottom:24px; background:rgba(240,235,248,0.04); border:1px solid var(--border); border-radius:10px; padding:3px; width:fit-content; }
+.d .tab { font-size:12px; font-weight:500; padding:6px 18px; border-radius:7px; color:var(--muted); }
+.d .tab-active { background:var(--surface); color:var(--text); border:1px solid var(--border); }
+
+.d .sec { display:flex; gap:14px; margin-bottom:20px; }
+.d .num { font-family:'Playfair Display',serif; font-size:36px; font-weight:700; line-height:1; background:linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; flex-shrink:0; width:38px; padding-top:2px; text-align:right; }
+.d .sec-body { flex:1; }
+.d .sec-name { font-family:'Playfair Display',serif; font-size:15px; font-weight:700; color:var(--text); margin-bottom:12px; }
+.d .field { margin-bottom:10px; }
+.d .fl { font-size:9px; font-weight:700; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; margin-bottom:5px; }
+.d .inp { width:100%; background:rgba(240,235,248,0.04); border:1px solid var(--border); border-radius:8px; padding:8px 11px; font-size:13px; color:var(--text); }
+.d .ta { width:100%; background:rgba(240,235,248,0.04); border:1px solid var(--border); border-radius:8px; padding:8px 11px; font-size:13px; color:var(--muted); height:58px; resize:none; }
+.d .av-row { display:flex; align-items:center; gap:12px; }
+.d .av-meta { font-size:12px; font-weight:600; margin-bottom:6px; }
+.d .lr { display:flex; align-items:center; gap:8px; margin-bottom:7px; }
+.d .li { font-size:13px; width:20px; text-align:center; }
+.d .linp { flex:1; background:rgba(240,235,248,0.04); border:1px solid var(--border); border-radius:7px; padding:6px 10px; font-size:12px; color:var(--muted); }
+.d .tr { display:flex; align-items:center; justify-content:space-between; }
+.d .tt { font-size:13px; font-weight:500; }
+.d .ts { font-size:11px; color:var(--muted); margin-top:2px; }
+.d .div { height:1px; background:var(--border); margin:0 0 20px; }
+
+
+/* ══════════════════════════════════════════════
+   E — TWO-COLUMN FORM  (label left, input right)
+   ══════════════════════════════════════════════ */
+.e { background:var(--bg); padding:24px 22px; }
+.e .back { font-size:12px; color:var(--muted); margin-bottom:14px; }
+.e .pg-title { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; margin-bottom:20px; }
+.e .tabs { display:flex; border-bottom:1px solid var(--border); margin-bottom:22px; gap:22px; }
+.e .tab { font-size:13px; font-weight:500; padding-bottom:9px; color:var(--muted); border-bottom:2px solid transparent; margin-bottom:-1px; }
+.e .tab-active { color:var(--text); border-bottom:2px solid; border-image:linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5) 1; }
+
+/* two-column rows */
+.e .row { display:grid; grid-template-columns:110px 1fr; gap:12px; align-items:center; padding:11px 0; border-bottom:1px solid var(--border); }
+.e .row:last-of-type { border-bottom:none; }
+.e .row-tall { align-items:flex-start; padding:13px 0; }
+.e .lbl { font-size:11px; font-weight:600; color:var(--muted); line-height:1.4; }
+.e .sub-lbl { font-size:10px; color:rgba(107,95,136,0.7); margin-top:2px; font-weight:400; }
+.e .inp { width:100%; background:rgba(240,235,248,0.05); border:1px solid var(--border); border-radius:8px; padding:8px 11px; font-size:12px; color:var(--text); }
+.e .ta { width:100%; background:rgba(240,235,248,0.05); border:1px solid var(--border); border-radius:8px; padding:8px 11px; font-size:12px; color:var(--muted); height:64px; resize:none; }
+.e .av-row { display:flex; align-items:center; gap:10px; }
+.e .av-sm { width:44px; height:44px; border-radius:50%; background:linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding:2px; flex-shrink:0; }
+.e .av-sm-i { width:100%; height:100%; border-radius:50%; background:#2A1838; display:flex; align-items:center; justify-content:center; font-size:14px; font-weight:700; color:rgba(240,235,248,0.6); font-family:'Playfair Display',serif; }
+.e .sec-head { font-size:9px; font-weight:700; color:var(--muted); letter-spacing:.14em; text-transform:uppercase; padding:14px 0 8px; }
+.e .links-col { display:flex; flex-direction:column; gap:6px; }
+.e .lr { display:flex; align-items:center; gap:6px; }
+.e .li { font-size:12px; width:18px; text-align:center; flex-shrink:0; }
+.e .linp { flex:1; background:rgba(240,235,248,0.05); border:1px solid var(--border); border-radius:7px; padding:6px 9px; font-size:11px; color:var(--muted); }
+.e .banner-prev { width:100%; height:48px; border-radius:8px; border:1px dashed var(--border); display:flex; align-items:center; justify-content:center; font-size:10px; color:var(--muted); margin-bottom:6px; }
+
+
+/* ══════════════════════════════════════════════
+   F — GLASSY  (frosted-glass dark cards, shimmer border)
+   ══════════════════════════════════════════════ */
+.f { background:var(--bg); padding:24px 22px; position:relative; overflow:hidden; }
+/* bg noise texture hint */
+.f::before { content:''; position:absolute; inset:0; background:radial-gradient(ellipse 300px 200px at 50% -40px,rgba(120,75,160,0.15),transparent), radial-gradient(ellipse 200px 200px at 80% 80%,rgba(43,134,197,0.08),transparent); pointer-events:none; }
+.f .back { font-size:12px; color:var(--muted); margin-bottom:14px; position:relative; }
+.f .pg-title { font-family:'Playfair Display',serif; font-size:22px; font-weight:700; margin-bottom:20px; position:relative; }
+.f .tabs { display:flex; gap:0; margin-bottom:22px; position:relative; }
+.f .tab { font-size:13px; font-weight:500; padding:8px 18px; color:var(--muted); border-radius:8px; }
+.f .tab-active { color:var(--text); background:rgba(240,235,248,0.07); border:1px solid rgba(240,235,248,0.12); }
+
+/* glassy card = semi-transparent surface + shimmer border */
+.f .card { position:relative; border-radius:14px; padding:16px; margin-bottom:10px; background:rgba(28,24,37,0.6); border:1px solid rgba(240,235,248,0.1); }
+.f .card::before { content:''; position:absolute; inset:0; border-radius:14px; background:linear-gradient(135deg,rgba(255,255,255,0.05) 0%,transparent 50%,rgba(255,255,255,0.02) 100%); pointer-events:none; }
+.f .card:last-child { margin-bottom:0; }
+.f .sl { font-size:9px; font-weight:700; color:var(--muted); letter-spacing:.12em; text-transform:uppercase; margin-bottom:12px; }
+.f .av-row { display:flex; align-items:center; gap:12px; }
+.f .av-meta { font-size:12px; font-weight:600; margin-bottom:6px; }
+.f .field { margin-bottom:10px; }
+.f .fl { font-size:9px; font-weight:700; color:var(--muted); letter-spacing:.1em; text-transform:uppercase; margin-bottom:5px; }
+/* glassy input: transparent with shimmer border */
+.f .inp { width:100%; background:rgba(240,235,248,0.05); border:1px solid rgba(240,235,248,0.1); border-radius:8px; padding:8px 11px; font-size:13px; color:var(--text); }
+.f .ta { width:100%; background:rgba(240,235,248,0.05); border:1px solid rgba(240,235,248,0.1); border-radius:8px; padding:8px 11px; font-size:13px; color:var(--muted); height:58px; resize:none; }
+.f .banner-prev { width:100%; height:52px; border-radius:10px; border:1px dashed rgba(240,235,248,0.1); display:flex; align-items:center; justify-content:center; font-size:11px; color:var(--muted); margin-bottom:8px; background:rgba(240,235,248,0.02); }
+.f .tr { display:flex; align-items:center; justify-content:space-between; margin-top:6px; }
+.f .tt { font-size:13px; font-weight:500; }
+.f .ts { font-size:11px; color:var(--muted); margin-top:2px; }
+.f .lr { display:flex; align-items:center; gap:7px; margin-bottom:6px; }
+.f .lr:last-child { margin-bottom:0; }
+.f .li { font-size:12px; width:20px; text-align:center; }
+.f .linp { flex:1; background:rgba(240,235,248,0.04); border:1px solid rgba(240,235,248,0.08); border-radius:7px; padding:6px 10px; font-size:12px; color:var(--muted); }
+.f .save-btn { width:100%; padding:11px; border-radius:9px; background:linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color:white; font-size:13px; font-weight:700; text-align:center; position:relative; box-shadow:0 4px 20px rgba(255,60,172,0.25); }
+</style>
+
+
+<!-- OPTION D: NUMBERED EDITORIAL -->
+<div class="col">
+  <div class="opt-lbl">D — Numbered editorial<br><span style="font-size:10px;opacity:0.6;">Gradient numbers · Playfair section names · open layout</span></div>
+  <div class="page">
+    <div class="d">
+      <div class="back">← Back to profile</div>
+      <div class="pg-title">Settings</div>
+      <div class="tabs">
+        <div class="tab tab-active">Profile</div>
+        <div class="tab">Account</div>
+      </div>
+
+      <div class="sec">
+        <div class="num">01</div>
+        <div class="sec-body">
+          <div class="sec-name">Photo & banner</div>
+          <div class="av-row">
+            <div class="avatar"><div class="avatar-inner">GT</div></div>
+            <div>
+              <div class="av-meta">@gavrielteller</div>
+              <div style="display:flex;gap:6px;margin-bottom:8px;"><div class="bs bp">Upload photo</div><div class="bs bg">Remove</div></div>
+              <div class="bs bg">Upload banner</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="div"></div>
+
+      <div class="sec">
+        <div class="num">02</div>
+        <div class="sec-body">
+          <div class="sec-name">Identity</div>
+          <div class="field">
+            <div class="fl">Display name</div>
+            <div class="inp">Gavriel Teller</div>
+          </div>
+          <div class="tr">
+            <div>
+              <div class="tt">Show real name</div>
+              <div class="ts">Visible on your public profile.</div>
+            </div>
+            <div class="toggle t-off"><div class="thumb"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="div"></div>
+
+      <div class="sec">
+        <div class="num">03</div>
+        <div class="sec-body">
+          <div class="sec-name">Bio</div>
+          <div class="ta">Fantasy illustrator. Open for commissions. I paint characters, worlds, and the things between them.</div>
+        </div>
+      </div>
+
+      <div class="div"></div>
+
+      <div class="sec">
+        <div class="num">04</div>
+        <div class="sec-body">
+          <div class="sec-name">Links</div>
+          <div class="lr"><div class="li">🌐</div><div class="linp">gavrielteller.art</div></div>
+          <div class="lr"><div class="li" style="font-size:10px;font-weight:700;">𝕏</div><div class="linp">@handle</div></div>
+          <div class="lr"><div class="li">📸</div><div class="linp">@handle</div></div>
+          <div class="lr" style="margin-bottom:0;"><div class="li">🎨</div><div class="linp">username</div></div>
+        </div>
+      </div>
+
+      <div style="height:20px;"></div>
+      <div class="save-grad" style="border-radius:9px;">Save changes</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- OPTION E: TWO-COLUMN -->
+<div class="col">
+  <div class="opt-lbl">E — Two-column form<br><span style="font-size:10px;opacity:0.6;">Label left · input right · document-style layout</span></div>
+  <div class="page">
+    <div class="e">
+      <div class="back">← Back to profile</div>
+      <div style="height:14px;"></div>
+      <div class="pg-title">Settings</div>
+      <div class="tabs">
+        <div class="tab tab-active">Profile</div>
+        <div class="tab">Account</div>
+      </div>
+
+      <div class="sec-head">Appearance</div>
+
+      <div class="row">
+        <div class="lbl">Photo<div class="sub-lbl">Your public avatar</div></div>
+        <div class="av-row">
+          <div class="av-sm"><div class="av-sm-i">GT</div></div>
+          <div style="display:flex;flex-direction:column;gap:5px;">
+            <div class="bs bp">Upload photo</div>
+            <div class="bs bg">Remove</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="lbl">Banner<div class="sub-lbl">Top of your profile</div></div>
+        <div>
+          <div class="banner-prev">No banner — gradient used</div>
+          <div class="bs bg">Upload banner</div>
+        </div>
+      </div>
+
+      <div class="sec-head" style="padding-top:16px;">Identity</div>
+
+      <div class="row">
+        <div class="lbl">Display name</div>
+        <div class="inp">Gavriel Teller</div>
+      </div>
+
+      <div class="row">
+        <div class="lbl">Show real name<div class="sub-lbl">On your profile page</div></div>
+        <div class="toggle t-off"><div class="thumb"></div></div>
+      </div>
+
+      <div class="row row-tall">
+        <div class="lbl">Bio<div class="sub-lbl">160 characters</div></div>
+        <div class="ta">Fantasy illustrator. Open for commissions.</div>
+      </div>
+
+      <div class="sec-head" style="padding-top:16px;">Links</div>
+
+      <div class="row">
+        <div class="lbl">Website</div>
+        <div class="inp" style="font-size:11px;color:var(--muted);">gavrielteller.art</div>
+      </div>
+      <div class="row">
+        <div class="lbl">Twitter / X</div>
+        <div class="inp" style="font-size:11px;color:var(--muted);">@handle</div>
+      </div>
+      <div class="row">
+        <div class="lbl">Instagram</div>
+        <div class="inp" style="font-size:11px;color:var(--muted);">@handle</div>
+      </div>
+      <div class="row">
+        <div class="lbl">ArtStation</div>
+        <div class="inp" style="font-size:11px;color:var(--muted);">username</div>
+      </div>
+
+      <div style="height:16px;"></div>
+      <div class="save-grad" style="border-radius:9px;">Save changes</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- OPTION F: GLASSY -->
+<div class="col">
+  <div class="opt-lbl">F — Glassy / frosted dark<br><span style="font-size:10px;opacity:0.6;">Translucent cards · shimmer borders · gradient glow shadow</span></div>
+  <div class="page">
+    <div class="f">
+      <div class="back">← Back to profile</div>
+      <div style="height:12px;"></div>
+      <div class="pg-title">Settings</div>
+      <div class="tabs" style="margin-bottom:20px;">
+        <div class="tab tab-active">Profile</div>
+        <div class="tab">Account</div>
+      </div>
+
+      <div class="card">
+        <div class="sl">Photo & banner</div>
+        <div class="av-row">
+          <div class="avatar"><div class="avatar-inner">GT</div></div>
+          <div>
+            <div class="av-meta">@gavrielteller</div>
+            <div style="display:flex;gap:6px;margin-bottom:6px;"><div class="bs bp">Upload photo</div><div class="bs bg">Remove</div></div>
+            <div class="banner-prev" style="margin-bottom:0;height:36px;border-radius:7px;font-size:10px;">No banner · gradient used</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sl">Identity</div>
+        <div class="field">
+          <div class="fl">Display name</div>
+          <div class="inp">Gavriel Teller</div>
+        </div>
+        <div class="tr">
+          <div>
+            <div class="tt">Show real name</div>
+            <div class="ts">Visible on your profile.</div>
+          </div>
+          <div class="toggle t-off"><div class="thumb"></div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="sl">Bio</div>
+        <div class="ta">Fantasy illustrator. Open for commissions. I paint characters, worlds, and the things between them.</div>
+        <div style="font-size:10px;color:var(--muted);text-align:right;margin-top:4px;">78 / 160</div>
+      </div>
+
+      <div class="card">
+        <div class="sl">Links</div>
+        <div class="lr"><div class="li">🌐</div><div class="linp">gavrielteller.art</div></div>
+        <div class="lr"><div class="li" style="font-size:10px;font-weight:700;">𝕏</div><div class="linp">@handle</div></div>
+        <div class="lr"><div class="li">📸</div><div class="linp">@handle</div></div>
+        <div class="lr"><div class="li">🎨</div><div class="linp">username</div></div>
+      </div>
+
+      <div style="height:10px;"></div>
+      <div class="save-btn">Save changes</div>
+    </div>
+  </div>
+</div>

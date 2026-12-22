@@ -1,0 +1,281 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 28px; font-family: Inter, sans-serif; }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; font-size: 18px; }
+.sub { font-size: 11px; color: #6B5F88; text-align: center; max-width: 640px; }
+.section { display: flex; flex-direction: column; align-items: center; gap: 12px; width: 100%; }
+.section-title { font-family: 'Playfair Display', serif; font-size: 13px; color: #F0EBF8; letter-spacing: 0.04em; }
+.row { display: flex; gap: 14px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.lbl { font-size: 9px; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+.phone { width: 210px; background: var(--bg); border-radius: 26px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 16px 50px rgba(0,0,0,0.75); }
+.divider { width: 100%; max-width: 700px; height: 1px; background: var(--border); }
+
+/* ═══════════════════════════════════════
+   CONCEPT A — IMMERSIVE (full art bg each step)
+═══════════════════════════════════════ */
+.imm-screen { position: relative; height: 340px; overflow: hidden; }
+.imm-bg { position: absolute; inset: 0; }
+.bg-welcome { background: linear-gradient(160deg,#1A0D28 0%,#0D0A1A 40%,#0A1020 100%); }
+.bg-role    { background: linear-gradient(160deg,#200D18 0%,#100A18 40%,#0A0D20 100%); }
+.bg-style   { background: linear-gradient(160deg,#0A1020 0%,#100A18 50%,#1A1020 100%); }
+.imm-art { position: absolute; inset: 0; }
+/* Simulated full-bleed art panels */
+.art-a1 { background: radial-gradient(ellipse at 60% 35%, rgba(120,75,160,0.4), transparent 65%),
+           radial-gradient(ellipse at 20% 70%, rgba(255,60,172,0.2), transparent 50%); }
+.art-a2 { background: radial-gradient(ellipse at 40% 40%, rgba(43,134,197,0.35), transparent 60%),
+           radial-gradient(ellipse at 75% 65%, rgba(120,75,160,0.25), transparent 50%); }
+.art-a3 { background: radial-gradient(ellipse at 50% 30%, rgba(255,60,172,0.3), transparent 60%),
+           radial-gradient(ellipse at 30% 75%, rgba(43,134,197,0.2), transparent 50%); }
+.imm-vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at center, transparent 30%, rgba(8,6,15,0.6) 100%); }
+.imm-bottom { position: absolute; bottom: 0; left: 0; right: 0; padding: 40px 18px 20px; background: linear-gradient(transparent, rgba(8,6,15,0.97) 55%); }
+.imm-logo { font-family: 'Playfair Display', serif; font-size: 26px; font-weight: 700; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom: 4px; }
+.imm-tagline { font-family: 'Playfair Display', serif; font-style: italic; font-size: 11px; color: rgba(240,235,248,0.6); margin-bottom: 18px; }
+.imm-heading { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: white; line-height: 1.3; margin-bottom: 5px; }
+.imm-sub { font-size: 8.5px; color: rgba(240,235,248,0.5); line-height: 1.5; margin-bottom: 14px; }
+.imm-btn { width: 100%; padding: 10px 0; border-radius: 8px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; font-size: 10px; font-weight: 600; text-align: center; }
+.imm-ghost { width: 100%; padding: 9px 0; border-radius: 8px; border: 1px solid rgba(240,235,248,0.15); color: rgba(240,235,248,0.45); font-size: 10px; text-align: center; margin-top: 6px; }
+.imm-dots { display: flex; gap: 5px; justify-content: center; position: absolute; top: 14px; left: 0; right: 0; }
+.dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(240,235,248,0.25); }
+.dot-on { width: 16px; height: 5px; border-radius: 3px; background: linear-gradient(90deg,#FF3CAC,#2B86C5); }
+
+/* role cards for immersive */
+.imm-role { display: flex; gap: 8px; margin-bottom: 12px; }
+.imm-role-card { flex: 1; padding: 10px 8px; border-radius: 7px; border: 1px solid rgba(240,235,248,0.12); background: rgba(240,235,248,0.04); text-align: center; }
+.imm-role-card-on { border-color: transparent; background: linear-gradient(rgba(28,24,37,0.9),rgba(28,24,37,0.9)) padding-box, linear-gradient(90deg,#FF3CAC,#2B86C5) border-box; }
+.imm-role-icon { font-size: 18px; margin-bottom: 4px; }
+.imm-role-title { font-family: 'Playfair Display', serif; font-size: 9px; font-weight: 700; color: white; }
+
+/* ═══════════════════════════════════════
+   CONCEPT B — TAP THE ART (visual-first taste picking)
+═══════════════════════════════════════ */
+.tap-intro { padding: 18px 16px 10px; }
+.tap-logo { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom: 6px; }
+.tap-heading { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: var(--text); line-height: 1.3; }
+.tap-sub { font-size: 8px; color: var(--muted); margin-top: 3px; }
+.tap-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 3px; padding: 10px 0; }
+.tap-cell { position: relative; aspect-ratio: 1; overflow: hidden; }
+.tap-img { width: 100%; height: 100%; }
+.c1 { background: linear-gradient(135deg,#2A1838,#3A2050); }
+.c2 { background: linear-gradient(135deg,#1E2838,#2A3858); }
+.c3 { background: linear-gradient(135deg,#2A1818,#3A2028); }
+.c4 { background: linear-gradient(135deg,#181E28,#283040); }
+.c5 { background: linear-gradient(135deg,#202018,#303028); }
+.c6 { background: linear-gradient(135deg,#181828,#282840); }
+.c7 { background: linear-gradient(135deg,#281818,#382828); }
+.c8 { background: linear-gradient(135deg,#182818,#283828); }
+.c9 { background: linear-gradient(135deg,#201828,#302038); }
+.tap-check { position: absolute; inset: 0; background: rgba(255,60,172,0.35); display: flex; align-items: center; justify-content: center; }
+.tap-check-icon { width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#2B86C5); display: flex; align-items: center; justify-content: center; font-size: 9px; color: white; font-weight: 700; }
+.tap-tag { position: absolute; bottom: 3px; left: 3px; font-size: 5.5px; font-weight: 600; padding: 2px 4px; border-radius: 3px; background: rgba(8,6,15,0.75); color: rgba(240,235,248,0.7); }
+.tap-hint { font-size: 8px; color: var(--muted); text-align: center; padding: 0 16px 4px; }
+.tap-btn { margin: 0 14px 14px; display: block; padding: 10px 0; border-radius: 8px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; font-size: 10px; font-weight: 600; text-align: center; }
+
+/* ═══════════════════════════════════════
+   CONCEPT C — MINIMAL STEPS (clean, fast)
+═══════════════════════════════════════ */
+.min-step { padding: 24px 18px 20px; }
+.step-num { font-size: 8px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.step-bar { height: 2px; background: var(--border); border-radius: 2px; margin-bottom: 20px; position: relative; }
+.step-fill { position: absolute; top: 0; left: 0; height: 100%; border-radius: 2px; background: linear-gradient(90deg,#FF3CAC,#2B86C5); }
+.min-heading { font-family: 'Playfair Display', serif; font-size: 18px; font-weight: 700; color: var(--text); line-height: 1.3; margin-bottom: 4px; }
+.min-sub { font-size: 8.5px; color: var(--muted); margin-bottom: 18px; line-height: 1.5; }
+.min-input { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 7px; padding: 9px 12px; font-size: 9px; color: var(--text); margin-bottom: 9px; }
+.min-input-focus { border-color: #784BA0; }
+.min-btn { width: 100%; padding: 10px 0; border-radius: 8px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; font-size: 10px; font-weight: 600; text-align: center; margin-top: 4px; }
+.avatar-row { display: flex; gap: 12px; margin-bottom: 16px; }
+.avatar-opt { display: flex; flex-direction: column; align-items: center; gap: 5px; }
+.avatar-circle { width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 2px; }
+.avatar-inner { width: 100%; height: 100%; border-radius: 50%; background: #2A2040; }
+.avatar-inner-2 { background: linear-gradient(135deg,#2A1838,#1E2838); }
+.avatar-inner-3 { background: linear-gradient(135deg,#1E2838,#2A1818); }
+.avatar-label { font-size: 7px; color: var(--muted); }
+.upload-box { border: 1px dashed var(--border); border-radius: 7px; padding: 14px; text-align: center; margin-bottom: 16px; }
+.upload-icon { font-size: 18px; margin-bottom: 4px; }
+.upload-text { font-size: 8px; color: var(--muted); }
+</style>
+
+<h2>Onboarding — 3 other concepts</h2>
+
+<!-- CONCEPT A -->
+<div class="section">
+  <div class="section-title">A — Immersive (art lives behind every step)</div>
+  <div class="row">
+    <div class="col">
+      <div class="phone">
+        <div class="imm-screen">
+          <div class="imm-bg bg-welcome"></div>
+          <div class="imm-art art-a1"></div>
+          <div class="imm-vignette"></div>
+          <div class="imm-dots"><div class="dot-on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+          <div class="imm-bottom">
+            <div class="imm-logo">Gallery</div>
+            <div class="imm-tagline">Where art finds its people.</div>
+            <div class="imm-btn">Get started</div>
+            <div class="imm-ghost">Sign in</div>
+          </div>
+        </div>
+      </div>
+      <div class="lbl">Welcome</div>
+    </div>
+    <div class="col">
+      <div class="phone">
+        <div class="imm-screen">
+          <div class="imm-bg bg-role"></div>
+          <div class="imm-art art-a2"></div>
+          <div class="imm-vignette"></div>
+          <div class="imm-dots"><div class="dot"></div><div class="dot-on"></div><div class="dot"></div><div class="dot"></div></div>
+          <div class="imm-bottom">
+            <div class="imm-heading">What brings<br>you here?</div>
+            <div class="imm-sub">You can switch anytime.</div>
+            <div class="imm-role">
+              <div class="imm-role-card imm-role-card-on">
+                <div class="imm-role-icon">🎨</div>
+                <div class="imm-role-title">Artist</div>
+              </div>
+              <div class="imm-role-card">
+                <div class="imm-role-icon">✦</div>
+                <div class="imm-role-title">Collector</div>
+              </div>
+            </div>
+            <div class="imm-btn">Continue</div>
+          </div>
+        </div>
+      </div>
+      <div class="lbl">Role</div>
+    </div>
+    <div class="col">
+      <div class="phone">
+        <div class="imm-screen">
+          <div class="imm-bg bg-style"></div>
+          <div class="imm-art art-a3"></div>
+          <div class="imm-vignette"></div>
+          <div class="imm-dots"><div class="dot"></div><div class="dot"></div><div class="dot-on"></div><div class="dot"></div></div>
+          <div class="imm-bottom">
+            <div class="imm-heading">What moves<br>you?</div>
+            <div class="imm-sub">Pick your favourite styles.</div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;">
+              <div style="font-size:8px;padding:4px 9px;border-radius:99px;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#FF3CAC,#2B86C5) border-box;border:1px solid transparent;color:var(--text);">Fantasy</div>
+              <div style="font-size:8px;padding:4px 9px;border-radius:99px;border:1px solid rgba(240,235,248,0.15);color:rgba(240,235,248,0.45);">Anime</div>
+              <div style="font-size:8px;padding:4px 9px;border-radius:99px;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#FF3CAC,#2B86C5) border-box;border:1px solid transparent;color:var(--text);">Surreal</div>
+              <div style="font-size:8px;padding:4px 9px;border-radius:99px;border:1px solid rgba(240,235,248,0.15);color:rgba(240,235,248,0.45);">Portrait</div>
+              <div style="font-size:8px;padding:4px 9px;border-radius:99px;background:linear-gradient(var(--bg),var(--bg)) padding-box,linear-gradient(90deg,#FF3CAC,#2B86C5) border-box;border:1px solid transparent;color:var(--text);">Dark Art</div>
+              <div style="font-size:8px;padding:4px 9px;border-radius:99px;border:1px solid rgba(240,235,248,0.15);color:rgba(240,235,248,0.45);">Sci-Fi</div>
+            </div>
+            <div class="imm-btn">Continue</div>
+          </div>
+        </div>
+      </div>
+      <div class="lbl">Styles</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CONCEPT B -->
+<div class="section">
+  <div class="section-title">B — Tap the Art (no text categories, tap art you love)</div>
+  <div class="row">
+    <div class="col">
+      <div class="phone">
+        <div class="tap-intro">
+          <div class="tap-logo">Gallery</div>
+          <div class="tap-heading">Tap art<br>that speaks to you.</div>
+          <div class="tap-sub">We'll build your taste profile from what you choose.</div>
+        </div>
+        <div class="tap-grid">
+          <div class="tap-cell"><div class="tap-img c1"></div><div class="tap-check"><div class="tap-check-icon">✓</div></div><div class="tap-tag">Fantasy</div></div>
+          <div class="tap-cell"><div class="tap-img c2"></div><div class="tap-tag">Concept</div></div>
+          <div class="tap-cell"><div class="tap-img c3"></div><div class="tap-check"><div class="tap-check-icon">✓</div></div><div class="tap-tag">Dark</div></div>
+          <div class="tap-cell"><div class="tap-img c4"></div><div class="tap-tag">Portrait</div></div>
+          <div class="tap-cell"><div class="tap-img c5"></div><div class="tap-check"><div class="tap-check-icon">✓</div></div><div class="tap-tag">Surreal</div></div>
+          <div class="tap-cell"><div class="tap-img c6"></div><div class="tap-tag">Anime</div></div>
+          <div class="tap-cell"><div class="tap-img c7"></div><div class="tap-tag">Digital</div></div>
+          <div class="tap-cell"><div class="tap-img c8"></div><div class="tap-tag">Nature</div></div>
+          <div class="tap-cell"><div class="tap-img c9"></div><div class="tap-check"><div class="tap-check-icon">✓</div></div><div class="tap-tag">Sci-Fi</div></div>
+        </div>
+        <div class="tap-hint">4 selected · keep going or continue</div>
+        <div class="tap-btn">Continue →</div>
+      </div>
+      <div class="lbl">Taste screen</div>
+    </div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<!-- CONCEPT C -->
+<div class="section">
+  <div class="section-title">C — Minimal Steps (clean form-style, fast)</div>
+  <div class="row">
+    <div class="col">
+      <div class="phone">
+        <div class="min-step">
+          <div class="step-num">Step 1 of 3</div>
+          <div class="step-bar"><div class="step-fill" style="width:33%;"></div></div>
+          <div class="min-heading">Create your<br>account</div>
+          <div class="min-sub">Join thousands of artists and collectors.</div>
+          <div class="min-input">Your name</div>
+          <div class="min-input min-input-focus">gavrielteller@gmail.com</div>
+          <div class="min-input">Password</div>
+          <div class="min-btn">Next →</div>
+        </div>
+      </div>
+      <div class="lbl">Account</div>
+    </div>
+    <div class="col">
+      <div class="phone">
+        <div class="min-step">
+          <div class="step-num">Step 2 of 3</div>
+          <div class="step-bar"><div class="step-fill" style="width:66%;"></div></div>
+          <div class="min-heading">Set up your<br>profile</div>
+          <div class="min-sub">Choose a starting avatar or upload your own.</div>
+          <div class="avatar-row">
+            <div class="avatar-opt">
+              <div class="avatar-circle" style="box-shadow:0 0 0 2px #FF3CAC;"><div class="avatar-inner"></div></div>
+              <div class="avatar-label">Default</div>
+            </div>
+            <div class="avatar-opt">
+              <div class="avatar-circle"><div class="avatar-inner avatar-inner-2"></div></div>
+              <div class="avatar-label">Nebula</div>
+            </div>
+            <div class="avatar-opt">
+              <div class="avatar-circle"><div class="avatar-inner avatar-inner-3"></div></div>
+              <div class="avatar-label">Dusk</div>
+            </div>
+          </div>
+          <div class="upload-box">
+            <div class="upload-icon">📷</div>
+            <div class="upload-text">Upload a photo</div>
+          </div>
+          <div class="min-input">@username</div>
+          <div class="min-btn">Next →</div>
+        </div>
+      </div>
+      <div class="lbl">Profile</div>
+    </div>
+    <div class="col">
+      <div class="phone">
+        <div class="min-step">
+          <div class="step-num">Step 3 of 3</div>
+          <div class="step-bar"><div class="step-fill" style="width:100%;"></div></div>
+          <div class="min-heading">You're in.</div>
+          <div class="min-sub">Your account is ready. Explore the feed or set up your shop.</div>
+          <div style="background:var(--surface);border-radius:8px;padding:12px;margin-bottom:12px;">
+            <div style="font-size:8px;font-weight:600;color:var(--text);margin-bottom:8px;">Quick starts</div>
+            <div style="font-size:8px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);">Browse the feed →</div>
+            <div style="font-size:8px;color:var(--muted);padding:6px 0;border-bottom:1px solid var(--border);">Post your first artwork →</div>
+            <div style="font-size:8px;color:var(--muted);padding:6px 0;">Open commissions →</div>
+          </div>
+          <div class="min-btn">Enter Gallery →</div>
+        </div>
+      </div>
+      <div class="lbl">Done</div>
+    </div>
+  </div>
+</div>
+
+<p class="sub">A = cinematic art behind every step &nbsp;·&nbsp; B = tap real art to build taste profile (no words) &nbsp;·&nbsp; C = clean fast form</p>

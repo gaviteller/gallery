@@ -1,0 +1,188 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 18px; font-family: Inter, sans-serif; }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; }
+.sub { font-size: 11px; color: #6B5F88; text-align: center; max-width: 600px; }
+.row { display: flex; gap: 16px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.lbl { font-size: 9px; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+
+.phone { width: 210px; background: var(--bg); border-radius: 26px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 16px 50px rgba(0,0,0,0.75); }
+
+/* Progress dots */
+.dots { display: flex; gap: 5px; justify-content: center; padding: 12px 0 0; }
+.dot { width: 5px; height: 5px; border-radius: 50%; background: var(--border); }
+.dot-on { width: 16px; height: 5px; border-radius: 3px; background: linear-gradient(90deg,#FF3CAC,#2B86C5); }
+
+/* ── SCREEN 1: Welcome ── */
+.welcome { padding: 28px 18px 22px; text-align: center; }
+.logo-big { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 700; letter-spacing: 0.08em; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip:text; -webkit-text-fill-color:transparent; margin-bottom: 6px; }
+.welcome-line { font-size: 9px; color: var(--muted); line-height: 1.5; margin-bottom: 20px; }
+.art-strip { display: flex; gap: 4px; margin-bottom: 20px; }
+.art-tile { flex: 1; height: 72px; border-radius: 5px; }
+.t1 { background: linear-gradient(135deg,#2A1838,#3A2050); }
+.t2 { background: linear-gradient(135deg,#1E2838,#2A3858); }
+.t3 { background: linear-gradient(135deg,#2A1818,#3A2028); }
+.t4 { background: linear-gradient(135deg,#181E28,#283040); }
+.btn-full { width: 100%; padding: 10px 0; border-radius: 8px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; font-size: 10px; font-weight: 600; text-align: center; }
+.btn-ghost { width: 100%; padding: 9px 0; border-radius: 8px; border: 1px solid var(--border); color: var(--muted); font-size: 10px; font-weight: 500; text-align: center; margin-top: 7px; }
+
+/* ── SCREEN 2: Role picker ── */
+.screen-pad { padding: 18px 14px; }
+.screen-heading { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.3; margin-bottom: 5px; }
+.screen-sub { font-size: 8.5px; color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
+.role-card { border: 1.5px solid var(--border); border-radius: 8px; padding: 12px 12px; margin-bottom: 9px; cursor: pointer; }
+.role-card-on { border-color: transparent; background: linear-gradient(var(--surface),var(--surface)) padding-box, linear-gradient(90deg,#FF3CAC,#2B86C5) border-box; }
+.role-icon { font-size: 20px; margin-bottom: 5px; }
+.role-title { font-family: 'Playfair Display', serif; font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+.role-desc { font-size: 7.5px; color: var(--muted); line-height: 1.4; }
+.btn-next { width: 100%; padding: 10px 0; border-radius: 8px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; font-size: 10px; font-weight: 600; text-align: center; margin-top: 4px; }
+
+/* ── SCREEN 3: Style picks ── */
+.style-grid { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+.style-chip { font-size: 8px; font-weight: 500; padding: 5px 10px; border-radius: 99px; border: 1px solid var(--border); color: var(--muted); }
+.style-chip-on { background: linear-gradient(var(--bg),var(--bg)) padding-box, linear-gradient(90deg,#FF3CAC,#2B86C5) border-box; border: 1px solid transparent; color: var(--text); }
+.hint { font-size: 7.5px; color: var(--muted); text-align: center; margin-bottom: 12px; }
+
+/* ── SCREEN 4: Follow suggestions ── */
+.follow-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
+.follow-row { display: flex; align-items: center; gap: 8px; }
+.fav { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 2px; flex-shrink: 0; }
+.fav-i { width: 100%; height: 100%; border-radius: 50%; background: #2A2040; }
+.fav-info { flex: 1; }
+.fav-name { font-family: 'Playfair Display', serif; font-size: 10px; font-weight: 700; color: var(--text); }
+.fav-style { font-size: 7px; color: var(--muted); margin-top: 1px; }
+.fav-follow { font-size: 7.5px; font-weight: 600; padding: 4px 10px; border-radius: 5px; border: 1px solid var(--border); color: var(--muted); }
+.fav-follow-on { background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; border-color: transparent; }
+</style>
+
+<h2>Onboarding</h2>
+<p class="sub">4 screens — welcome → role → style tastes → follow artists</p>
+
+<div class="row">
+
+  <!-- Screen 1: Welcome -->
+  <div class="col">
+    <div class="phone">
+      <div style="background: linear-gradient(180deg,#1A1030 0%,var(--bg) 100%); padding-bottom: 22px;">
+        <div class="dots" style="padding-top:14px;">
+          <div class="dot-on"></div><div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+        <div class="welcome">
+          <div class="logo-big">Gallery</div>
+          <div class="welcome-line">Art that moves you.<br>A home for artists and collectors.</div>
+          <div class="art-strip">
+            <div class="art-tile t1"></div>
+            <div class="art-tile t2"></div>
+            <div class="art-tile t3"></div>
+            <div class="art-tile t4"></div>
+          </div>
+          <div class="btn-full">Get started</div>
+          <div class="btn-ghost">I have an account</div>
+        </div>
+      </div>
+    </div>
+    <div class="lbl">1 — Welcome</div>
+  </div>
+
+  <!-- Screen 2: Role -->
+  <div class="col">
+    <div class="phone">
+      <div class="dots"><div class="dot"></div><div class="dot-on"></div><div class="dot"></div><div class="dot"></div></div>
+      <div class="screen-pad">
+        <div class="screen-heading">What brings<br>you here?</div>
+        <div class="screen-sub">You can always change this later.</div>
+        <div class="role-card role-card-on">
+          <div class="role-icon">🎨</div>
+          <div class="role-title">I'm an Artist</div>
+          <div class="role-desc">Share your work, take commissions, sell prints and digital files.</div>
+        </div>
+        <div class="role-card">
+          <div class="role-icon">✦</div>
+          <div class="role-title">I'm a Collector</div>
+          <div class="role-desc">Discover new artists, follow their work, buy pieces you love.</div>
+        </div>
+        <div class="btn-next">Continue</div>
+      </div>
+    </div>
+    <div class="lbl">2 — Role</div>
+  </div>
+
+  <!-- Screen 3: Styles -->
+  <div class="col">
+    <div class="phone">
+      <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot-on"></div><div class="dot"></div></div>
+      <div class="screen-pad">
+        <div class="screen-heading">What styles<br>speak to you?</div>
+        <div class="screen-sub" style="margin-bottom:12px;">Pick as many as you like.</div>
+        <div class="style-grid">
+          <div class="style-chip style-chip-on">Fantasy</div>
+          <div class="style-chip">Anime</div>
+          <div class="style-chip style-chip-on">Dark Art</div>
+          <div class="style-chip">Portrait</div>
+          <div class="style-chip style-chip-on">Concept Art</div>
+          <div class="style-chip">Pixel Art</div>
+          <div class="style-chip">Illustration</div>
+          <div class="style-chip style-chip-on">Surreal</div>
+          <div class="style-chip">Watercolor</div>
+          <div class="style-chip">Sci-Fi</div>
+        </div>
+        <div class="hint">3 selected</div>
+        <div class="btn-next">Continue</div>
+      </div>
+    </div>
+    <div class="lbl">3 — Styles</div>
+  </div>
+
+  <!-- Screen 4: Follow -->
+  <div class="col">
+    <div class="phone">
+      <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div><div class="dot-on"></div></div>
+      <div class="screen-pad">
+        <div class="screen-heading">Artists you<br>might love</div>
+        <div class="screen-sub" style="margin-bottom:12px;">Based on your taste.</div>
+        <div class="follow-list">
+          <div class="follow-row">
+            <div class="fav"><div class="fav-i"></div></div>
+            <div class="fav-info">
+              <div class="fav-name">Elena Vasquez</div>
+              <div class="fav-style">Fantasy · Portrait</div>
+            </div>
+            <div class="fav-follow fav-follow-on">Following</div>
+          </div>
+          <div class="follow-row">
+            <div class="fav"><div class="fav-i" style="background:#1E2838;"></div></div>
+            <div class="fav-info">
+              <div class="fav-name">Marco Silva</div>
+              <div class="fav-style">Concept Art · Dark</div>
+            </div>
+            <div class="fav-follow fav-follow-on">Following</div>
+          </div>
+          <div class="follow-row">
+            <div class="fav"><div class="fav-i" style="background:#2A1818;"></div></div>
+            <div class="fav-info">
+              <div class="fav-name">Priya Nakamura</div>
+              <div class="fav-style">Surreal · Illustration</div>
+            </div>
+            <div class="fav-follow">Follow</div>
+          </div>
+          <div class="follow-row">
+            <div class="fav"><div class="fav-i" style="background:#181E18;"></div></div>
+            <div class="fav-info">
+              <div class="fav-name">Suki Arai</div>
+              <div class="fav-style">Anime · Watercolor</div>
+            </div>
+            <div class="fav-follow">Follow</div>
+          </div>
+        </div>
+        <div class="btn-next">Enter Gallery →</div>
+      </div>
+    </div>
+    <div class="lbl">4 — Follow</div>
+  </div>
+
+</div>
+
+<p class="sub" style="margin-top:4px;">Does this flow feel right? Anything to add, remove, or reorder?</p>

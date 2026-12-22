@@ -1,0 +1,108 @@
+<h2>Full Search — Results Layout</h2>
+<p class="subtitle">How should results from different categories be shown?</p>
+
+<div class="cards">
+
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0d0d0f;padding:12px;border-radius:6px;">
+      <!-- Option A: Grouped sections, all on one scrollable page -->
+      <div style="width:160px;margin:0 auto;font-size:8px;color:rgba(255,255,255,0.7);">
+        <div style="background:rgba(255,255,255,0.08);border-radius:6px;padding:8px;margin-bottom:6px;">
+          <div style="font-size:7px;font-weight:700;color:rgba(176,68,248,0.9);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;">Artists</div>
+          <div style="display:flex;gap:4px;margin-bottom:4px;">
+            <div style="width:24px;height:24px;border-radius:50%;background:rgba(176,68,248,0.4);flex-shrink:0;"></div>
+            <div style="width:24px;height:24px;border-radius:50%;background:rgba(0,180,238,0.4);flex-shrink:0;"></div>
+            <div style="width:24px;height:24px;border-radius:50%;background:rgba(255,28,247,0.3);flex-shrink:0;"></div>
+            <div style="font-size:7px;color:rgba(255,255,255,0.4);align-self:center;margin-left:2px;">See all →</div>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.08);border-radius:6px;padding:8px;margin-bottom:6px;">
+          <div style="font-size:7px;font-weight:700;color:rgba(0,180,238,0.9);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;">Posts</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:3px;height:28px;">
+            <div style="background:rgba(176,68,248,0.25);border-radius:3px;"></div>
+            <div style="background:rgba(0,180,238,0.25);border-radius:3px;"></div>
+            <div style="background:rgba(255,28,247,0.2);border-radius:3px;"></div>
+          </div>
+        </div>
+        <div style="background:rgba(255,255,255,0.08);border-radius:6px;padding:8px;">
+          <div style="font-size:7px;font-weight:700;color:rgba(255,200,0,0.9);text-transform:uppercase;letter-spacing:1px;margin-bottom:5px;">Shop</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:3px;height:24px;">
+            <div style="background:rgba(255,200,0,0.2);border-radius:3px;"></div>
+            <div style="background:rgba(255,200,0,0.15);border-radius:3px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Grouped Sections</h3>
+      <p>All categories on one scrollable page, each with a "See all →" link. Like Spotify search. Shows the breadth of results at a glance.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0d0d0f;padding:12px;border-radius:6px;">
+      <!-- Option B: Tabs per category -->
+      <div style="width:160px;margin:0 auto;">
+        <div style="display:flex;gap:2px;margin-bottom:6px;">
+          <div style="background:rgba(176,68,248,0.6);border-radius:8px;padding:3px 7px;font-size:7px;font-weight:700;color:white;">All</div>
+          <div style="background:rgba(255,255,255,0.08);border-radius:8px;padding:3px 7px;font-size:7px;color:rgba(255,255,255,0.4);">Artists</div>
+          <div style="background:rgba(255,255,255,0.08);border-radius:8px;padding:3px 7px;font-size:7px;color:rgba(255,255,255,0.4);">Posts</div>
+          <div style="background:rgba(255,255,255,0.08);border-radius:8px;padding:3px 7px;font-size:7px;color:rgba(255,255,255,0.4);">Shop</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.06);border-radius:6px;padding:8px;">
+          <div style="display:flex;align-items:center;gap:5px;margin-bottom:5px;">
+            <div style="width:22px;height:22px;border-radius:50%;background:rgba(176,68,248,0.5);flex-shrink:0;"></div>
+            <div style="height:6px;background:rgba(255,255,255,0.3);border-radius:3px;width:60px;"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:5px;margin-bottom:5px;">
+            <div style="width:22px;height:22px;border-radius:50%;background:rgba(0,180,238,0.4);flex-shrink:0;"></div>
+            <div style="height:6px;background:rgba(255,255,255,0.3);border-radius:3px;width:50px;"></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:5px;">
+            <div style="width:22px;height:22px;border-radius:50%;background:rgba(255,28,247,0.3);flex-shrink:0;"></div>
+            <div style="height:6px;background:rgba(255,255,255,0.3);border-radius:3px;width:55px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Tabs</h3>
+      <p>All / Artists / Posts / Shop / Commissions tabs. "All" shows top 3 per category. Other tabs show full filtered results.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image" style="background:#0d0d0f;padding:12px;border-radius:6px;">
+      <!-- Option C: Extend the existing modal → full page -->
+      <div style="width:160px;margin:0 auto;">
+        <div style="background:rgba(255,255,255,0.08);border-radius:8px;padding:8px;margin-bottom:5px;">
+          <div style="display:flex;align-items:center;gap:5px;">
+            <div style="width:12px;height:12px;background:rgba(255,255,255,0.2);border-radius:50%;"></div>
+            <div style="height:6px;background:rgba(255,255,255,0.15);border-radius:3px;flex:1;"></div>
+            <div style="font-size:7px;color:rgba(255,255,255,0.3);">×</div>
+          </div>
+        </div>
+        <div style="font-size:7px;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;padding-left:2px;">People</div>
+        <div style="display:flex;flex-direction:column;gap:3px;margin-bottom:5px;">
+          <div style="background:rgba(255,255,255,0.06);border-radius:5px;padding:4px 6px;display:flex;align-items:center;gap:4px;">
+            <div style="width:16px;height:16px;border-radius:50%;background:rgba(176,68,248,0.5);flex-shrink:0;"></div>
+            <div style="height:5px;background:rgba(255,255,255,0.3);border-radius:2px;width:50px;"></div>
+          </div>
+        </div>
+        <div style="font-size:7px;font-weight:700;color:rgba(255,255,255,0.4);text-transform:uppercase;letter-spacing:1px;margin-bottom:3px;padding-left:2px;">Posts</div>
+        <div style="background:rgba(255,255,255,0.06);border-radius:5px;padding:5px 6px;display:flex;gap:4px;">
+          <div style="width:28px;height:28px;background:rgba(0,180,238,0.3);border-radius:4px;flex-shrink:0;"></div>
+          <div style="flex:1;display:flex;flex-direction:column;justify-content:center;gap:3px;">
+            <div style="height:4px;background:rgba(255,255,255,0.3);border-radius:2px;width:60px;"></div>
+            <div style="height:3px;background:rgba(255,255,255,0.15);border-radius:2px;width:40px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C — Expanded Modal</h3>
+      <p>Keep the existing search overlay but expand it: add Posts and Shop sections below the current People + Hashtags. No new page needed.</p>
+    </div>
+  </div>
+
+</div>

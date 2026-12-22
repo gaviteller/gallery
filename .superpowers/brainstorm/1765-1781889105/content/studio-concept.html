@@ -1,0 +1,322 @@
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .phone-wrap {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-top: 16px;
+  }
+
+  .phone {
+    width: 240px;
+    background: #1A1410;
+    border-radius: 28px;
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.5);
+    font-family: 'Space Grotesk', sans-serif;
+    border: 1.5px solid #2E2018;
+    flex-shrink: 0;
+  }
+
+  /* NAV */
+  .p-nav {
+    background: #211710;
+    padding: 12px 14px 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #2E2018;
+  }
+  .p-logo {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    background: linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .p-nav-icons { display: flex; gap: 8px; }
+  .p-icon { width: 24px; height: 24px; border-radius: 50%; background: #2E2018; }
+
+  /* STORIES ROW */
+  .p-stories {
+    display: flex;
+    gap: 8px;
+    padding: 10px 12px;
+    overflow: hidden;
+    border-bottom: 1px solid #2E2018;
+  }
+  .p-story { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .p-story-ring {
+    width: 36px; height: 36px; border-radius: 50%;
+    background: linear-gradient(135deg, #FF3CAC, #784BA0, #2B86C5);
+    padding: 2px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .p-story-inner { width: 30px; height: 30px; border-radius: 50%; background: #2A1E16; }
+  .p-story-name { font-size: 8px; color: #9E8060; }
+
+  /* FEED */
+  .p-feed { padding: 10px 12px; display: flex; flex-direction: column; gap: 10px; }
+
+  .p-post { background: #231C17; border-radius: 4px; overflow: hidden; }
+  .p-post-header { padding: 8px 10px; display: flex; align-items: center; gap: 8px; }
+  .p-avatar { width: 22px; height: 22px; border-radius: 50%; background: #3A2A20; flex-shrink: 0; }
+  .p-username { font-size: 10px; font-weight: 600; color: #F0E8D8; }
+  .p-handle { font-size: 9px; color: #7A6050; }
+  .p-image { width: 100%; height: 100px; background: #3A2A20; }
+  .p-image-tall { width: 100%; height: 130px; background: #2E2218; }
+  .p-post-footer { padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; }
+  .p-likes { font-size: 9px; color: #7A6050; }
+  .p-like-btn {
+    font-size: 9px; font-weight: 600;
+    background: linear-gradient(90deg, #FF3CAC, #784BA0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  /* FEATURED STRIP */
+  .p-featured {
+    padding: 8px 12px;
+    border-top: 1px solid #2E2018;
+    border-bottom: 1px solid #2E2018;
+    margin: 0;
+  }
+  .p-featured-label { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: #7A6050; margin-bottom: 6px; }
+  .p-featured-row { display: flex; gap: 8px; }
+  .p-featured-chip {
+    background: #2E2018;
+    border-radius: 4px;
+    padding: 6px 8px;
+    flex: 1;
+  }
+  .p-featured-name { font-size: 9px; font-weight: 600; color: #F0E8D8; }
+  .p-featured-sub { font-size: 8px; color: #7A6050; margin-top: 1px; }
+
+  /* BOTTOM NAV */
+  .p-bottom {
+    background: #211710;
+    padding: 10px 14px 14px;
+    display: flex;
+    justify-content: space-around;
+    border-top: 1px solid #2E2018;
+  }
+  .p-btn { width: 18px; height: 18px; border-radius: 3px; background: #2E2018; }
+  .p-btn-active {
+    width: 18px; height: 18px; border-radius: 3px;
+    background: linear-gradient(135deg, #FF3CAC, #2B86C5);
+  }
+
+  /* PROFILE SCREEN */
+  .p-banner { width: 100%; height: 56px; background: #2A1E16; }
+  .p-profile-header { padding: 0 12px 10px; border-bottom: 1px solid #2E2018; }
+  .p-profile-row { display: flex; align-items: flex-end; justify-content: space-between; margin-top: -14px; }
+  .p-profile-avatar {
+    width: 44px; height: 44px; border-radius: 50%;
+    border: 2.5px solid #1A1410;
+    background: linear-gradient(135deg, #FF3CAC, #784BA0, #2B86C5);
+  }
+  .p-follow-btn {
+    font-size: 9px; font-weight: 600; letter-spacing: 0.05em;
+    padding: 5px 12px; border-radius: 4px;
+    background: linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5);
+    color: white;
+    margin-bottom: 2px;
+  }
+  .p-profile-name { font-size: 13px; font-weight: 700; color: #F0E8D8; margin-top: 6px; }
+  .p-profile-handle { font-size: 9px; color: #7A6050; margin-top: 1px; }
+  .p-profile-bio { font-size: 9px; color: #9E8870; margin-top: 6px; line-height: 1.4; }
+  .p-stats { display: flex; gap: 12px; margin-top: 8px; }
+  .p-stat-num { font-size: 11px; font-weight: 700; color: #F0E8D8; }
+  .p-stat-lbl { font-size: 8px; color: #7A6050; }
+
+  .p-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 2px; padding: 2px; }
+  .p-grid-cell { aspect-ratio: 1; background: #2A1E16; }
+  .p-grid-cell:nth-child(2) { background: #321F14; }
+  .p-grid-cell:nth-child(3) { background: #2E2010; }
+  .p-grid-cell:nth-child(4) { background: #3A2A18; }
+  .p-grid-cell:nth-child(5) { background: #261B12; }
+  .p-grid-cell:nth-child(6) { background: #2E2218; }
+
+  .screen-label {
+    text-align: center;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    color: #9E8870;
+    margin-top: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .concept-note {
+    background: #231C17;
+    border: 1px solid #2E2018;
+    border-radius: 10px;
+    padding: 14px 18px;
+    font-family: 'Space Grotesk', sans-serif;
+    margin-top: 20px;
+    max-width: 680px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .concept-note h3 { font-size: 13px; font-weight: 700; color: #F0E8D8; margin-bottom: 8px; }
+  .concept-note ul { list-style: none; padding: 0; }
+  .concept-note li { font-size: 11px; color: #9E8870; padding: 3px 0; }
+  .concept-note li::before { content: "→ "; color: #FF3CAC; }
+</style>
+
+<h2 style="font-family:'Space Grotesk',sans-serif;color:#F0E8D8;">Gallery — "Studio at Night" Concept</h2>
+<p class="subtitle">Same layout you have. Different identity. Warm espresso dark, Space Grotesk type, gradient as accent only.</p>
+
+<div class="phone-wrap">
+
+  <!-- Home Feed -->
+  <div>
+    <div class="phone">
+      <div class="p-nav">
+        <span class="p-logo">GALLERY</span>
+        <div class="p-nav-icons">
+          <div class="p-icon"></div>
+          <div class="p-icon"></div>
+        </div>
+      </div>
+
+      <div class="p-stories">
+        <div class="p-story">
+          <div class="p-story-ring"><div class="p-story-inner"></div></div>
+          <span class="p-story-name">elena</span>
+        </div>
+        <div class="p-story">
+          <div class="p-story-ring"><div class="p-story-inner"></div></div>
+          <span class="p-story-name">marco</span>
+        </div>
+        <div class="p-story">
+          <div class="p-story-ring"><div class="p-story-inner"></div></div>
+          <span class="p-story-name">suki</span>
+        </div>
+        <div class="p-story">
+          <div class="p-story-ring"><div class="p-story-inner"></div></div>
+          <span class="p-story-name">rafael</span>
+        </div>
+      </div>
+
+      <div class="p-featured">
+        <div class="p-featured-label">Featured Artists</div>
+        <div class="p-featured-row">
+          <div class="p-featured-chip">
+            <div class="p-featured-name">Elena V.</div>
+            <div class="p-featured-sub">Digital · 4.9★</div>
+          </div>
+          <div class="p-featured-chip">
+            <div class="p-featured-name">Marco T.</div>
+            <div class="p-featured-sub">Oil · 4.8★</div>
+          </div>
+          <div class="p-featured-chip">
+            <div class="p-featured-name">Suki R.</div>
+            <div class="p-featured-sub">Ink · 5.0★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-feed">
+        <div class="p-post">
+          <div class="p-post-header">
+            <div class="p-avatar"></div>
+            <div>
+              <div class="p-username">Elena Vasquez</div>
+              <div class="p-handle">@elena · 2h</div>
+            </div>
+          </div>
+          <div class="p-image"></div>
+          <div class="p-post-footer">
+            <span class="p-likes">248 likes</span>
+            <span class="p-like-btn">♥ Like</span>
+          </div>
+        </div>
+
+        <div class="p-post">
+          <div class="p-post-header">
+            <div class="p-avatar"></div>
+            <div>
+              <div class="p-username">Marco Telli</div>
+              <div class="p-handle">@marco · 5h</div>
+            </div>
+          </div>
+          <div class="p-image-tall"></div>
+          <div class="p-post-footer">
+            <span class="p-likes">91 likes</span>
+            <span class="p-like-btn">♥ Like</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-bottom">
+        <div class="p-btn-active"></div>
+        <div class="p-btn"></div>
+        <div class="p-btn"></div>
+        <div class="p-btn"></div>
+        <div class="p-btn"></div>
+      </div>
+    </div>
+    <div class="screen-label">Home Feed</div>
+  </div>
+
+  <!-- Profile -->
+  <div>
+    <div class="phone">
+      <div class="p-banner"></div>
+      <div class="p-profile-header">
+        <div class="p-profile-row">
+          <div class="p-profile-avatar"></div>
+          <div class="p-follow-btn">Follow</div>
+        </div>
+        <div class="p-profile-name">Elena Vasquez</div>
+        <div class="p-profile-handle">@elena · Digital Artist</div>
+        <div class="p-profile-bio">Fantasy & portrait illustration. Open for commissions.</div>
+        <div class="p-stats">
+          <div><div class="p-stat-num">2.4k</div><div class="p-stat-lbl">Followers</div></div>
+          <div><div class="p-stat-num">312</div><div class="p-stat-lbl">Following</div></div>
+          <div><div class="p-stat-num">98</div><div class="p-stat-lbl">Posts</div></div>
+        </div>
+      </div>
+      <div class="p-grid">
+        <div class="p-grid-cell"></div>
+        <div class="p-grid-cell"></div>
+        <div class="p-grid-cell"></div>
+        <div class="p-grid-cell"></div>
+        <div class="p-grid-cell"></div>
+        <div class="p-grid-cell"></div>
+      </div>
+      <div class="p-bottom">
+        <div class="p-btn"></div>
+        <div class="p-btn"></div>
+        <div class="p-btn"></div>
+        <div class="p-btn"></div>
+        <div class="p-btn-active"></div>
+      </div>
+    </div>
+    <div class="screen-label">Profile</div>
+  </div>
+
+</div>
+
+<div class="concept-note">
+  <h3>What changed vs. current</h3>
+  <ul>
+    <li>Background: #1A1410 espresso warm dark (not cold #0D0D0F)</li>
+    <li>Cards: #231C17 — same warmth, subtle distinction from bg</li>
+    <li>Font: Space Grotesk — personality without being loud</li>
+    <li>Artwork images: no border radius — feels like real art</li>
+    <li>Gradient: logo + buttons only — not splashed on cards/backgrounds</li>
+    <li>Text: warm cream #F0E8D8 not cold white</li>
+    <li>Borders: #2E2018 warm brown — not blue-gray</li>
+  </ul>
+</div>
+
+<p class="subtitle" style="margin-top:16px;text-align:center;">The grey squares = artwork placeholders — in real use, the art fills this space. Does this direction feel right?</p>

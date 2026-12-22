@@ -1,0 +1,187 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 24px; display: flex; flex-direction: column; align-items: center; gap: 16px; font-family: Inter, sans-serif; }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; }
+.sub { font-size: 11px; color: #6B5F88; text-align: center; }
+
+.phone { width: 234px; background: var(--bg); border-radius: 28px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
+
+/* Nav */
+.nav { background: var(--nav); padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.nav-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.cart-btn { font-size: 8px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; display: flex; align-items: center; gap: 3px; }
+.cart-dot { background: white; color: #784BA0; border-radius: 99px; width: 14px; height: 14px; display: flex; align-items: center; justify-content: center; font-size: 7px; font-weight: 700; }
+
+/* Chips */
+.chips { display: flex; gap: 5px; padding: 9px 12px; overflow: hidden; border-bottom: 1px solid var(--border); }
+.chip { font-size: 7.5px; font-weight: 500; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+.chip-on { background: linear-gradient(var(--bg),var(--bg)) padding-box, linear-gradient(90deg,#FF3CAC,#2B86C5) border-box; border: 1px solid transparent; color: var(--text); }
+
+/* Hero Drop */
+.hero { position: relative; height: 110px; overflow: hidden; }
+.hero-img { position: absolute; inset: 0; background: linear-gradient(135deg,#2A1535 0%,#1A1535 40%,#1A2840 100%); }
+.hero-shine { position: absolute; inset: 0; background: radial-gradient(ellipse at 70% 40%, rgba(120,75,160,0.25), transparent 65%); }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(transparent 10%, rgba(8,6,15,0.75) 80%, rgba(8,6,15,0.97)); display: flex; flex-direction: column; justify-content: flex-end; padding: 0 12px 10px; }
+.hero-tag { font-size: 7px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #FF3CAC; margin-bottom: 3px; }
+.hero-title { font-family: 'Playfair Display', serif; font-size: 14px; font-style: italic; font-weight: 700; color: white; line-height: 1.25; }
+.hero-meta { font-size: 7.5px; color: rgba(240,235,248,0.5); margin-top: 3px; display: flex; align-items: center; gap: 6px; }
+.hero-price { position: absolute; top: 10px; right: 12px; font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: white; }
+.hero-buy { position: absolute; bottom: 10px; right: 12px; font-size: 7.5px; font-weight: 600; padding: 4px 10px; border-radius: 5px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; }
+
+/* Artist banner section */
+.artist-block { border-bottom: 1px solid var(--border); }
+.artist-banner { width: 100%; height: 42px; position: relative; }
+.b1 { background: linear-gradient(105deg,#1E1030 0%,#301A50 50%,#1A2030 100%); }
+.b2 { background: linear-gradient(105deg,#101A28 0%,#1A2840 50%,#201830 100%); }
+.b3 { background: linear-gradient(105deg,#201018 0%,#381828 50%,#201020 100%); }
+.artist-row { display: flex; align-items: center; gap: 7px; padding: 0 12px 8px; margin-top: -14px; position: relative; z-index: 2; }
+.av-wrap { width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 2px; flex-shrink: 0; border: 2px solid var(--bg); }
+.av-i { width: 100%; height: 100%; border-radius: 50%; background: #2A2040; }
+.artist-name { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: var(--text); flex: 1; }
+.shop-link { font-size: 7px; color: var(--muted); }
+
+.items { display: flex; gap: 7px; padding: 0 12px 10px; overflow: hidden; }
+.item { flex-shrink: 0; width: 76px; }
+.item-img { width: 76px; height: 74px; border-radius: 6px; position: relative; overflow: hidden; }
+.i1 { background: linear-gradient(135deg,#2A1838,#3A2050); }
+.i2 { background: linear-gradient(135deg,#1E2838,#2A3858); }
+.i3 { background: linear-gradient(135deg,#2A1818,#3A2028); }
+.i4 { background: linear-gradient(135deg,#1E1E30,#2E2848); }
+.i5 { background: linear-gradient(135deg,#181E28,#283040); }
+.i6 { background: linear-gradient(135deg,#1E2818,#283818); }
+.badge { position: absolute; top: 4px; left: 4px; font-size: 6px; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; padding: 2px 5px; border-radius: 3px; }
+.badge-new { background: rgba(255,60,172,0.88); color: white; }
+.badge-orig { background: rgba(43,134,197,0.88); color: white; }
+.item-name { font-size: 7.5px; color: var(--text); margin-top: 4px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item-price { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: var(--text); margin-top: 1px; }
+.item-type { font-size: 6.5px; color: var(--muted); }
+
+/* Bottom nav */
+.bnav { background: var(--nav); padding: 10px 14px 14px; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid var(--border); }
+.bi { width: 20px; height: 20px; border-radius: 4px; background: var(--border); }
+.bi-on { width: 20px; height: 20px; border-radius: 4px; background: linear-gradient(135deg,#FF3CAC,#2B86C5); }
+.bplus { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); display:flex;align-items:center;justify-content:center;color:white;font-size:18px;font-weight:300;line-height:1; }
+</style>
+
+<h2>Shop — Hero + Artist Banners</h2>
+
+<div class="phone">
+
+  <!-- Nav -->
+  <div class="nav">
+    <span class="nav-title">Shop</span>
+    <div class="cart-btn">Cart <div class="cart-dot">2</div></div>
+  </div>
+
+  <!-- Type chips -->
+  <div class="chips">
+    <div class="chip chip-on">All</div>
+    <div class="chip">Digital</div>
+    <div class="chip">Prints</div>
+    <div class="chip">Originals</div>
+    <div class="chip">Merch</div>
+  </div>
+
+  <!-- Hero Drop -->
+  <div class="hero">
+    <div class="hero-img"></div>
+    <div class="hero-shine"></div>
+    <div class="hero-overlay">
+      <div class="hero-tag">✦ New Drop</div>
+      <div class="hero-title">Moonlit Forest<br>— Print Edition</div>
+      <div class="hero-meta">Elena Vasquez · Limited to 50</div>
+    </div>
+    <div class="hero-price">$45</div>
+    <div class="hero-buy">Add to cart</div>
+  </div>
+
+  <!-- Artist 1: Elena -->
+  <div class="artist-block">
+    <div class="artist-banner b1"></div>
+    <div class="artist-row">
+      <div class="av-wrap"><div class="av-i"></div></div>
+      <div class="artist-name">Elena Vasquez</div>
+      <div class="shop-link">Shop →</div>
+    </div>
+    <div class="items">
+      <div class="item">
+        <div class="item-img i1"><div class="badge badge-new">New</div></div>
+        <div class="item-name">Spirit Bloom</div>
+        <div class="item-price">$60</div>
+        <div class="item-type">Print</div>
+      </div>
+      <div class="item">
+        <div class="item-img i2"></div>
+        <div class="item-name">Dream Seq.</div>
+        <div class="item-price">$22</div>
+        <div class="item-type">Digital</div>
+      </div>
+      <div class="item">
+        <div class="item-img i4"></div>
+        <div class="item-name">Ember Study</div>
+        <div class="item-price">$18</div>
+        <div class="item-type">Digital</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Artist 2: Marco -->
+  <div class="artist-block">
+    <div class="artist-banner b2"></div>
+    <div class="artist-row">
+      <div class="av-wrap"><div class="av-i" style="background:#2A1828;"></div></div>
+      <div class="artist-name">Marco Silva</div>
+      <div class="shop-link">Shop →</div>
+    </div>
+    <div class="items">
+      <div class="item">
+        <div class="item-img i3"><div class="badge badge-orig">Original</div></div>
+        <div class="item-name">Warrior Study</div>
+        <div class="item-price">$250</div>
+        <div class="item-type">One of a kind</div>
+      </div>
+      <div class="item">
+        <div class="item-img i5"></div>
+        <div class="item-name">Golden Hour</div>
+        <div class="item-price">$120</div>
+        <div class="item-type">Print</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Artist 3: Priya -->
+  <div class="artist-block" style="border-bottom:none;">
+    <div class="artist-banner b3"></div>
+    <div class="artist-row">
+      <div class="av-wrap"><div class="av-i" style="background:#201820;"></div></div>
+      <div class="artist-name">Priya Nakamura</div>
+      <div class="shop-link">Shop →</div>
+    </div>
+    <div class="items">
+      <div class="item">
+        <div class="item-img i6"><div class="badge badge-new">New</div></div>
+        <div class="item-name">Neon City</div>
+        <div class="item-price">$35</div>
+        <div class="item-type">Print</div>
+      </div>
+      <div class="item">
+        <div class="item-img i4"></div>
+        <div class="item-name">Spirit Fox</div>
+        <div class="item-price">$18</div>
+        <div class="item-type">Digital</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom nav -->
+  <div class="bnav">
+    <div class="bi"></div><div class="bi"></div>
+    <div class="bplus">+</div>
+    <div class="bi-on"></div><div class="bi"></div>
+  </div>
+
+</div>
+
+<p class="sub">Hero drop at top → artist banner sections below. Good?</p>

@@ -1,0 +1,119 @@
+<h2>Background / Surface Direction</h2>
+<p class="subtitle">All three use the same logo gradient (pink → purple → cyan) as the accent. The surfaces are what changes.</p>
+
+<div class="cards" style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:24px;">
+
+  <!-- Option A: Warm Dark -->
+  <div class="card" data-choice="a" onclick="toggleSelect(this)" style="padding:0;overflow:hidden;border-radius:12px;">
+    <div style="background:#1C1512;padding:0;border-radius:12px 12px 0 0;overflow:hidden;">
+      <!-- Nav -->
+      <div style="background:#251A15;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #3A2820;">
+        <span style="font-size:11px;font-weight:700;background:linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">GALLERY</span>
+        <div style="display:flex;gap:8px;">
+          <div style="width:22px;height:22px;border-radius:50%;background:#3A2820;"></div>
+          <div style="width:22px;height:22px;border-radius:50%;background:#3A2820;"></div>
+        </div>
+      </div>
+      <!-- Feed -->
+      <div style="padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div style="background:#2E1F18;border-radius:6px;height:70px;border:1px solid #3A2820;"></div>
+        <div style="background:#251A15;border-radius:6px;height:70px;border:1px solid #3A2820;"></div>
+        <div style="background:#2E1F18;border-radius:6px;height:50px;border:1px solid #3A2820;"></div>
+        <div style="background:#251A15;border-radius:6px;height:50px;border:1px solid #3A2820;"></div>
+      </div>
+      <!-- CTA strip -->
+      <div style="padding:0 12px 12px;">
+        <div style="height:28px;border-radius:6px;background:linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5);opacity:0.9;"></div>
+      </div>
+      <!-- Bottom nav -->
+      <div style="background:#251A15;padding:8px 14px;display:flex;justify-content:space-around;border-top:1px solid #3A2820;">
+        <div style="width:16px;height:16px;border-radius:3px;background:#3A2820;"></div>
+        <div style="width:16px;height:16px;border-radius:3px;background:#3A2820;"></div>
+        <div style="width:16px;height:16px;border-radius:3px;background:linear-gradient(135deg,#FF3CAC,#2B86C5);"></div>
+        <div style="width:16px;height:16px;border-radius:3px;background:#3A2820;"></div>
+      </div>
+    </div>
+    <div class="card-body" style="padding:14px;">
+      <h3>A — Warm Dark</h3>
+      <p style="font-size:13px;color:#999;">Deep espresso browns. Moody but cozy — like a late night studio. Still dark, not cold.</p>
+      <p style="font-size:11px;color:#666;margin-top:6px;">#1C1512 bg · #251A15 cards · gradient accents</p>
+    </div>
+  </div>
+
+  <!-- Option B: Off-white / Parchment -->
+  <div class="card" data-choice="b" onclick="toggleSelect(this)" style="padding:0;overflow:hidden;border-radius:12px;">
+    <div style="background:#F5F0E8;padding:0;border-radius:12px 12px 0 0;overflow:hidden;">
+      <!-- Nav -->
+      <div style="background:#EDE8DE;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #D8D0C0;">
+        <span style="font-size:11px;font-weight:700;background:linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">GALLERY</span>
+        <div style="display:flex;gap:8px;">
+          <div style="width:22px;height:22px;border-radius:50%;background:#D8D0C0;"></div>
+          <div style="width:22px;height:22px;border-radius:50%;background:#D8D0C0;"></div>
+        </div>
+      </div>
+      <!-- Feed -->
+      <div style="padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div style="background:#EDE8DE;border-radius:6px;height:70px;border:1px solid #D8D0C0;"></div>
+        <div style="background:#F5F0E8;border-radius:6px;height:70px;border:1px solid #D8D0C0;"></div>
+        <div style="background:#EDE8DE;border-radius:6px;height:50px;border:1px solid #D8D0C0;"></div>
+        <div style="background:#F5F0E8;border-radius:6px;height:50px;border:1px solid #D8D0C0;"></div>
+      </div>
+      <!-- CTA strip -->
+      <div style="padding:0 12px 12px;">
+        <div style="height:28px;border-radius:6px;background:linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5);"></div>
+      </div>
+      <!-- Bottom nav -->
+      <div style="background:#EDE8DE;padding:8px 14px;display:flex;justify-content:space-around;border-top:1px solid #D8D0C0;">
+        <div style="width:16px;height:16px;border-radius:3px;background:#C8C0B0;"></div>
+        <div style="width:16px;height:16px;border-radius:3px;background:#C8C0B0;"></div>
+        <div style="width:16px;height:16px;border-radius:3px;background:linear-gradient(135deg,#FF3CAC,#2B86C5);"></div>
+        <div style="width:16px;height:16px;border-radius:3px;background:#C8C0B0;"></div>
+      </div>
+    </div>
+    <div class="card-body" style="padding:14px;">
+      <h3>B — Parchment / Light</h3>
+      <p style="font-size:13px;color:#999;">Cream-toned light mode. Feels like a real gallery wall. The gradient logo pops dramatically.</p>
+      <p style="font-size:11px;color:#666;margin-top:6px;">#F5F0E8 bg · #EDE8DE cards · gradient accents</p>
+    </div>
+  </div>
+
+  <!-- Option C: True Black -->
+  <div class="card" data-choice="c" onclick="toggleSelect(this)" style="padding:0;overflow:hidden;border-radius:12px;">
+    <div style="background:#0D0D0F;padding:0;border-radius:12px 12px 0 0;overflow:hidden;">
+      <!-- Nav -->
+      <div style="background:#111114;padding:10px 14px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #1E1E22;">
+        <span style="font-size:11px;font-weight:700;background:linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">GALLERY</span>
+        <div style="display:flex;gap:8px;">
+          <div style="width:22px;height:22px;border-radius:50%;background:#1E1E22;"></div>
+          <div style="width:22px;height:22px;border-radius:50%;background:#1E1E22;"></div>
+        </div>
+      </div>
+      <!-- Feed -->
+      <div style="padding:12px;display:grid;grid-template-columns:1fr 1fr;gap:8px;">
+        <div style="background:#1A1A1F;border-radius:6px;height:70px;border:1px solid #222228;"></div>
+        <div style="background:#111114;border-radius:6px;height:70px;border:1px solid #222228;"></div>
+        <div style="background:#1A1A1F;border-radius:6px;height:50px;border:1px solid #222228;"></div>
+        <div style="background:#111114;border-radius:6px;height:50px;border:1px solid #222228;"></div>
+      </div>
+      <!-- CTA strip -->
+      <div style="padding:0 12px 12px;">
+        <div style="height:28px;border-radius:6px;background:linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5);opacity:0.85;"></div>
+      </div>
+      <!-- Bottom nav -->
+      <div style="background:#111114;padding:8px 14px;display:flex;justify-content:space-around;border-top:1px solid #1E1E22;">
+        <div style="width:16px;height:16px;border-radius:3px;background:#1E1E22;"></div>
+        <div style="width:16px;height:16px;border-radius:3px;background:#1E1E22;"></div>
+        <div style="width:16px;height:16px;border-radius:3px;background:linear-gradient(135deg,#FF3CAC,#2B86C5);"></div>
+        <div style="width:16px;height:16px;border-radius:3px;background:#1E1E22;"></div>
+      </div>
+    </div>
+    <div class="card-body" style="padding:14px;">
+      <h3>C — True Black (current)</h3>
+      <p style="font-size:13px;color:#999;">Matches the logo background exactly. Warmth comes only through type and content — surfaces stay cold.</p>
+      <p style="font-size:11px;color:#666;margin-top:6px;">#0D0D0F bg · #1A1A1F cards · gradient accents</p>
+    </div>
+  </div>
+
+</div>
+
+<p class="subtitle" style="margin-top:20px;text-align:center;">Click one to select · This is just surface color — typography and layout come next</p>

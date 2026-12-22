@@ -1,0 +1,222 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px; font-family: Inter, sans-serif; }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; }
+.sub { font-size: 11px; color: #6B5F88; text-align: center; max-width: 680px; }
+.row { display: flex; gap: 14px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.lbl { font-size: 9px; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; text-align: center; max-width: 150px; }
+
+.phone { width: 220px; background: var(--bg); border-radius: 26px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 16px 50px rgba(0,0,0,0.8); }
+
+/* Nav */
+.nav { background: var(--nav); padding: 10px 13px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.nav-title { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+
+/* Chips */
+.chips { display: flex; gap: 5px; padding: 8px 12px; overflow: hidden; border-bottom: 1px solid var(--border); }
+.chip { font-size: 7px; font-weight: 500; padding: 3px 8px; border-radius: 99px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+.chip-on { background: linear-gradient(var(--bg),var(--bg)) padding-box, linear-gradient(90deg,#FF3CAC,#2B86C5) border-box; border: 1px solid transparent; color: var(--text); }
+
+/* Avatar */
+.av { border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 2px; flex-shrink: 0; }
+.av-i { width: 100%; height: 100%; border-radius: 50%; }
+
+/* Status */
+.badge { font-size: 6.5px; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; padding: 2px 7px; border-radius: 3px; }
+.open     { background: rgba(72,200,120,0.12); color: #48C878; border: 1px solid rgba(72,200,120,0.28); }
+.waitlist { background: rgba(255,180,60,0.1);  color: #FFB43C; border: 1px solid rgba(255,180,60,0.22); }
+.closed   { background: rgba(240,80,80,0.08);  color: #F06868; border: 1px solid rgba(240,80,80,0.18); }
+
+/* Studio card core */
+.card { border-bottom: 1px solid var(--border); }
+.card:last-of-type { border-bottom: none; }
+.art { position: relative; width: 100%; height: 100px; overflow: hidden; }
+.art-overlay { position: absolute; bottom: 0; left: 0; right: 0; height: 60px; background: linear-gradient(transparent, rgba(8,6,15,0.96)); }
+.ident { position: absolute; bottom: 0; left: 0; right: 0; padding: 7px 11px; display: flex; align-items: flex-end; gap: 7px; }
+.names { flex: 1; }
+.aname { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: white; }
+.astyle { font-size: 7px; color: rgba(240,235,248,0.42); margin-top: 1px; }
+
+.body { padding: 9px 11px 10px; }
+.price-row { display: flex; align-items: baseline; gap: 4px; margin-bottom: 6px; }
+.price { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: var(--text); }
+.price-note { font-size: 7.5px; color: var(--muted); }
+.slot-note { margin-left: auto; font-size: 7px; }
+.slot-green { color: #48C878; }
+.slot-amber { color: #FFB43C; }
+.slot-red   { color: #F06868; }
+
+.tiers { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 7px; }
+.tier { font-size: 6.5px; padding: 3px 7px; border-radius: 4px; background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+.tier b { color: var(--text); font-weight: 600; }
+
+.meta { display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
+.mi { font-size: 7px; color: var(--muted); }
+.mdot { width: 2px; height: 2px; border-radius: 50%; background: var(--border); }
+
+.cta { width: 100%; padding: 8px 0; border-radius: 6px; font-size: 9px; font-weight: 600; text-align: center; }
+.cta-grad { background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; }
+.cta-dim  { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+.cta-line { background: transparent; color: var(--muted); border: 1px solid var(--border); }
+
+/* bnav */
+.bnav { background: var(--nav); padding: 9px 13px 13px; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid var(--border); }
+.bi { width: 18px; height: 18px; border-radius: 4px; background: var(--border); }
+.bi-on { width: 18px; height: 18px; border-radius: 4px; background: linear-gradient(135deg,#FF3CAC,#2B86C5); }
+.bplus { width: 28px; height: 28px; border-radius: 7px; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); display:flex;align-items:center;justify-content:center;color:white;font-size:16px;font-weight:300;line-height:1; }
+
+/* Art bg variations */
+.bg-fantasy  { background: radial-gradient(ellipse at 60% 40%, rgba(120,75,160,0.55), transparent 65%), linear-gradient(135deg,#2A1838,#1A1030); }
+.bg-concept  { background: radial-gradient(ellipse at 35% 50%, rgba(43,134,197,0.45), transparent 65%), linear-gradient(135deg,#0E1825,#1A2030); }
+.bg-surreal  { background: radial-gradient(ellipse at 55% 35%, rgba(255,60,172,0.4), transparent 60%), linear-gradient(135deg,#2A1020,#180818); }
+.bg-trad     { background: radial-gradient(ellipse at 45% 45%, rgba(180,140,60,0.3), transparent 65%), linear-gradient(135deg,#201810,#181008); }
+.bg-pixel    { background: radial-gradient(ellipse at 65% 30%, rgba(43,197,100,0.3), transparent 60%), linear-gradient(135deg,#081808,#0A2010); }
+.bg-3d       { background: radial-gradient(ellipse at 50% 40%, rgba(43,134,197,0.5), transparent 65%), linear-gradient(135deg,#081820,#0A1830); }
+</style>
+
+<h2>Commission card — examples across artist types</h2>
+<p class="sub">Same Studio Card layout, different artist profiles and commission types.</p>
+
+<div class="row">
+
+  <!-- Phone 1: Fantasy + Portrait artists -->
+  <div class="col">
+    <div class="phone">
+      <div class="nav"><span class="nav-title">Commissions</span></div>
+      <div class="chips"><div class="chip chip-on">All</div><div class="chip">Open Now</div><div class="chip">Fantasy</div></div>
+
+      <div class="card">
+        <div class="art bg-fantasy">
+          <div class="art-overlay"></div>
+          <div class="ident">
+            <div class="av" style="width:26px;height:26px;"><div class="av-i" style="background:#2A2040;"></div></div>
+            <div class="names"><div class="aname">Elena Vasquez</div><div class="astyle">Fantasy · Character · Portrait</div></div>
+            <div class="badge open">Open</div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="price-row"><div class="price">from $80</div><div class="price-note">· digital</div><div class="slot-note slot-green">3 slots left</div></div>
+          <div class="tiers"><div class="tier">Bust <b>$80</b></div><div class="tier">Half body <b>$140</b></div><div class="tier">Full <b>$220</b></div></div>
+          <div class="meta"><div class="mi">⏱ 7–14d</div><div class="mdot"></div><div class="mi">✦ 4.9</div><div class="mdot"></div><div class="mi">128 completed</div></div>
+          <div class="cta cta-grad">Request commission</div>
+        </div>
+      </div>
+
+      <div class="card" style="border-bottom:none;">
+        <div class="art bg-surreal">
+          <div class="art-overlay"></div>
+          <div class="ident">
+            <div class="av" style="width:26px;height:26px;"><div class="av-i" style="background:#2A1020;"></div></div>
+            <div class="names"><div class="aname">Priya Nakamura</div><div class="astyle">Surreal · Editorial · Ink</div></div>
+            <div class="badge waitlist">Waitlist</div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="price-row"><div class="price">from $60</div><div class="price-note">· digital</div><div class="slot-note slot-amber">+5 in queue</div></div>
+          <div class="tiers"><div class="tier">Illustration <b>$60</b></div><div class="tier">Editorial spread <b>$180</b></div></div>
+          <div class="meta"><div class="mi">⏱ 5–10d</div><div class="mdot"></div><div class="mi">✦ 4.8</div><div class="mdot"></div><div class="mi">74 completed</div></div>
+          <div class="cta cta-line">Join waitlist</div>
+        </div>
+      </div>
+
+      <div class="bnav"><div class="bi"></div><div class="bi"></div><div class="bplus">+</div><div class="bi-on"></div><div class="bi"></div></div>
+    </div>
+    <div class="lbl">Fantasy & Surreal</div>
+  </div>
+
+  <!-- Phone 2: Concept + 3D -->
+  <div class="col">
+    <div class="phone">
+      <div class="nav"><span class="nav-title">Commissions</span></div>
+      <div class="chips"><div class="chip chip-on">All</div><div class="chip">3D</div><div class="chip">Concept</div></div>
+
+      <div class="card">
+        <div class="art bg-concept">
+          <div class="art-overlay"></div>
+          <div class="ident">
+            <div class="av" style="width:26px;height:26px;"><div class="av-i" style="background:#1E2838;"></div></div>
+            <div class="names"><div class="aname">Marco Silva</div><div class="astyle">Concept · Environments · Creatures</div></div>
+            <div class="badge open">Open</div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="price-row"><div class="price">from $150</div><div class="price-note">· digital</div><div class="slot-note slot-green">2 slots left</div></div>
+          <div class="tiers"><div class="tier">Environment <b>$150</b></div><div class="tier">Creature <b>$200</b></div><div class="tier">Full scene <b>$350</b></div></div>
+          <div class="meta"><div class="mi">⏱ 2–3w</div><div class="mdot"></div><div class="mi">✦ 5.0</div><div class="mdot"></div><div class="mi">43 completed</div></div>
+          <div class="cta cta-grad">Request commission</div>
+        </div>
+      </div>
+
+      <div class="card" style="border-bottom:none;">
+        <div class="art bg-3d">
+          <div class="art-overlay"></div>
+          <div class="ident">
+            <div class="av" style="width:26px;height:26px;"><div class="av-i" style="background:#0A1828;"></div></div>
+            <div class="names"><div class="aname">Hana Mori</div><div class="astyle">3D · Character modelling · Rigging</div></div>
+            <div class="badge open">Open</div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="price-row"><div class="price">from $300</div><div class="price-note">· 3D file</div><div class="slot-note slot-green">1 slot left</div></div>
+          <div class="tiers"><div class="tier">Character model <b>$300</b></div><div class="tier">+ Rigged <b>$500</b></div></div>
+          <div class="meta"><div class="mi">⏱ 3–4w</div><div class="mdot"></div><div class="mi">✦ 4.9</div><div class="mdot"></div><div class="mi">17 completed</div></div>
+          <div class="cta cta-grad">Request commission</div>
+        </div>
+      </div>
+
+      <div class="bnav"><div class="bi"></div><div class="bi"></div><div class="bplus">+</div><div class="bi-on"></div><div class="bi"></div></div>
+    </div>
+    <div class="lbl">Concept & 3D</div>
+  </div>
+
+  <!-- Phone 3: Traditional + Pixel -->
+  <div class="col">
+    <div class="phone">
+      <div class="nav"><span class="nav-title">Commissions</span></div>
+      <div class="chips"><div class="chip chip-on">All</div><div class="chip">Traditional</div><div class="chip">Pixel</div></div>
+
+      <div class="card">
+        <div class="art bg-trad">
+          <div class="art-overlay"></div>
+          <div class="ident">
+            <div class="av" style="width:26px;height:26px;"><div class="av-i" style="background:#201810;"></div></div>
+            <div class="names"><div class="aname">Suki Arai</div><div class="astyle">Watercolour · Traditional ink · Portraits</div></div>
+            <div class="badge open">Open</div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="price-row"><div class="price">from $45</div><div class="price-note">· physical + scan</div><div class="slot-note slot-green">5 slots</div></div>
+          <div class="tiers"><div class="tier">Postcard <b>$45</b></div><div class="tier">A5 <b>$90</b></div><div class="tier">A4 <b>$160</b></div></div>
+          <div class="meta"><div class="mi">⏱ 2–3w + ship</div><div class="mdot"></div><div class="mi">✦ 5.0</div><div class="mdot"></div><div class="mi">Ship worldwide</div></div>
+          <div class="cta cta-grad">Request commission</div>
+        </div>
+      </div>
+
+      <div class="card" style="border-bottom:none;">
+        <div class="art bg-pixel">
+          <div class="art-overlay"></div>
+          <div class="ident">
+            <div class="av" style="width:26px;height:26px;"><div class="av-i" style="background:#0A1808;"></div></div>
+            <div class="names"><div class="aname">Ravi Osei</div><div class="astyle">Pixel art · Game assets · Icons</div></div>
+            <div class="badge closed">Closed</div>
+          </div>
+        </div>
+        <div class="body">
+          <div class="price-row"><div class="price">from $25</div><div class="price-note">· PNG + source</div><div class="slot-note slot-red">Reopens Jul 10</div></div>
+          <div class="tiers"><div class="tier">Icon <b>$25</b></div><div class="tier">Sprite <b>$60</b></div><div class="tier">Tileset <b>$120</b></div></div>
+          <div class="meta"><div class="mi">⏱ 3–7d</div><div class="mdot"></div><div class="mi">✦ 4.7</div><div class="mdot"></div><div class="mi">210 completed</div></div>
+          <div class="cta cta-dim">Commissions closed</div>
+        </div>
+      </div>
+
+      <div class="bnav"><div class="bi"></div><div class="bi"></div><div class="bplus">+</div><div class="bi-on"></div><div class="bi"></div></div>
+    </div>
+    <div class="lbl">Traditional & Pixel</div>
+  </div>
+
+</div>
+
+<p class="sub" style="margin-top:4px;">Same card, different artist types — digital · concept · 3D · traditional · pixel. Consistent but each feels like their own studio.</p>

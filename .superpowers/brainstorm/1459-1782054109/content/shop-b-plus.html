@@ -1,0 +1,301 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 16px; font-family: Inter, sans-serif; }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; }
+.sub { font-size: 11px; color: #6B5F88; text-align: center; }
+.row { display: flex; gap: 20px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.lbl { font-size: 10px; font-weight: 600; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
+
+.phone { width: 234px; background: var(--bg); border-radius: 28px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.7); }
+
+/* Nav */
+.nav { background: var(--nav); padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.nav-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.cart-btn { font-size: 8px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; display: flex; align-items: center; gap: 3px; }
+.cart-dot { background: white; color: #784BA0; border-radius: 99px; width: 14px; height: 14px; display: flex; align-items: center; justify-content: center; font-size: 7px; font-weight: 700; }
+
+/* Chips */
+.chips { display: flex; gap: 5px; padding: 9px 12px; overflow: hidden; }
+.chip { font-size: 7.5px; font-weight: 500; padding: 3px 9px; border-radius: 99px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+.chip-on { background: linear-gradient(var(--bg),var(--bg)) padding-box, linear-gradient(90deg,#FF3CAC,#2B86C5) border-box; border: 1px solid transparent; color: var(--text); }
+
+/* Artist avatar */
+.av { border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 2px; flex-shrink: 0; }
+.av-i { width: 100%; height: 100%; border-radius: 50%; background: #2A2040; }
+
+/* Bottom nav */
+.bnav { background: var(--nav); padding: 10px 14px 14px; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid var(--border); }
+.bi { width: 20px; height: 20px; border-radius: 4px; background: var(--border); }
+.bi-on { width: 20px; height: 20px; border-radius: 4px; background: linear-gradient(135deg,#FF3CAC,#2B86C5); }
+.bplus { width: 30px; height: 30px; border-radius: 8px; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); display:flex;align-items:center;justify-content:center;color:white;font-size:18px;font-weight:300;line-height:1; }
+
+/* ── VERSION 1: Hero drop + artist sections ── */
+.hero { position: relative; height: 100px; overflow: hidden; }
+.hero-img { position: absolute; inset: 0; background: linear-gradient(135deg,#2A1535,#1A1535,#1A2840); }
+.hero-overlay { position: absolute; inset: 0; background: linear-gradient(transparent 20%, rgba(8,6,15,0.85)); display: flex; flex-direction: column; justify-content: flex-end; padding: 10px 12px; }
+.hero-tag { font-size: 7px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #FF3CAC; margin-bottom: 3px; }
+.hero-title { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: white; line-height: 1.2; }
+.hero-sub { font-size: 7.5px; color: rgba(240,235,248,0.55); margin-top: 2px; }
+.hero-price { position: absolute; top: 10px; right: 12px; font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: white; }
+
+.divider { height: 1px; background: var(--border); margin: 0 12px; }
+
+/* Artist section */
+.section { padding: 11px 12px 10px; border-bottom: 1px solid var(--border); }
+.artist-hdr { display: flex; align-items: center; gap: 7px; margin-bottom: 9px; }
+.artist-name { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: var(--text); flex: 1; }
+.visit { font-size: 7px; color: var(--muted); }
+
+.items { display: flex; gap: 7px; overflow: hidden; }
+.item { flex-shrink: 0; width: 78px; }
+.item-img { width: 78px; height: 78px; border-radius: 6px; position: relative; overflow: hidden; }
+.item-img-1 { background: linear-gradient(135deg,#241830,#381848); }
+.item-img-2 { background: linear-gradient(135deg,#1E2838,#2A3850); }
+.item-img-3 { background: linear-gradient(135deg,#2A1818,#381828); }
+.item-img-4 { background: linear-gradient(135deg,#202020,#302040); }
+.item-img-5 { background: linear-gradient(135deg,#182018,#283028); }
+.item-img-6 { background: linear-gradient(135deg,#2A2018,#3A3028); }
+.badge { position: absolute; top: 4px; left: 4px; font-size: 6px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 5px; border-radius: 3px; }
+.badge-new { background: rgba(255,60,172,0.9); color: white; }
+.badge-orig { background: rgba(43,134,197,0.9); color: white; }
+.item-name { font-size: 8px; color: var(--text); margin-top: 5px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.item-price { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: var(--text); margin-top: 1px; }
+.item-type { font-size: 6.5px; color: var(--muted); }
+
+/* ── VERSION 2: Banner per artist ── */
+.banner-section { position: relative; margin-bottom: 0; border-bottom: 1px solid var(--border); }
+.banner { width: 100%; height: 45px; }
+.b1 { background: linear-gradient(100deg,#241830 0%,#3A2050 60%,#1E2838 100%); }
+.b2 { background: linear-gradient(100deg,#1A2030 0%,#2A3050 60%,#241830 100%); }
+.banner-artist { padding: 0 12px 9px; display: flex; align-items: center; gap: 7px; margin-top: -14px; position: relative; z-index: 2; }
+.banner-name { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: var(--text); flex: 1; }
+.banner-items { display: flex; gap: 7px; overflow: hidden; padding: 0 12px 10px; }
+.bi-item { flex-shrink: 0; width: 78px; }
+.bi-img { width: 78px; height: 72px; border-radius: 6px; position: relative; overflow: hidden; }
+
+/* ── VERSION 3: Tabs per artist ── */
+.tab-nav { display: flex; gap: 0; border-bottom: 1px solid var(--border); overflow: hidden; }
+.tab { font-size: 8px; font-weight: 500; padding: 7px 12px; color: var(--muted); white-space: nowrap; flex-shrink: 0; position: relative; }
+.tab-on { color: var(--text); }
+.tab-on::after { content:''; position:absolute; bottom:0; left:12px; right:12px; height:2px; background:linear-gradient(90deg,#FF3CAC,#2B86C5); border-radius:2px 2px 0 0; }
+.tab-section { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.tab-artist-row { display: flex; align-items: center; gap: 8px; margin-bottom: 9px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
+.tab-bio { font-size: 7.5px; color: var(--muted); flex: 1; line-height: 1.4; }
+.tab-follow { font-size: 7px; font-weight: 600; padding: 3px 8px; border-radius: 5px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; flex-shrink: 0; }
+</style>
+
+<h2>B — enriched</h2>
+<p class="sub">Three ways to make "by artist" feel richer</p>
+
+<div class="row">
+
+  <!-- V1: Hero drop + sections -->
+  <div class="col">
+    <div class="phone">
+      <div class="nav"><span class="nav-title">Shop</span><div class="cart-btn">Cart <div class="cart-dot">2</div></div></div>
+      <div class="chips">
+        <div class="chip chip-on">All</div><div class="chip">Digital</div><div class="chip">Prints</div><div class="chip">Originals</div>
+      </div>
+      <!-- Hero drop -->
+      <div class="hero">
+        <div class="hero-img"></div>
+        <div class="hero-overlay">
+          <div class="hero-tag">✦ New Drop</div>
+          <div class="hero-title">Moonlit Forest<br>— Print Edition</div>
+          <div class="hero-sub">Elena Vasquez · Limited to 50</div>
+        </div>
+        <div class="hero-price">$45</div>
+      </div>
+      <!-- Artist 1 -->
+      <div class="section">
+        <div class="artist-hdr">
+          <div class="av" style="width:26px;height:26px;"><div class="av-i"></div></div>
+          <div class="artist-name">Elena Vasquez</div>
+          <div class="visit">Shop →</div>
+        </div>
+        <div class="items">
+          <div class="item">
+            <div class="item-img item-img-1"><div class="badge badge-new">New</div></div>
+            <div class="item-name">Spirit Bloom</div>
+            <div class="item-price">$60</div>
+            <div class="item-type">Print</div>
+          </div>
+          <div class="item">
+            <div class="item-img item-img-2"></div>
+            <div class="item-name">Dream Seq.</div>
+            <div class="item-price">$22</div>
+            <div class="item-type">Digital</div>
+          </div>
+          <div class="item">
+            <div class="item-img item-img-4"></div>
+            <div class="item-name">Ember Study</div>
+            <div class="item-price">$18</div>
+            <div class="item-type">Digital</div>
+          </div>
+        </div>
+      </div>
+      <!-- Artist 2 -->
+      <div class="section" style="border-bottom:none;">
+        <div class="artist-hdr">
+          <div class="av" style="width:26px;height:26px;"><div class="av-i" style="background:#301828;"></div></div>
+          <div class="artist-name">Marco Silva</div>
+          <div class="visit">Shop →</div>
+        </div>
+        <div class="items">
+          <div class="item">
+            <div class="item-img item-img-3"><div class="badge badge-orig">Original</div></div>
+            <div class="item-name">Warrior Study</div>
+            <div class="item-price">$250</div>
+            <div class="item-type">One of a kind</div>
+          </div>
+          <div class="item">
+            <div class="item-img item-img-6"></div>
+            <div class="item-name">Golden Hour</div>
+            <div class="item-price">$120</div>
+            <div class="item-type">Print</div>
+          </div>
+        </div>
+      </div>
+      <div class="bnav"><div class="bi"></div><div class="bi"></div><div class="bplus">+</div><div class="bi-on"></div><div class="bi"></div></div>
+    </div>
+    <div class="lbl">1 — Hero Drop</div>
+  </div>
+
+  <!-- V2: Banner per artist -->
+  <div class="col">
+    <div class="phone">
+      <div class="nav"><span class="nav-title">Shop</span><div class="cart-btn">Cart <div class="cart-dot">2</div></div></div>
+      <div class="chips">
+        <div class="chip chip-on">All</div><div class="chip">Digital</div><div class="chip">Prints</div><div class="chip">Originals</div>
+      </div>
+      <!-- Artist 1 with banner -->
+      <div class="banner-section">
+        <div class="banner b1"></div>
+        <div class="banner-artist">
+          <div class="av" style="width:30px;height:30px;border:2px solid var(--bg);"><div class="av-i"></div></div>
+          <div class="banner-name">Elena Vasquez</div>
+          <div class="visit">Shop →</div>
+        </div>
+        <div class="banner-items">
+          <div class="bi-item">
+            <div class="bi-img item-img-1"><div class="badge badge-new">New</div></div>
+            <div class="item-name">Spirit Bloom</div>
+            <div class="item-price">$60</div>
+            <div class="item-type">Print</div>
+          </div>
+          <div class="bi-item">
+            <div class="bi-img item-img-2"></div>
+            <div class="item-name">Dream Seq.</div>
+            <div class="item-price">$22</div>
+            <div class="item-type">Digital</div>
+          </div>
+          <div class="bi-item">
+            <div class="bi-img item-img-4"></div>
+            <div class="item-name">Ember Study</div>
+            <div class="item-price">$18</div>
+            <div class="item-type">Digital</div>
+          </div>
+        </div>
+      </div>
+      <!-- Artist 2 with banner -->
+      <div class="banner-section" style="border-bottom:none;">
+        <div class="banner b2"></div>
+        <div class="banner-artist">
+          <div class="av" style="width:30px;height:30px;border:2px solid var(--bg);"><div class="av-i" style="background:#301828;"></div></div>
+          <div class="banner-name">Marco Silva</div>
+          <div class="visit">Shop →</div>
+        </div>
+        <div class="banner-items">
+          <div class="bi-item">
+            <div class="bi-img item-img-3"><div class="badge badge-orig">Original</div></div>
+            <div class="item-name">Warrior Study</div>
+            <div class="item-price">$250</div>
+            <div class="item-type">One of a kind</div>
+          </div>
+          <div class="bi-item">
+            <div class="bi-img item-img-6"></div>
+            <div class="item-name">Golden Hour</div>
+            <div class="item-price">$120</div>
+            <div class="item-type">Print</div>
+          </div>
+          <div class="bi-item">
+            <div class="bi-img item-img-5"></div>
+            <div class="item-name">Night Bloom</div>
+            <div class="item-price">$35</div>
+            <div class="item-type">Print</div>
+          </div>
+        </div>
+      </div>
+      <div class="bnav"><div class="bi"></div><div class="bi"></div><div class="bplus">+</div><div class="bi-on"></div><div class="bi"></div></div>
+    </div>
+    <div class="lbl">2 — Artist Banner</div>
+  </div>
+
+  <!-- V3: Artist tabs + bio -->
+  <div class="col">
+    <div class="phone">
+      <div class="nav"><span class="nav-title">Shop</span><div class="cart-btn">Cart <div class="cart-dot">2</div></div></div>
+      <div class="chips">
+        <div class="chip chip-on">All</div><div class="chip">Digital</div><div class="chip">Prints</div><div class="chip">Originals</div>
+      </div>
+      <!-- Artist tab switcher -->
+      <div class="tab-nav">
+        <div class="tab tab-on">Elena</div>
+        <div class="tab">Marco</div>
+        <div class="tab">Priya</div>
+        <div class="tab">Suki</div>
+      </div>
+      <!-- Active artist -->
+      <div class="tab-section">
+        <div class="tab-artist-row">
+          <div class="av" style="width:36px;height:36px;"><div class="av-i"></div></div>
+          <div class="tab-bio">Fantasy & nature illustrator. Open for commissions.</div>
+          <div class="tab-follow">Follow</div>
+        </div>
+        <div class="items">
+          <div class="item">
+            <div class="item-img item-img-1"><div class="badge badge-new">New</div></div>
+            <div class="item-name">Spirit Bloom</div>
+            <div class="item-price">$60</div>
+            <div class="item-type">Print</div>
+          </div>
+          <div class="item">
+            <div class="item-img item-img-2"></div>
+            <div class="item-name">Moonlit Forest</div>
+            <div class="item-price">$45</div>
+            <div class="item-type">Print</div>
+          </div>
+          <div class="item">
+            <div class="item-img item-img-4"></div>
+            <div class="item-name">Dream Seq.</div>
+            <div class="item-price">$22</div>
+            <div class="item-type">Digital</div>
+          </div>
+        </div>
+      </div>
+      <!-- Second row -->
+      <div class="items" style="padding: 0 12px 10px; overflow: hidden; gap: 7px; display: flex; margin-top: 7px;">
+        <div class="item">
+          <div class="item-img item-img-5"></div>
+          <div class="item-name">Ember Study</div>
+          <div class="item-price">$18</div>
+          <div class="item-type">Digital</div>
+        </div>
+        <div class="item">
+          <div class="item-img item-img-6"></div>
+          <div class="item-name">Night Bloom</div>
+          <div class="item-price">$35</div>
+          <div class="item-type">Print</div>
+        </div>
+      </div>
+      <div class="bnav"><div class="bi"></div><div class="bi"></div><div class="bplus">+</div><div class="bi-on"></div><div class="bi"></div></div>
+    </div>
+    <div class="lbl">3 — Artist Tabs</div>
+  </div>
+
+</div>
+
+<p class="sub" style="margin-top:4px;">1 = spotlight drop at top &nbsp;·&nbsp; 2 = each artist gets a color banner &nbsp;·&nbsp; 3 = tab per artist with bio</p>

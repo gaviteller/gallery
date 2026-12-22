@@ -1,0 +1,114 @@
+<h2>What happens when you tap "See more →"?</h2>
+<p class="subtitle">On the /search idle screen, after the Rising Stars or Spotlight scrollable row</p>
+
+<div class="cards">
+
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:14px;background:#0d0d1a;">
+      <div style="background:#111128;border-radius:8px;font-family:system-ui;color:white;overflow:hidden;">
+        <!-- Same /search page, now filtered -->
+        <div style="padding:10px 12px;border-bottom:1px solid #ffffff10;display:flex;align-items:center;gap:8px;">
+          <div style="flex:1;background:#1e1e3a;border-radius:8px;height:32px;display:flex;align-items:center;padding:0 10px;">
+            <span style="font-size:10px;color:rgba(255,255,255,0.3);">🔍 Search...</span>
+          </div>
+        </div>
+        <!-- Filter chip active -->
+        <div style="padding:8px 12px;display:flex;gap:6px;">
+          <div style="background:#B044F8;border-radius:20px;padding:3px 10px;font-size:9px;color:white;font-weight:600;">⬆ Rising Stars ✕</div>
+          <div style="background:#1e1e3a;border-radius:20px;padding:3px 10px;font-size:9px;color:rgba(255,255,255,0.4);">Spotlight</div>
+        </div>
+        <!-- Artist rows -->
+        <div style="padding:4px 12px;">
+          <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #ffffff08;">
+            <div style="width:36px;height:36px;background:linear-gradient(135deg,#FF1CF7,#B044F8);border-radius:8px;flex-shrink:0;"></div>
+            <div>
+              <div style="font-size:10px;font-weight:600;color:white;">@nova_ink</div>
+              <div style="font-size:8px;color:rgba(255,255,255,0.4);">Digital · 847 followers</div>
+            </div>
+            <div style="margin-left:auto;font-size:8px;background:rgba(176,68,248,0.15);color:#B044F8;padding:2px 6px;border-radius:4px;">⬆ Rising</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #ffffff08;">
+            <div style="width:36px;height:36px;background:linear-gradient(135deg,#00B4EE,#0066cc);border-radius:8px;flex-shrink:0;"></div>
+            <div>
+              <div style="font-size:10px;font-weight:600;color:white;">@akira_draw</div>
+              <div style="font-size:8px;color:rgba(255,255,255,0.4);">Illustration · 1.2k followers</div>
+            </div>
+            <div style="margin-left:auto;font-size:8px;background:rgba(176,68,248,0.15);color:#B044F8;padding:2px 6px;border-radius:4px;">⬆ Rising</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:6px 0;">
+            <div style="width:36px;height:36px;background:linear-gradient(135deg,#f59e0b,#b45309);border-radius:8px;flex-shrink:0;"></div>
+            <div>
+              <div style="font-size:10px;font-weight:600;color:white;">@paintlux</div>
+              <div style="font-size:8px;color:rgba(255,255,255,0.4);">Watercolor · 603 followers</div>
+            </div>
+            <div style="margin-left:auto;font-size:8px;background:rgba(176,68,248,0.15);color:#B044F8;padding:2px 6px;border-radius:4px;">⬆ Rising</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Filter chips on the same /search page</h3>
+      <p>Tapping "See more" activates a filter chip at the top of /search. The artist list below shows only Rising Stars (or Spotlight). Tap the chip to clear it. URL becomes /search?filter=rising-stars.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:14px;background:#0d0d1a;">
+      <div style="background:#111128;border-radius:8px;font-family:system-ui;color:white;overflow:hidden;">
+        <!-- Dedicated page -->
+        <div style="padding:10px 12px;border-bottom:1px solid #ffffff10;display:flex;align-items:center;gap:8px;">
+          <div style="font-size:9px;color:rgba(255,255,255,0.4);">← Back</div>
+          <div style="font-size:11px;font-weight:700;color:white;margin-left:4px;">⬆ Rising Stars</div>
+        </div>
+        <!-- Grid of artist cards -->
+        <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;padding:10px 12px;">
+          <div style="background:linear-gradient(135deg,#FF1CF7,#B044F8);border-radius:8px;aspect-ratio:0.75;"></div>
+          <div style="background:linear-gradient(135deg,#00B4EE,#0066cc);border-radius:8px;aspect-ratio:0.75;"></div>
+          <div style="background:linear-gradient(135deg,#f59e0b,#b45309);border-radius:8px;aspect-ratio:0.75;"></div>
+          <div style="background:#1e1e3a;border-radius:8px;aspect-ratio:0.75;"></div>
+          <div style="background:#1a1a30;border-radius:8px;aspect-ratio:0.75;"></div>
+          <div style="background:#16162a;border-radius:8px;aspect-ratio:0.75;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Dedicated page (/discover/rising-stars)</h3>
+      <p>Tapping "See more" navigates to a separate page dedicated to Rising Stars (or Spotlight). Shows a full grid of matching artists. Back button returns to /search.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:14px;background:#0d0d1a;">
+      <div style="background:#111128;border-radius:8px;font-family:system-ui;color:white;overflow:hidden;">
+        <!-- Tab view on /search -->
+        <div style="padding:10px 12px;border-bottom:1px solid #ffffff10;display:flex;align-items:center;gap:8px;">
+          <div style="flex:1;background:#1e1e3a;border-radius:8px;height:32px;display:flex;align-items:center;padding:0 10px;">
+            <span style="font-size:10px;color:rgba(255,255,255,0.3);">🔍 Search...</span>
+          </div>
+        </div>
+        <!-- Tabs -->
+        <div style="display:flex;border-bottom:1px solid #ffffff10;">
+          <div style="flex:1;text-align:center;padding:8px 4px;font-size:9px;color:rgba(255,255,255,0.4);">Discover</div>
+          <div style="flex:1;text-align:center;padding:8px 4px;font-size:9px;color:#B044F8;border-bottom:2px solid #B044F8;font-weight:700;">Rising Stars</div>
+          <div style="flex:1;text-align:center;padding:8px 4px;font-size:9px;color:rgba(255,255,255,0.4);">Spotlight</div>
+        </div>
+        <!-- Artist list in tab -->
+        <div style="padding:6px 12px;">
+          <div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid #ffffff08;">
+            <div style="width:36px;height:36px;background:linear-gradient(135deg,#FF1CF7,#B044F8);border-radius:8px;flex-shrink:0;"></div>
+            <div><div style="font-size:10px;font-weight:600;color:white;">@nova_ink</div><div style="font-size:8px;color:rgba(255,255,255,0.4);">847 followers · joined 3 weeks ago</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:8px;padding:6px 0;">
+            <div style="width:36px;height:36px;background:linear-gradient(135deg,#00B4EE,#0066cc);border-radius:8px;flex-shrink:0;"></div>
+            <div><div style="font-size:10px;font-weight:600;color:white;">@akira_draw</div><div style="font-size:8px;color:rgba(255,255,255,0.4);">1.2k followers · joined 5 weeks ago</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C — Tabs on /search (Discover / Rising Stars / Spotlight)</h3>
+      <p>The /search page gets three tabs. "Discover" is the idle overview. "Rising Stars" and "Spotlight" are full lists. Tapping "See more" just switches to that tab.</p>
+    </div>
+  </div>
+
+</div>

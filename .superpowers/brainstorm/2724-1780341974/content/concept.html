@@ -1,0 +1,118 @@
+<h2>Rising Stars / Artist Spotlight — what is it?</h2>
+<p class="subtitle">Three ways to think about this feature. Pick the one that feels right.</p>
+
+<div class="cards">
+
+  <div class="card" data-choice="a" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:16px;background:#0d0d1a;">
+      <!-- Mockup: feed with spotlight banner -->
+      <div style="background:#111128;border-radius:8px;overflow:hidden;font-family:system-ui;color:white;">
+        <!-- Stories row -->
+        <div style="display:flex;gap:8px;padding:8px 10px;border-bottom:1px solid #ffffff10;">
+          <div style="width:48px;height:60px;background:linear-gradient(135deg,#FF1CF7,#B044F8,#00B4EE);border-radius:8px;flex-shrink:0;"></div>
+          <div style="width:48px;height:60px;background:#1e1e3a;border-radius:8px;flex-shrink:0;"></div>
+          <div style="width:48px;height:60px;background:#1e1e3a;border-radius:8px;flex-shrink:0;"></div>
+        </div>
+        <!-- Spotlight banner -->
+        <div style="margin:10px;border-radius:10px;overflow:hidden;position:relative;height:90px;background:linear-gradient(135deg,#1a0a2e,#0d1a3a);">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;gap:10px;padding:10px 14px;">
+            <div style="width:54px;height:54px;border-radius:10px;background:linear-gradient(135deg,#FF1CF7,#B044F8);flex-shrink:0;"></div>
+            <div>
+              <div style="font-size:9px;color:#B044F8;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:3px;">✦ Artist Spotlight</div>
+              <div style="font-size:13px;font-weight:600;color:white;">@luminara_arts</div>
+              <div style="font-size:10px;color:rgba(255,255,255,0.5);">Fantasy · Digital painting</div>
+            </div>
+            <div style="margin-left:auto;font-size:10px;color:#B044F8;font-weight:600;">View →</div>
+          </div>
+        </div>
+        <!-- Feed posts -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:0 10px 10px;">
+          <div style="aspect-ratio:1;background:#1e1e3a;border-radius:6px;"></div>
+          <div style="aspect-ratio:1;background:#1a1a30;border-radius:6px;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>A — Banner card in the feed</h3>
+      <p>A single featured artist shown as a card between the stories strip and the post feed. Rotates on a schedule (daily or weekly). One artist at a time.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="b" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:16px;background:#0d0d1a;">
+      <!-- Mockup: Rising Stars horizontal strip -->
+      <div style="background:#111128;border-radius:8px;overflow:hidden;font-family:system-ui;color:white;">
+        <!-- Stories row -->
+        <div style="display:flex;gap:8px;padding:8px 10px;border-bottom:1px solid #ffffff10;">
+          <div style="width:48px;height:60px;background:linear-gradient(135deg,#FF1CF7,#B044F8,#00B4EE);border-radius:8px;flex-shrink:0;"></div>
+          <div style="width:48px;height:60px;background:#1e1e3a;border-radius:8px;flex-shrink:0;"></div>
+        </div>
+        <!-- Rising Stars strip -->
+        <div style="padding:8px 10px 4px;">
+          <div style="font-size:9px;color:rgba(255,200,0,0.9);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;">⬆ Rising Stars</div>
+          <div style="display:flex;gap:8px;overflow:hidden;">
+            <div style="flex-shrink:0;text-align:center;">
+              <div style="width:52px;height:64px;background:linear-gradient(135deg,#FF1CF7,#B044F8);border-radius:8px;margin-bottom:3px;"></div>
+              <div style="font-size:8px;color:rgba(255,255,255,0.6);">@nova_ink</div>
+            </div>
+            <div style="flex-shrink:0;text-align:center;">
+              <div style="width:52px;height:64px;background:linear-gradient(135deg,#00B4EE,#0066cc);border-radius:8px;margin-bottom:3px;"></div>
+              <div style="font-size:8px;color:rgba(255,255,255,0.6);">@akira_draw</div>
+            </div>
+            <div style="flex-shrink:0;text-align:center;">
+              <div style="width:52px;height:64px;background:linear-gradient(135deg,#f59e0b,#b45309);border-radius:8px;margin-bottom:3px;"></div>
+              <div style="font-size:8px;color:rgba(255,255,255,0.6);">@paintlux</div>
+            </div>
+          </div>
+        </div>
+        <!-- Feed posts -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:2px;padding:8px 10px 10px;">
+          <div style="aspect-ratio:1;background:#1e1e3a;border-radius:6px;"></div>
+          <div style="aspect-ratio:1;background:#1a1a30;border-radius:6px;"></div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>B — Horizontal strip of multiple artists</h3>
+      <p>A scrollable row of 5–10 "Rising Stars" below the stories strip — similar vibe to the stories row but for discovery. Algorithmically picked: new accounts with recent post activity.</p>
+    </div>
+  </div>
+
+  <div class="card" data-choice="c" onclick="toggleSelect(this)">
+    <div class="card-image" style="padding:16px;background:#0d0d1a;">
+      <!-- Mockup: both — strip + banner -->
+      <div style="background:#111128;border-radius:8px;overflow:hidden;font-family:system-ui;color:white;">
+        <!-- Stories row -->
+        <div style="display:flex;gap:8px;padding:8px 10px;border-bottom:1px solid #ffffff10;">
+          <div style="width:48px;height:60px;background:linear-gradient(135deg,#FF1CF7,#B044F8,#00B4EE);border-radius:8px;flex-shrink:0;"></div>
+          <div style="width:48px;height:60px;background:#1e1e3a;border-radius:8px;flex-shrink:0;"></div>
+        </div>
+        <!-- Rising Stars strip -->
+        <div style="padding:6px 10px 2px;">
+          <div style="font-size:8px;color:rgba(255,200,0,0.9);font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;">⬆ Rising Stars</div>
+          <div style="display:flex;gap:6px;">
+            <div style="width:44px;height:56px;background:linear-gradient(135deg,#FF1CF7,#B044F8);border-radius:7px;flex-shrink:0;"></div>
+            <div style="width:44px;height:56px;background:linear-gradient(135deg,#00B4EE,#0066cc);border-radius:7px;flex-shrink:0;"></div>
+            <div style="width:44px;height:56px;background:linear-gradient(135deg,#f59e0b,#b45309);border-radius:7px;flex-shrink:0;"></div>
+          </div>
+        </div>
+        <!-- Spotlight banner -->
+        <div style="margin:6px 10px;border-radius:8px;overflow:hidden;position:relative;height:70px;background:linear-gradient(135deg,#1a0a2e,#0d1a3a);">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;gap:10px;padding:8px 12px;">
+            <div style="width:44px;height:44px;border-radius:8px;background:linear-gradient(135deg,#FF1CF7,#B044F8);flex-shrink:0;"></div>
+            <div>
+              <div style="font-size:8px;color:#B044F8;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;">✦ Spotlight</div>
+              <div style="font-size:11px;font-weight:600;color:white;">@luminara_arts</div>
+            </div>
+            <div style="margin-left:auto;font-size:9px;color:#B044F8;">View →</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="card-body">
+      <h3>C — Both: Rising Stars strip + Spotlight banner</h3>
+      <p>Two separate sections. "Rising Stars" = algorithmic strip of new artists (like B). "Artist Spotlight" = a single hand-picked artist banner below it (like A). Admin curates the spotlight.</p>
+    </div>
+  </div>
+
+</div>

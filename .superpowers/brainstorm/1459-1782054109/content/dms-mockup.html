@@ -1,0 +1,285 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 16px; font-family: Inter, sans-serif; }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; }
+.sub { font-size: 11px; color: #6B5F88; text-align: center; max-width: 600px; }
+.row { display: flex; gap: 14px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.lbl { font-size: 9px; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+.arrow { font-size: 18px; color: var(--border); align-self: center; margin-top: -20px; }
+
+.phone { width: 220px; background: var(--bg); border-radius: 26px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 16px 50px rgba(0,0,0,0.8); }
+
+/* Nav */
+.nav { background: var(--nav); padding: 10px 13px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.nav-title { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; color: var(--text); }
+.nav-title-grad { background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.back { font-size: 9px; color: var(--muted); }
+.nav-icon { width: 18px; height: 18px; border-radius: 4px; background: var(--border); }
+
+/* Avatar */
+.av { border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 2px; flex-shrink: 0; }
+.av-i { width: 100%; height: 100%; border-radius: 50%; }
+
+/* ── SCREEN 1: Inbox list ── */
+.convo { display: flex; align-items: center; gap: 9px; padding: 10px 13px; border-bottom: 1px solid var(--border); }
+.convo:last-child { border-bottom: none; }
+.convo-body { flex: 1; min-width: 0; }
+.convo-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 2px; }
+.convo-name { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: var(--text); }
+.convo-time { font-size: 7px; color: var(--muted); }
+.convo-preview { font-size: 7.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.convo-preview-bold { color: var(--text); font-weight: 500; }
+.unread-dot { width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#2B86C5); flex-shrink: 0; }
+
+/* Commission thread tag */
+.thread-tag { display: inline-flex; align-items: center; gap: 3px; font-size: 6.5px; font-weight: 600; padding: 1px 5px; border-radius: 3px; background: rgba(120,75,160,0.2); color: #B090D8; border: 1px solid rgba(120,75,160,0.3); margin-bottom: 2px; }
+
+/* ── SCREEN 2: Chat thread ── */
+.chat-header { background: var(--nav); padding: 9px 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); }
+.chat-name { font-family: 'Playfair Display', serif; font-size: 12px; font-weight: 700; color: var(--text); flex: 1; }
+.chat-status { font-size: 7px; color: #48C878; }
+.chat-dots { display: flex; flex-direction: column; gap: 2px; }
+.chat-dot { width: 2.5px; height: 2.5px; border-radius: 50%; background: var(--muted); }
+
+/* Commission status card inside chat */
+.comm-card { margin: 8px 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.comm-card-top { padding: 8px 10px 6px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+.comm-card-label { font-size: 7px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.comm-card-status { font-size: 7px; font-weight: 700; padding: 2px 6px; border-radius: 3px; background: rgba(255,180,60,0.1); color: #FFB43C; border: 1px solid rgba(255,180,60,0.22); }
+.comm-card-status-active { background: rgba(72,200,120,0.1); color: #48C878; border: 1px solid rgba(72,200,120,0.22); }
+.comm-card-body { padding: 7px 10px 8px; }
+.comm-card-title { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.comm-card-row { display: flex; justify-content: space-between; }
+.comm-card-key { font-size: 7px; color: var(--muted); }
+.comm-card-val { font-size: 7px; color: var(--text); font-weight: 500; }
+
+/* Messages */
+.messages { padding: 8px 12px; display: flex; flex-direction: column; gap: 6px; }
+.msg { max-width: 75%; }
+.msg-them { align-self: flex-start; }
+.msg-me { align-self: flex-end; }
+.msg-bubble { padding: 7px 9px; border-radius: 10px; font-size: 8px; line-height: 1.45; }
+.msg-them .msg-bubble { background: var(--surface); color: var(--text); border-bottom-left-radius: 3px; }
+.msg-me .msg-bubble { background: linear-gradient(135deg,#3A1848,#2A2858); color: var(--text); border-bottom-right-radius: 3px; }
+.msg-time { font-size: 6.5px; color: var(--muted); margin-top: 2px; }
+.msg-them .msg-time { text-align: left; padding-left: 2px; }
+.msg-me .msg-time { text-align: right; padding-right: 2px; }
+
+/* Image attachment bubble */
+.img-attach { width: 90px; height: 70px; border-radius: 7px; margin-bottom: 4px; }
+.ia1 { background: linear-gradient(135deg,#2A1838,#1E2038); }
+.ia2 { background: linear-gradient(135deg,#1E2838,#2A3850); }
+
+/* Delivery attachment */
+.delivery { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; margin: 0 12px 6px; }
+.delivery-label { font-size: 6.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #FF3CAC; margin-bottom: 4px; }
+.delivery-img { width: 100%; height: 70px; border-radius: 5px; background: linear-gradient(135deg,#2A1838,#3A2050); margin-bottom: 5px; }
+.delivery-title { font-family: 'Playfair Display', serif; font-size: 10px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+.delivery-btns { display: flex; gap: 5px; }
+.delivery-btn { flex: 1; padding: 5px 0; border-radius: 5px; font-size: 7.5px; font-weight: 600; text-align: center; }
+.dbtn-accept { background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; }
+.dbtn-rev { background: var(--bg); color: var(--muted); border: 1px solid var(--border); }
+
+/* Input bar */
+.input-bar { display: flex; align-items: center; gap: 6px; padding: 7px 12px 12px; border-top: 1px solid var(--border); background: var(--nav); }
+.input-field { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 6px 10px; font-size: 8px; color: var(--muted); }
+.input-attach { width: 24px; height: 24px; border-radius: 50%; background: var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--muted); }
+.input-send { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#2B86C5); flex-shrink: 0; }
+
+/* bnav */
+.bnav { background: var(--nav); padding: 9px 13px 13px; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid var(--border); }
+.bi { width: 18px; height: 18px; border-radius: 4px; background: var(--border); }
+.bi-on { width: 18px; height: 18px; border-radius: 4px; background: linear-gradient(135deg,#FF3CAC,#2B86C5); }
+.bplus { width: 28px; height: 28px; border-radius: 7px; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); display:flex;align-items:center;justify-content:center;color:white;font-size:16px;font-weight:300;line-height:1; }
+</style>
+
+<h2>DMs</h2>
+<p class="sub">Inbox list → commission thread → delivery</p>
+
+<div class="row">
+
+  <!-- Screen 1: Inbox -->
+  <div class="col">
+    <div class="phone">
+      <div class="nav">
+        <span class="nav-title nav-title-grad">Messages</span>
+        <div class="nav-icon"></div>
+      </div>
+
+      <!-- Commission thread -->
+      <div class="convo">
+        <div style="position:relative;">
+          <div class="av" style="width:36px;height:36px;"><div class="av-i"></div></div>
+          <div style="position:absolute;bottom:0;right:0;width:10px;height:10px;border-radius:50%;background:#48C878;border:1.5px solid var(--bg);"></div>
+        </div>
+        <div class="convo-body">
+          <div class="thread-tag">✦ Commission</div>
+          <div class="convo-top"><div class="convo-name">Elena Vasquez</div><div class="convo-time">2m</div></div>
+          <div class="convo-preview convo-preview-bold">Here's the first sketch for review…</div>
+        </div>
+        <div class="unread-dot"></div>
+      </div>
+
+      <!-- Regular DM -->
+      <div class="convo">
+        <div class="av" style="width:36px;height:36px;"><div class="av-i" style="background:#1E2838;"></div></div>
+        <div class="convo-body">
+          <div class="convo-top"><div class="convo-name">Marco Silva</div><div class="convo-time">1h</div></div>
+          <div class="convo-preview">Thanks for the kind words on my last post!</div>
+        </div>
+      </div>
+
+      <!-- Commission thread 2 -->
+      <div class="convo">
+        <div class="av" style="width:36px;height:36px;"><div class="av-i" style="background:#2A1818;"></div></div>
+        <div class="convo-body">
+          <div class="thread-tag">✦ Commission</div>
+          <div class="convo-top"><div class="convo-name">Priya Nakamura</div><div class="convo-time">3h</div></div>
+          <div class="convo-preview">Commission accepted! I'll start this week.</div>
+        </div>
+        <div class="unread-dot"></div>
+      </div>
+
+      <!-- Regular DM -->
+      <div class="convo">
+        <div class="av" style="width:36px;height:36px;"><div class="av-i" style="background:#181E28;"></div></div>
+        <div class="convo-body">
+          <div class="convo-top"><div class="convo-name">Suki Arai</div><div class="convo-time">Yesterday</div></div>
+          <div class="convo-preview">Did you see the new piece I posted? 🌙</div>
+        </div>
+      </div>
+
+      <div class="convo" style="border-bottom:none;">
+        <div class="av" style="width:36px;height:36px;"><div class="av-i" style="background:#202818;"></div></div>
+        <div class="convo-body">
+          <div class="convo-top"><div class="convo-name">Ravi Osei</div><div class="convo-time">2d</div></div>
+          <div class="convo-preview">The tileset is done, sending files now</div>
+        </div>
+      </div>
+
+      <div class="bnav"><div class="bi"></div><div class="bi"></div><div class="bplus">+</div><div class="bi-on"></div><div class="bi"></div></div>
+    </div>
+    <div class="lbl">Inbox</div>
+  </div>
+
+  <div class="arrow">→</div>
+
+  <!-- Screen 2: Commission thread (in progress) -->
+  <div class="col">
+    <div class="phone">
+      <div class="chat-header">
+        <span class="back">←</span>
+        <div class="av" style="width:28px;height:28px;"><div class="av-i"></div></div>
+        <div style="flex:1;">
+          <div class="chat-name">Elena Vasquez</div>
+          <div class="chat-status">● Online</div>
+        </div>
+        <div class="chat-dots"><div class="chat-dot"></div><div class="chat-dot"></div><div class="chat-dot"></div></div>
+      </div>
+
+      <!-- Commission status card -->
+      <div class="comm-card">
+        <div class="comm-card-top">
+          <div class="comm-card-label">✦ Commission · Half body</div>
+          <div class="comm-card-status comm-card-status-active">In progress</div>
+        </div>
+        <div class="comm-card-body">
+          <div class="comm-card-title">Half-elf ranger</div>
+          <div class="comm-card-row">
+            <span class="comm-card-key">Price</span><span class="comm-card-val">$140</span>
+          </div>
+          <div class="comm-card-row">
+            <span class="comm-card-key">Due by</span><span class="comm-card-val">Jun 28</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Messages -->
+      <div class="messages">
+        <div class="msg msg-them">
+          <div class="msg-bubble">Got your request! Love the concept. Starting on the sketch now ✨</div>
+          <div class="msg-time">Yesterday 2:14pm</div>
+        </div>
+        <div class="msg msg-me">
+          <div class="msg-bubble">Amazing, can't wait to see it!</div>
+          <div class="msg-time">Yesterday 2:30pm</div>
+        </div>
+        <div class="msg msg-them">
+          <div class="msg-bubble">Here's a rough concept for the pose — does this direction feel right?</div>
+          <div style="display:flex;gap:4px;margin-top:4px;">
+            <div class="img-attach ia1"></div>
+          </div>
+          <div class="msg-time">2m ago</div>
+        </div>
+      </div>
+
+      <div class="input-bar">
+        <div class="input-attach">📎</div>
+        <div class="input-field">Reply…</div>
+        <div class="input-send"></div>
+      </div>
+    </div>
+    <div class="lbl">Thread (in progress)</div>
+  </div>
+
+  <div class="arrow">→</div>
+
+  <!-- Screen 3: Delivery -->
+  <div class="col">
+    <div class="phone">
+      <div class="chat-header">
+        <span class="back">←</span>
+        <div class="av" style="width:28px;height:28px;"><div class="av-i"></div></div>
+        <div style="flex:1;">
+          <div class="chat-name">Elena Vasquez</div>
+          <div class="chat-status">● Online</div>
+        </div>
+        <div class="chat-dots"><div class="chat-dot"></div><div class="chat-dot"></div><div class="chat-dot"></div></div>
+      </div>
+
+      <div class="comm-card">
+        <div class="comm-card-top">
+          <div class="comm-card-label">✦ Commission · Half body</div>
+          <div class="comm-card-status" style="background:rgba(255,60,172,0.1);color:#FF3CAC;border-color:rgba(255,60,172,0.25);">Awaiting approval</div>
+        </div>
+        <div class="comm-card-body">
+          <div class="comm-card-title">Half-elf ranger</div>
+          <div class="comm-card-row">
+            <span class="comm-card-key">Price</span><span class="comm-card-val">$140 — held in escrow</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="messages" style="padding-bottom:4px;">
+        <div class="msg msg-them">
+          <div class="msg-bubble">It's done! Really happy with how the lighting came out 🌅</div>
+          <div class="msg-time">Just now</div>
+        </div>
+      </div>
+
+      <!-- Delivery card -->
+      <div class="delivery">
+        <div class="delivery-label">📦 Final delivery</div>
+        <div class="delivery-img"></div>
+        <div class="delivery-title">Half-elf ranger — final</div>
+        <div class="delivery-btns">
+          <div class="delivery-btn dbtn-accept">Accept & pay</div>
+          <div class="delivery-btn dbtn-rev">Request revision</div>
+        </div>
+      </div>
+
+      <div class="input-bar">
+        <div class="input-attach">📎</div>
+        <div class="input-field">Reply…</div>
+        <div class="input-send"></div>
+      </div>
+    </div>
+    <div class="lbl">Delivery</div>
+  </div>
+
+</div>
+
+<p class="sub" style="margin-top:4px;">Inbox → active commission thread with status card → delivery with accept/revision. Thoughts?</p>

@@ -1,0 +1,374 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 24px 16px; display: flex; flex-direction: row; align-items: flex-start; justify-content: center; gap: 28px; font-family: Inter, sans-serif; color: var(--text); flex-wrap: wrap; }
+
+.col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.option-label { font-size: 11px; color: var(--muted); letter-spacing: 0.08em; text-align: center; }
+
+/* ─────────────── SHARED ─────────────── */
+.page { width: 400px; max-width: 100%; border-radius: 16px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.8); }
+.back { font-size: 12px; color: var(--muted); }
+.tabs { display: flex; gap: 0; }
+
+/* gradients & toggles shared */
+.grad { background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); }
+.save-btn { width: 100%; padding: 11px; border-radius: 9px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; font-size: 13px; font-weight: 700; text-align: center; }
+.toggle { width: 42px; height: 24px; border-radius: 99px; display: flex; align-items: center; padding: 2px; flex-shrink: 0; }
+.t-on { background: linear-gradient(90deg,#FF3CAC,#784BA0); }
+.t-off { background: rgba(240,235,248,0.1); border: 1px solid var(--border); }
+.thumb { width: 20px; height: 20px; border-radius: 50%; background: white; box-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+.thumb-on { margin-left: auto; }
+.avatar { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 2.5px; flex-shrink: 0; }
+.avatar-inner { width: 100%; height: 100%; border-radius: 50%; background: #2A1838; display: flex; align-items: center; justify-content: center; font-family: 'Playfair Display', serif; font-size: 20px; font-weight: 700; color: rgba(240,235,248,0.6); }
+.btn-sm { font-size: 11px; font-weight: 600; padding: 5px 12px; border-radius: 7px; }
+.btn-pri { background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: #fff; }
+.btn-ghost { background: rgba(240,235,248,0.06); border: 1px solid var(--border); color: var(--muted); }
+
+
+/* ══════════════════════════════════════════════════
+   OPTION A — Flat dividers, editorial/minimal
+   ══════════════════════════════════════════════════ */
+.a { background: var(--bg); padding: 24px 22px; }
+.a .back { margin-bottom: 14px; }
+.a .page-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; margin-bottom: 18px; }
+.a .tabs { border-bottom: 1px solid var(--border); margin-bottom: 22px; gap: 24px; }
+.a .tab { font-size: 13px; font-weight: 500; padding-bottom: 10px; color: var(--muted); border-bottom: 2px solid transparent; margin-bottom: -1px; }
+.a .tab-active { color: var(--text); border-bottom: 2px solid #FF3CAC; }
+
+/* A — flat sections: just a divider + label */
+.a .sec { padding: 16px 0; border-bottom: 1px solid var(--border); }
+.a .sec:last-of-type { border-bottom: none; }
+.a .sec-label { font-size: 9px; font-weight: 700; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 12px; }
+.a .avatar-row { display: flex; align-items: center; gap: 14px; }
+.a .avatar-meta { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 7px; }
+.a .field { margin-bottom: 14px; }
+.a .field-label { font-size: 9px; font-weight: 700; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
+/* underline-only inputs */
+.a .input { width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--border); padding: 7px 0; font-size: 13px; color: var(--text); }
+.a .textarea { width: 100%; background: transparent; border: none; border-bottom: 1px solid var(--border); padding: 7px 0; font-size: 13px; color: var(--muted); height: 58px; resize: none; }
+.a .links { display: flex; flex-direction: column; gap: 8px; }
+.a .link-row { display: flex; align-items: center; gap: 8px; }
+.a .link-icon { font-size: 13px; width: 20px; text-align: center; }
+.a .link-input { flex: 1; background: transparent; border: none; border-bottom: 1px solid var(--border); padding: 5px 0; font-size: 12px; color: var(--muted); }
+.a .toggle-row { display: flex; align-items: center; justify-content: space-between; }
+.a .toggle-title { font-size: 13px; font-weight: 500; color: var(--text); }
+.a .toggle-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.a .char-count { font-size: 10px; color: var(--muted); text-align: right; margin-top: 3px; }
+
+
+/* ══════════════════════════════════════════════════
+   OPTION B — Gradient left-accent stripes, artsy
+   ══════════════════════════════════════════════════ */
+.b { background: var(--bg); padding: 24px 22px; }
+.b .back { margin-bottom: 14px; }
+.b .page-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; margin-bottom: 6px; }
+.b .page-sub { font-size: 11px; color: var(--muted); margin-bottom: 20px; }
+/* tab pills */
+.b .tabs { background: rgba(240,235,248,0.04); border-radius: 10px; padding: 3px; gap: 0; margin-bottom: 20px; width: fit-content; }
+.b .tab { font-size: 12px; font-weight: 500; padding: 6px 16px; border-radius: 7px; color: var(--muted); }
+.b .tab-active { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+
+/* B — stripe-accent sections */
+.b .sec { display: flex; gap: 14px; margin-bottom: 14px; }
+.b .sec:last-child { margin-bottom: 0; }
+.b .stripe { width: 3px; border-radius: 2px; flex-shrink: 0; background: linear-gradient(180deg,#FF3CAC,#784BA0,#2B86C5); min-height: 100%; }
+.b .sec-body { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+.b .sec-label { font-family: 'Playfair Display', serif; font-style: italic; font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+.b .avatar-row { display: flex; align-items: center; gap: 12px; }
+.b .avatar-meta { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+.b .field-label { font-size: 9px; font-weight: 700; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
+.b .field { margin-bottom: 12px; }
+.b .field:last-child { margin-bottom: 0; }
+.b .input { width: 100%; background: rgba(240,235,248,0.04); border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; font-size: 13px; color: var(--text); }
+.b .textarea { width: 100%; background: rgba(240,235,248,0.04); border: 1px solid var(--border); border-radius: 8px; padding: 8px 11px; font-size: 13px; color: var(--muted); height: 60px; resize: none; }
+.b .links { display: flex; flex-direction: column; gap: 6px; }
+.b .link-row { display: flex; align-items: center; gap: 7px; }
+.b .link-icon { font-size: 12px; width: 22px; text-align: center; }
+.b .link-input { flex: 1; background: rgba(240,235,248,0.04); border: 1px solid var(--border); border-radius: 7px; padding: 6px 10px; font-size: 12px; color: var(--muted); }
+.b .toggle-row { display: flex; align-items: center; justify-content: space-between; }
+.b .toggle-title { font-size: 13px; font-weight: 500; color: var(--text); }
+.b .toggle-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+
+/* ══════════════════════════════════════════════════
+   OPTION C — Transparent / atmospheric, no surface
+   ══════════════════════════════════════════════════ */
+.c { background: var(--bg); padding: 24px 22px; position: relative; overflow: hidden; }
+/* ambient glow behind avatar */
+.c::before { content:''; position:absolute; top:-60px; left:50%; transform:translateX(-50%); width:320px; height:200px; background:radial-gradient(ellipse, rgba(120,75,160,0.18) 0%, transparent 70%); pointer-events:none; }
+.c .back { margin-bottom: 14px; position:relative; }
+.c .page-title { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; margin-bottom: 18px; position:relative; }
+/* inline gradient pill tabs */
+.c .tabs { gap: 0; margin-bottom: 22px; position:relative; align-items: center; }
+.c .tab { font-size: 13px; font-weight: 500; padding: 6px 20px; color: var(--muted); border-radius: 99px; }
+.c .tab-active { color: white; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); }
+
+/* C — no card background, just the bg + a subtle glow */
+.c .sec { margin-bottom: 20px; position:relative; }
+.c .sec:last-child { margin-bottom: 0; }
+.c .sec-label { font-size: 9px; font-weight: 700; color: var(--muted); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 10px; }
+
+.c .avatar-row { display: flex; align-items: center; gap: 14px; }
+.c .avatar-glow { position: relative; }
+.c .avatar-glow::after { content:''; position:absolute; inset:-6px; border-radius: 50%; background: radial-gradient(circle, rgba(255,60,172,0.25) 0%, transparent 70%); }
+.c .avatar-meta { font-size: 12px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+
+/* fully transparent inputs, just bottom border glow on focus concept */
+.c .field { margin-bottom: 14px; }
+.c .field-label { font-size: 9px; font-weight: 700; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 6px; }
+.c .input { width: 100%; background: rgba(240,235,248,0.04); border: none; border-bottom: 1px solid rgba(240,235,248,0.1); padding: 8px 0; font-size: 13px; color: var(--text); }
+.c .textarea { width: 100%; background: rgba(240,235,248,0.04); border: none; border-bottom: 1px solid rgba(240,235,248,0.1); padding: 8px 0; font-size: 13px; color: var(--muted); height: 52px; resize: none; }
+.c .divider { height: 1px; background: linear-gradient(90deg,transparent,var(--border),transparent); margin: 16px 0; }
+.c .links { display: flex; flex-direction: column; gap: 8px; }
+.c .link-row { display: flex; align-items: center; gap: 8px; padding-bottom: 7px; border-bottom: 1px solid rgba(240,235,248,0.07); }
+.c .link-row:last-child { border-bottom: none; }
+.c .link-icon { font-size: 13px; width: 20px; text-align: center; }
+.c .link-input { flex: 1; background: transparent; border: none; font-size: 12px; color: var(--muted); padding: 2px 0; }
+.c .toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid rgba(240,235,248,0.07); }
+.c .toggle-row:last-child { border-bottom: none; }
+.c .toggle-title { font-size: 13px; font-weight: 500; color: var(--text); }
+.c .toggle-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.c .char-count { font-size: 10px; color: var(--muted); text-align: right; margin-top: 3px; }
+.c .banner-preview { width: 100%; height: 60px; border-radius: 10px; border: 1px dashed rgba(240,235,248,0.12); display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--muted); margin-bottom: 8px; }
+</style>
+
+
+<!-- OPTION A -->
+<div class="col">
+  <div class="option-label">A — Flat / editorial<br><span style="font-size:10px;opacity:0.6;">Underline inputs · divider sections · no cards</span></div>
+  <div class="page">
+    <div class="a">
+      <div class="back">← Back to profile</div>
+      <div class="page-title">Settings</div>
+      <div class="tabs">
+        <div class="tab tab-active">Profile</div>
+        <div class="tab">Account</div>
+      </div>
+
+      <!-- photo -->
+      <div class="sec">
+        <div class="sec-label">Profile photo</div>
+        <div class="avatar-row">
+          <div class="avatar"><div class="avatar-inner">GT</div></div>
+          <div>
+            <div class="avatar-meta">@gavrielteller</div>
+            <div style="display:flex;gap:6px;">
+              <div class="btn-sm btn-pri">Upload photo</div>
+              <div class="btn-sm btn-ghost">Remove</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- banner -->
+      <div class="sec">
+        <div class="sec-label">Profile banner</div>
+        <div style="width:100%;height:52px;border-bottom:1px dashed var(--border);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--muted);margin-bottom:8px;">No banner — gradient used</div>
+        <div class="btn-sm btn-pri" style="display:inline-block;">Upload banner</div>
+      </div>
+
+      <!-- name -->
+      <div class="sec">
+        <div class="field">
+          <div class="field-label">Display name</div>
+          <div class="input">Gavriel Teller</div>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-title">Show real name</div>
+            <div class="toggle-sub">Appears on your public profile.</div>
+          </div>
+          <div class="toggle t-off"><div class="thumb"></div></div>
+        </div>
+      </div>
+
+      <!-- bio -->
+      <div class="sec">
+        <div class="field-label">Bio</div>
+        <div class="textarea">Fantasy illustrator. Open for commissions.</div>
+        <div class="char-count">42 / 160</div>
+      </div>
+
+      <!-- links -->
+      <div class="sec">
+        <div class="sec-label">Links</div>
+        <div class="links">
+          <div class="link-row"><div class="link-icon">🌐</div><div class="link-input">gavrielteller.art</div></div>
+          <div class="link-row"><div class="link-icon" style="font-size:10px;font-weight:700;">𝕏</div><div class="link-input" style="color:var(--muted);">@handle</div></div>
+          <div class="link-row"><div class="link-icon">📸</div><div class="link-input" style="color:var(--muted);">@handle</div></div>
+          <div class="link-row"><div class="link-icon">🎨</div><div class="link-input" style="color:var(--muted);">username</div></div>
+        </div>
+      </div>
+
+      <div style="padding-top:8px;"></div>
+      <div class="save-btn">Save changes</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- OPTION B -->
+<div class="col">
+  <div class="option-label">B — Gradient stripe accents<br><span style="font-size:10px;opacity:0.6;">Left-rail gradient · Playfair italic labels · surface cards</span></div>
+  <div class="page">
+    <div class="b">
+      <div class="back">← Back to profile</div>
+      <div style="height:12px;"></div>
+      <div class="page-title">Settings</div>
+      <div class="page-sub">Your identity on Gallery</div>
+      <div class="tabs">
+        <div class="tab tab-active">Profile</div>
+        <div class="tab">Account</div>
+      </div>
+
+      <!-- photo -->
+      <div class="sec">
+        <div class="stripe"></div>
+        <div class="sec-body">
+          <div class="sec-label">Photo & banner</div>
+          <div class="avatar-row">
+            <div class="avatar"><div class="avatar-inner">GT</div></div>
+            <div>
+              <div class="avatar-meta">@gavrielteller</div>
+              <div style="display:flex;gap:6px;margin-bottom:8px;">
+                <div class="btn-sm btn-pri">Upload photo</div>
+                <div class="btn-sm btn-ghost">Remove</div>
+              </div>
+              <div class="btn-sm btn-ghost">Upload banner</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- name + toggle -->
+      <div class="sec">
+        <div class="stripe"></div>
+        <div class="sec-body">
+          <div class="sec-label">Identity</div>
+          <div class="field">
+            <div class="field-label">Display name</div>
+            <div class="input">Gavriel Teller</div>
+          </div>
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-title">Show real name</div>
+              <div class="toggle-sub">Visible on your public profile.</div>
+            </div>
+            <div class="toggle t-off"><div class="thumb"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- bio -->
+      <div class="sec">
+        <div class="stripe"></div>
+        <div class="sec-body">
+          <div class="sec-label">About</div>
+          <div class="textarea">Fantasy illustrator. Open for commissions. I paint characters, worlds, and the things between them.</div>
+        </div>
+      </div>
+
+      <!-- links -->
+      <div class="sec">
+        <div class="stripe"></div>
+        <div class="sec-body">
+          <div class="sec-label">Links</div>
+          <div class="links">
+            <div class="link-row"><div class="link-icon">🌐</div><div class="link-input">gavrielteller.art</div></div>
+            <div class="link-row"><div class="link-icon" style="font-size:10px;font-weight:700;">𝕏</div><div class="link-input">@handle</div></div>
+            <div class="link-row"><div class="link-icon">📸</div><div class="link-input">@handle</div></div>
+            <div class="link-row"><div class="link-icon">🎨</div><div class="link-input">username</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div style="height:8px;"></div>
+      <div class="save-btn">Save changes</div>
+    </div>
+  </div>
+</div>
+
+
+<!-- OPTION C -->
+<div class="col">
+  <div class="option-label">C — Atmospheric / no cards<br><span style="font-size:10px;opacity:0.6;">Pill tabs · ambient glow · bare-bg fields</span></div>
+  <div class="page">
+    <div class="c">
+      <div class="back">← Back to profile</div>
+      <div style="height:12px;"></div>
+      <div class="page-title">Settings</div>
+      <div class="tabs" style="margin-bottom:24px;">
+        <div class="tab tab-active">Profile</div>
+        <div class="tab">Account</div>
+      </div>
+
+      <!-- photo -->
+      <div class="sec">
+        <div class="sec-label">Profile photo</div>
+        <div class="avatar-row">
+          <div class="avatar-glow">
+            <div class="avatar"><div class="avatar-inner">GT</div></div>
+          </div>
+          <div>
+            <div class="avatar-meta">@gavrielteller</div>
+            <div style="display:flex;gap:6px;">
+              <div class="btn-sm btn-pri">Upload photo</div>
+              <div class="btn-sm btn-ghost">Remove</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- banner -->
+      <div class="sec">
+        <div class="sec-label">Profile banner</div>
+        <div class="banner-preview">No banner — gradient will be used</div>
+        <div class="btn-sm btn-ghost" style="display:inline-block;">Upload banner</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- name + toggle -->
+      <div class="sec">
+        <div class="field">
+          <div class="field-label">Display name</div>
+          <div class="input">Gavriel Teller</div>
+        </div>
+        <div class="toggle-row">
+          <div>
+            <div class="toggle-title">Show real name</div>
+            <div class="toggle-sub">Visible on your public profile.</div>
+          </div>
+          <div class="toggle t-off"><div class="thumb"></div></div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- bio -->
+      <div class="sec">
+        <div class="field-label">Bio</div>
+        <div class="textarea">Fantasy illustrator. Open for commissions.</div>
+        <div class="char-count">42 / 160</div>
+      </div>
+
+      <div class="divider"></div>
+
+      <!-- links -->
+      <div class="sec">
+        <div class="sec-label">Links</div>
+        <div class="links">
+          <div class="link-row"><div class="link-icon">🌐</div><div class="link-input">gavrielteller.art</div></div>
+          <div class="link-row"><div class="link-icon" style="font-size:10px;font-weight:700;">𝕏</div><div class="link-input">@handle</div></div>
+          <div class="link-row"><div class="link-icon">📸</div><div class="link-input">@handle</div></div>
+          <div class="link-row"><div class="link-icon">🎨</div><div class="link-input">username</div></div>
+        </div>
+      </div>
+
+      <div style="height:10px;"></div>
+      <div class="save-btn" style="border-radius:99px;">Save changes</div>
+    </div>
+  </div>
+</div>

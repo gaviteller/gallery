@@ -1,0 +1,249 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 20px; font-family: Inter, sans-serif; }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; }
+.sub { font-size: 11px; color: #6B5F88; text-align: center; max-width: 700px; }
+.row { display: flex; gap: 14px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.lbl { font-size: 9px; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; text-align: center; }
+.phone { width: 210px; background: var(--bg); border-radius: 26px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 16px 50px rgba(0,0,0,0.8); }
+.av { border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 2px; flex-shrink: 0; }
+.av-i { width: 100%; height: 100%; border-radius: 50%; }
+.bnav { background: var(--nav); padding: 9px 13px 13px; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid var(--border); }
+.bi { width: 18px; height: 18px; border-radius: 4px; background: var(--border); }
+.bi-on { width: 18px; height: 18px; border-radius: 4px; background: linear-gradient(135deg,#FF3CAC,#2B86C5); }
+.bplus { width: 28px; height: 28px; border-radius: 7px; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); display:flex;align-items:center;justify-content:center;color:white;font-size:16px;font-weight:300;line-height:1; }
+
+/* ══ A — Clean lines (current direction, tightened) ══ */
+.a-nav { background: var(--nav); padding: 11px 13px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.a-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.a-row { display: flex; align-items: center; gap: 9px; padding: 10px 13px; border-bottom: 1px solid var(--border); }
+.a-row:last-child { border-bottom: none; }
+.a-body { flex: 1; min-width: 0; }
+.a-name { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: var(--text); }
+.a-preview { font-size: 7.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.a-preview-bold { color: rgba(240,235,248,0.75); }
+.a-time { font-size: 7px; color: var(--muted); }
+.a-dot { width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#2B86C5); flex-shrink: 0; }
+.a-online { position: absolute; bottom: 0; right: 0; width: 9px; height: 9px; border-radius: 50%; background: #48C878; border: 1.5px solid var(--bg); }
+
+/* chat */
+.a-chat-hdr { background: var(--nav); padding: 9px 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); }
+.a-chat-name { font-family: 'Playfair Display', serif; font-size: 12px; font-weight: 700; color: var(--text); flex: 1; }
+.a-online-txt { font-size: 7px; color: #48C878; }
+.a-msgs { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.a-msg-them { align-self: flex-start; max-width: 76%; }
+.a-msg-me { align-self: flex-end; max-width: 76%; }
+.a-bubble-them { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; border-bottom-left-radius: 3px; padding: 7px 10px; font-size: 8px; color: var(--text); line-height: 1.5; }
+.a-bubble-me { background: linear-gradient(135deg,#2A1040,#1A1840); border-radius: 12px; border-bottom-right-radius: 3px; padding: 7px 10px; font-size: 8px; color: var(--text); line-height: 1.5; }
+.a-t { font-size: 6.5px; color: var(--muted); margin-top: 2px; }
+.a-input { display: flex; align-items: center; gap: 6px; padding: 7px 12px 13px; border-top: 1px solid var(--border); background: var(--nav); }
+.a-field { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 6px 10px; font-size: 8px; color: var(--muted); }
+.a-send { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#2B86C5); flex-shrink: 0; }
+
+/* ══ B — Surface cards (conversations sit on raised cards) ══ */
+.b-nav { background: var(--nav); padding: 11px 13px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.b-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; color: var(--text); }
+.b-list { padding: 8px 10px; display: flex; flex-direction: column; gap: 5px; }
+.b-card { background: var(--surface); border-radius: 8px; border: 1px solid var(--border); padding: 9px 11px; display: flex; align-items: center; gap: 9px; }
+.b-card-unread { border-color: rgba(120,75,160,0.4); background: linear-gradient(var(--surface),var(--surface)) padding-box, linear-gradient(135deg,rgba(255,60,172,0.3),rgba(43,134,197,0.3)) border-box; }
+.b-body { flex: 1; min-width: 0; }
+.b-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 2px; }
+.b-name { font-family: 'Playfair Display', serif; font-size: 10px; font-weight: 700; color: var(--text); }
+.b-time { font-size: 7px; color: var(--muted); }
+.b-preview { font-size: 7.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.b-preview-bold { color: rgba(240,235,248,0.65); }
+
+/* chat B */
+.b-chat-hdr { background: var(--nav); padding: 9px 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); }
+.b-chat-name { font-family: 'Playfair Display', serif; font-size: 12px; font-weight: 700; color: var(--text); flex: 1; }
+.b-msgs { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+.b-msg-them { align-self: flex-start; max-width: 76%; }
+.b-msg-me { align-self: flex-end; max-width: 76%; }
+.b-bubble-them { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; border-bottom-left-radius: 3px; padding: 7px 10px; font-size: 8px; color: var(--text); line-height: 1.5; }
+.b-bubble-me { background: var(--surface); border: 1px solid rgba(120,75,160,0.4); border-radius: 10px; border-bottom-right-radius: 3px; padding: 7px 10px; font-size: 8px; color: var(--text); line-height: 1.5; }
+.b-t { font-size: 6.5px; color: var(--muted); margin-top: 2px; }
+.b-input { display: flex; align-items: center; gap: 6px; padding: 7px 12px 13px; border-top: 1px solid var(--border); background: var(--nav); }
+.b-field { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 6px 10px; font-size: 8px; color: var(--muted); }
+.b-send { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#2B86C5); flex-shrink: 0; }
+
+/* ══ C — Immersive (art bg in chat header, full bleed name) ══ */
+.c-nav { background: var(--nav); padding: 11px 13px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.c-title { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.c-row { display: flex; align-items: center; gap: 9px; padding: 9px 13px; border-bottom: 1px solid var(--border); }
+.c-row:last-child { border-bottom: none; }
+.c-body { flex: 1; min-width: 0; }
+.c-name { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: var(--text); }
+.c-preview { font-size: 7.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+.c-dot { width: 7px; height: 7px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#2B86C5); flex-shrink: 0; }
+
+/* immersive chat header */
+.c-chat-hero { position: relative; height: 70px; overflow: hidden; }
+.c-hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 40%, rgba(120,75,160,0.5), transparent 65%), linear-gradient(135deg,#2A1838,#1A1030); }
+.c-hero-fade { position: absolute; bottom: 0; left: 0; right: 0; height: 40px; background: linear-gradient(transparent, rgba(8,6,15,0.97)); }
+.c-hero-back { position: absolute; top: 10px; left: 12px; font-size: 9px; color: rgba(240,235,248,0.7); }
+.c-hero-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 5px 12px; display: flex; align-items: flex-end; gap: 7px; }
+.c-hero-name { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: white; }
+.c-hero-status { font-size: 7px; color: #48C878; margin-bottom: 1px; }
+.c-msgs { padding: 8px 12px; display: flex; flex-direction: column; gap: 6px; }
+.c-msg-them { align-self: flex-start; max-width: 76%; }
+.c-msg-me { align-self: flex-end; max-width: 76%; }
+.c-bubble-them { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; border-bottom-left-radius: 3px; padding: 7px 10px; font-size: 8px; color: var(--text); line-height: 1.5; }
+.c-bubble-me { background: linear-gradient(135deg,#2A1040,#1A1840); border-radius: 12px; border-bottom-right-radius: 3px; padding: 7px 10px; font-size: 8px; color: var(--text); line-height: 1.5; }
+.c-t { font-size: 6.5px; color: var(--muted); margin-top: 2px; }
+.c-input { display: flex; align-items: center; gap: 6px; padding: 7px 12px 13px; border-top: 1px solid var(--border); background: var(--nav); }
+.c-field { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 6px 10px; font-size: 8px; color: var(--muted); }
+.c-send { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#2B86C5); flex-shrink: 0; }
+</style>
+
+<h2>DMs — 3 visual options</h2>
+<p class="sub">Same layout, same features. Three different feels.</p>
+
+<div class="row">
+
+  <!-- A: Clean lines -->
+  <div class="col">
+    <div class="phone">
+      <div class="a-nav"><span class="a-title">Messages</span><div style="width:18px;height:18px;border-radius:4px;background:var(--border);"></div></div>
+
+      <div class="a-row">
+        <div style="position:relative;"><div class="av" style="width:36px;height:36px;"><div class="av-i"></div></div><div class="a-online"></div></div>
+        <div class="a-body">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px;"><div class="a-name">Elena Vasquez</div><div class="a-time">2m</div></div>
+          <div class="a-preview a-preview-bold">Here's the first sketch…</div>
+        </div>
+        <div class="a-dot"></div>
+      </div>
+      <div class="a-row">
+        <div class="av" style="width:36px;height:36px;"><div class="av-i" style="background:#1E2838;"></div></div>
+        <div class="a-body">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px;"><div class="a-name">Marco Silva</div><div class="a-time">1h</div></div>
+          <div class="a-preview">Thanks for the kind words!</div>
+        </div>
+      </div>
+      <div class="a-row">
+        <div class="av" style="width:36px;height:36px;"><div class="av-i" style="background:#2A1818;"></div></div>
+        <div class="a-body">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px;"><div class="a-name">Priya Nakamura</div><div class="a-time">3h</div></div>
+          <div class="a-preview a-preview-bold">Commission accepted!</div>
+        </div>
+        <div class="a-dot"></div>
+      </div>
+      <div class="a-row">
+        <div class="av" style="width:36px;height:36px;"><div class="av-i" style="background:#181E28;"></div></div>
+        <div class="a-body">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:2px;"><div class="a-name">Suki Arai</div><div class="a-time">Yesterday</div></div>
+          <div class="a-preview">Did you see my new piece? 🌙</div>
+        </div>
+      </div>
+
+      <!-- chat -->
+      <div style="margin-top:0;border-top:2px solid var(--border);"></div>
+      <div class="a-chat-hdr">
+        <span style="font-size:9px;color:var(--muted);">←</span>
+        <div class="av" style="width:26px;height:26px;"><div class="av-i"></div></div>
+        <div style="flex:1;"><div class="a-chat-name">Elena Vasquez</div><div class="a-online-txt">● Online</div></div>
+      </div>
+      <div class="a-msgs" style="display:flex;flex-direction:column;gap:6px;">
+        <div class="a-msg-them"><div class="a-bubble-them">Got your request — love it ✨</div><div class="a-t">2:14pm</div></div>
+        <div class="a-msg-me"><div class="a-bubble-me">So excited, take your time!</div><div class="a-t" style="text-align:right;">2:30pm</div></div>
+        <div class="a-msg-them"><div class="a-bubble-them">Here's the first rough sketch →</div><div class="a-t">2m ago</div></div>
+        <div class="a-msg-me"><div class="a-bubble-me">Love the pose! 🔥</div><div class="a-t" style="text-align:right;">Just now</div></div>
+      </div>
+      <div class="a-input"><div class="a-field">Message…</div><div class="a-send"></div></div>
+    </div>
+    <div class="lbl">A — Clean dividers<br>gradient unread dot</div>
+  </div>
+
+  <!-- B: Surface cards -->
+  <div class="col">
+    <div class="phone">
+      <div class="b-nav"><span class="b-title">Messages</span><div style="width:18px;height:18px;border-radius:4px;background:var(--border);"></div></div>
+      <div class="b-list">
+        <div class="b-card b-card-unread">
+          <div style="position:relative;"><div class="av" style="width:34px;height:34px;"><div class="av-i"></div></div><div style="position:absolute;bottom:0;right:0;width:9px;height:9px;border-radius:50%;background:#48C878;border:1.5px solid var(--surface);"></div></div>
+          <div class="b-body"><div class="b-top"><div class="b-name">Elena Vasquez</div><div class="b-time">2m</div></div><div class="b-preview b-preview-bold">Here's the first sketch…</div></div>
+        </div>
+        <div class="b-card">
+          <div class="av" style="width:34px;height:34px;"><div class="av-i" style="background:#1E2838;"></div></div>
+          <div class="b-body"><div class="b-top"><div class="b-name">Marco Silva</div><div class="b-time">1h</div></div><div class="b-preview">Thanks for the kind words!</div></div>
+        </div>
+        <div class="b-card b-card-unread">
+          <div class="av" style="width:34px;height:34px;"><div class="av-i" style="background:#2A1818;"></div></div>
+          <div class="b-body"><div class="b-top"><div class="b-name">Priya Nakamura</div><div class="b-time">3h</div></div><div class="b-preview b-preview-bold">Commission accepted!</div></div>
+        </div>
+        <div class="b-card">
+          <div class="av" style="width:34px;height:34px;"><div class="av-i" style="background:#181E28;"></div></div>
+          <div class="b-body"><div class="b-top"><div class="b-name">Suki Arai</div><div class="b-time">Yesterday</div></div><div class="b-preview">Did you see my new piece? 🌙</div></div>
+        </div>
+      </div>
+
+      <div style="border-top:2px solid var(--border);"></div>
+      <div class="b-chat-hdr">
+        <span style="font-size:9px;color:var(--muted);">←</span>
+        <div class="av" style="width:26px;height:26px;"><div class="av-i"></div></div>
+        <div style="flex:1;"><div class="b-chat-name">Elena Vasquez</div><div style="font-size:7px;color:#48C878;">● Online</div></div>
+      </div>
+      <div class="b-msgs" style="display:flex;flex-direction:column;gap:6px;">
+        <div class="b-msg-them"><div class="b-bubble-them">Got your request — love it ✨</div><div class="b-t">2:14pm</div></div>
+        <div class="b-msg-me"><div class="b-bubble-me">So excited, take your time!</div><div class="b-t" style="text-align:right;">2:30pm</div></div>
+        <div class="b-msg-them"><div class="b-bubble-them">Here's the first rough sketch →</div><div class="b-t">2m ago</div></div>
+        <div class="b-msg-me"><div class="b-bubble-me">Love the pose! 🔥</div><div class="b-t" style="text-align:right;">Just now</div></div>
+      </div>
+      <div class="b-input"><div class="b-field">Message…</div><div class="b-send"></div></div>
+    </div>
+    <div class="lbl">B — Raised cards<br>gradient border on unread</div>
+  </div>
+
+  <!-- C: Immersive -->
+  <div class="col">
+    <div class="phone">
+      <div class="c-nav"><span class="c-title">Messages</span><div style="width:18px;height:18px;border-radius:4px;background:var(--border);"></div></div>
+
+      <div class="c-row">
+        <div style="position:relative;"><div class="av" style="width:36px;height:36px;"><div class="av-i"></div></div><div style="position:absolute;bottom:0;right:0;width:9px;height:9px;border-radius:50%;background:#48C878;border:1.5px solid var(--bg);"></div></div>
+        <div class="c-body"><div class="c-name">Elena Vasquez</div><div class="c-preview" style="color:rgba(240,235,248,0.65);">Here's the first sketch…</div></div>
+        <div class="c-dot"></div>
+      </div>
+      <div class="c-row">
+        <div class="av" style="width:36px;height:36px;"><div class="av-i" style="background:#1E2838;"></div></div>
+        <div class="c-body"><div class="c-name">Marco Silva</div><div class="c-preview">Thanks for the kind words!</div></div>
+      </div>
+      <div class="c-row">
+        <div class="av" style="width:36px;height:36px;"><div class="av-i" style="background:#2A1818;"></div></div>
+        <div class="c-body"><div class="c-name">Priya Nakamura</div><div class="c-preview" style="color:rgba(240,235,248,0.65);">Commission accepted!</div></div>
+        <div class="c-dot"></div>
+      </div>
+      <div class="c-row">
+        <div class="av" style="width:36px;height:36px;"><div class="av-i" style="background:#181E28;"></div></div>
+        <div class="c-body"><div class="c-name">Suki Arai</div><div class="c-preview">Did you see my new piece? 🌙</div></div>
+      </div>
+
+      <!-- Immersive chat header -->
+      <div style="border-top:2px solid var(--border);"></div>
+      <div class="c-chat-hero">
+        <div class="c-hero-bg"></div>
+        <div class="c-hero-fade"></div>
+        <span class="c-hero-back">← Back</span>
+        <div class="c-hero-info">
+          <div class="av" style="width:26px;height:26px;"><div class="av-i"></div></div>
+          <div><div class="c-hero-name">Elena Vasquez</div></div>
+          <div class="c-hero-status" style="margin-left:6px;">● Online</div>
+        </div>
+      </div>
+      <div class="c-msgs" style="display:flex;flex-direction:column;gap:6px;">
+        <div class="c-msg-them"><div class="c-bubble-them">Got your request — love it ✨</div><div class="c-t">2:14pm</div></div>
+        <div class="c-msg-me"><div class="c-bubble-me">So excited, take your time!</div><div class="c-t" style="text-align:right;">2:30pm</div></div>
+        <div class="c-msg-them"><div class="c-bubble-them">Here's the first rough →</div><div class="c-t">2m ago</div></div>
+        <div class="c-msg-me"><div class="c-bubble-me">Love it! 🔥</div><div class="c-t" style="text-align:right;">Just now</div></div>
+      </div>
+      <div class="c-input"><div class="c-field">Message…</div><div class="c-send"></div></div>
+    </div>
+    <div class="lbl">C — Immersive header<br>art bg behind artist name</div>
+  </div>
+
+</div>
+
+<p class="sub" style="margin-top:4px;">A = clean dividers · B = each convo on a raised card · C = artist's art backdrop in the chat header</p>

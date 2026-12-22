@@ -1,0 +1,162 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; }
+.sub { font-family: Inter, sans-serif; font-size: 11px; color: #6B5F88; text-align: center; }
+
+.phone { width: 240px; background: var(--bg); border-radius: 28px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.7); font-family: Inter, sans-serif; }
+
+/* Nav */
+.nav { background: var(--nav); padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.logo { font-family: 'Playfair Display', serif; font-size: 15px; font-weight: 700; letter-spacing: 0.1em; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.cart-btn { font-size: 9px; font-weight: 600; padding: 4px 10px; border-radius: 6px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; display: flex; align-items: center; gap: 4px; }
+.cart-count { background: white; color: #784BA0; border-radius: 99px; width: 14px; height: 14px; display: flex; align-items: center; justify-content: center; font-size: 7px; font-weight: 700; }
+
+/* Filter chips */
+.filters { display: flex; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--border); overflow: hidden; }
+.chip { font-size: 8px; font-weight: 500; padding: 4px 10px; border-radius: 99px; border: 1px solid var(--border); color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+.chip-active { background: linear-gradient(var(--bg),var(--bg)) padding-box, linear-gradient(90deg,#FF3CAC,#2B86C5) border-box; border: 1px solid transparent; color: var(--text); }
+
+/* Featured strip */
+.feat-hdr { padding: 11px 14px 7px; display: flex; align-items: center; justify-content: space-between; }
+.feat-title { font-family: 'Playfair Display', serif; font-size: 12px; font-weight: 700; color: var(--text); }
+.see-all { font-size: 8px; color: var(--muted); }
+
+.feat-scroll { display: flex; gap: 8px; padding: 0 14px 12px; overflow: hidden; }
+.feat-card { flex-shrink: 0; width: 110px; border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+.feat-img { width: 100%; height: 80px; background: #241830; }
+.feat-img-2 { background: #1E2838; }
+.feat-body { padding: 7px 8px; }
+.feat-name { font-family: 'Playfair Display', serif; font-size: 9px; font-weight: 700; color: var(--text); line-height: 1.2; margin-bottom: 2px; }
+.feat-artist { font-size: 7px; color: var(--muted); margin-bottom: 5px; display: flex; align-items: center; gap: 4px; }
+.mini-av { width: 12px; height: 12px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 1px; flex-shrink: 0; }
+.mini-av-i { width: 100%; height: 100%; border-radius: 50%; background: #2A2040; }
+.feat-price { font-size: 9px; font-weight: 700; color: var(--text); }
+.feat-price span { font-size: 7px; font-weight: 400; color: var(--muted); }
+.buy-btn { margin-top: 5px; font-size: 7.5px; font-weight: 600; padding: 4px 0; border-radius: 5px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; text-align: center; }
+
+/* Grid */
+.grid-hdr { padding: 4px 14px 7px; display: flex; align-items: center; justify-content: space-between; border-top: 1px solid var(--border); }
+.grid-title { font-family: 'Playfair Display', serif; font-size: 12px; font-weight: 700; color: var(--text); }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0 14px 14px; }
+.grid-card { border-radius: 8px; overflow: hidden; border: 1px solid var(--border); background: var(--surface); }
+.grid-img { width: 100%; aspect-ratio: 1; background: var(--border); }
+.grid-img-2 { background: #241830; }
+.grid-img-3 { background: #1E2838; }
+.grid-img-4 { background: #2E2020; }
+.grid-body { padding: 7px 8px; }
+.grid-name { font-family: 'Playfair Display', serif; font-size: 9px; font-weight: 700; color: var(--text); line-height: 1.2; margin-bottom: 2px; }
+.grid-artist { font-size: 7px; color: var(--muted); margin-bottom: 4px; }
+.grid-price { font-size: 10px; font-weight: 700; color: var(--text); }
+.grid-type { font-size: 7px; color: var(--muted); margin-top: 1px; }
+
+/* Bottom nav */
+.bottom-nav { background: var(--nav); padding: 10px 14px 14px; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid var(--border); }
+.btn { width: 22px; height: 22px; border-radius: 4px; background: var(--border); }
+.btn-active { width: 22px; height: 22px; border-radius: 4px; background: linear-gradient(135deg,#FF3CAC,#2B86C5); }
+.btn-plus { width: 32px; height: 32px; border-radius: 8px; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); display:flex;align-items:center;justify-content:center;color:white;font-size:18px;font-weight:300;line-height:1; }
+</style>
+
+<h2>Shop</h2>
+<p class="sub">Global shop feed — browse all listings.</p>
+
+<div class="phone">
+
+  <!-- Nav with cart -->
+  <div class="nav">
+    <span class="logo">Shop</span>
+    <div class="cart-btn">🛒 Cart <div class="cart-count">2</div></div>
+  </div>
+
+  <!-- Type filters -->
+  <div class="filters">
+    <div class="chip chip-active">All</div>
+    <div class="chip">Digital</div>
+    <div class="chip">Prints</div>
+    <div class="chip">Originals</div>
+    <div class="chip">Merch</div>
+  </div>
+
+  <!-- Featured -->
+  <div class="feat-hdr">
+    <div class="feat-title">Featured</div>
+    <div class="see-all">See all</div>
+  </div>
+  <div class="feat-scroll">
+    <div class="feat-card">
+      <div class="feat-img"></div>
+      <div class="feat-body">
+        <div class="feat-name">Moonlit Forest Print</div>
+        <div class="feat-artist"><div class="mini-av"><div class="mini-av-i"></div></div> elena</div>
+        <div class="feat-price">$45 <span>· Print</span></div>
+        <div class="buy-btn">Add to cart</div>
+      </div>
+    </div>
+    <div class="feat-card">
+      <div class="feat-img feat-img-2"></div>
+      <div class="feat-body">
+        <div class="feat-name">Golden Hour Study</div>
+        <div class="feat-artist"><div class="mini-av"><div class="mini-av-i"></div></div> marco</div>
+        <div class="feat-price">$120 <span>· Original</span></div>
+        <div class="buy-btn">Add to cart</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Browse grid -->
+  <div class="grid-hdr">
+    <div class="grid-title">Browse</div>
+  </div>
+  <div class="grid">
+    <div class="grid-card">
+      <div class="grid-img grid-img-2"></div>
+      <div class="grid-body">
+        <div class="grid-name">Spirit Fox</div>
+        <div class="grid-artist">by suki</div>
+        <div class="grid-price">$18</div>
+        <div class="grid-type">Digital download</div>
+      </div>
+    </div>
+    <div class="grid-card">
+      <div class="grid-img grid-img-3"></div>
+      <div class="grid-body">
+        <div class="grid-name">Neon City</div>
+        <div class="grid-artist">by priya</div>
+        <div class="grid-price">$35</div>
+        <div class="grid-type">Print</div>
+      </div>
+    </div>
+    <div class="grid-card">
+      <div class="grid-img"></div>
+      <div class="grid-body">
+        <div class="grid-name">Dream Sequence</div>
+        <div class="grid-artist">by elena</div>
+        <div class="grid-price">$22</div>
+        <div class="grid-type">Digital download</div>
+      </div>
+    </div>
+    <div class="grid-card">
+      <div class="grid-img grid-img-4"></div>
+      <div class="grid-body">
+        <div class="grid-name">Warrior Study</div>
+        <div class="grid-artist">by marco</div>
+        <div class="grid-price">$250</div>
+        <div class="grid-type">Original</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom nav -->
+  <div class="bottom-nav">
+    <div class="btn"></div>
+    <div class="btn"></div>
+    <div class="btn-plus">+</div>
+    <div class="btn-active"></div>
+    <div class="btn"></div>
+  </div>
+
+</div>
+
+<p class="sub">Does this layout feel right? Any changes?</p>

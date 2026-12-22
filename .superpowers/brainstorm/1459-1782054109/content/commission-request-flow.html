@@ -1,0 +1,214 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 16px; font-family: Inter, sans-serif; }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; }
+.sub { font-size: 11px; color: #6B5F88; text-align: center; max-width: 680px; }
+.row { display: flex; gap: 14px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.lbl { font-size: 9px; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+.arrow { font-size: 18px; color: var(--border); align-self: center; margin-top: -20px; }
+
+.phone { width: 220px; background: var(--bg); border-radius: 26px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 16px 50px rgba(0,0,0,0.8); }
+
+/* Shared nav */
+.nav { background: var(--nav); padding: 10px 13px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); }
+.back { font-size: 9px; color: var(--muted); }
+.nav-title { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: var(--text); }
+
+/* Avatar */
+.av { border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 2px; flex-shrink: 0; }
+.av-i { width: 100%; height: 100%; border-radius: 50%; background: #2A2040; }
+
+/* ── SCREEN 1: Artist detail / tier picker ── */
+.artist-hero { position: relative; height: 90px; overflow: hidden; }
+.hero-bg { position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 40%, rgba(120,75,160,0.5), transparent 65%), linear-gradient(135deg,#2A1838,#1A1030); }
+.hero-fade { position: absolute; bottom: 0; left: 0; right: 0; height: 50px; background: linear-gradient(transparent, rgba(8,6,15,0.97)); }
+.hero-info { position: absolute; bottom: 0; left: 0; right: 0; padding: 6px 12px; display: flex; align-items: flex-end; gap: 7px; }
+.hero-name { font-family: 'Playfair Display', serif; font-size: 12px; font-weight: 700; color: white; }
+.hero-style { font-size: 7px; color: rgba(240,235,248,0.45); margin-top: 1px; }
+
+.section { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.sec-label { font-size: 8px; font-weight: 600; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+
+/* Tier selector */
+.tier-opts { display: flex; flex-direction: column; gap: 6px; }
+.tier-opt { border: 1.5px solid var(--border); border-radius: 7px; padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; }
+.tier-opt-on { border-color: transparent; background: linear-gradient(var(--surface),var(--surface)) padding-box, linear-gradient(90deg,#FF3CAC,#2B86C5) border-box; }
+.tier-name { font-family: 'Playfair Display', serif; font-size: 10px; font-weight: 700; color: var(--text); }
+.tier-desc { font-size: 7px; color: var(--muted); margin-top: 1px; }
+.tier-price { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: var(--text); }
+
+/* Textarea */
+.field { width: 100%; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 8px 10px; font-size: 8px; color: var(--text); line-height: 1.5; resize: none; }
+.field-focus { border-color: #784BA0; }
+.field-label { font-size: 7.5px; color: var(--muted); margin-bottom: 5px; }
+
+/* Reference upload */
+.ref-row { display: flex; gap: 6px; }
+.ref-img { width: 48px; height: 48px; border-radius: 5px; background: var(--surface); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; font-size: 18px; flex-shrink: 0; }
+.ref-img-filled { background: linear-gradient(135deg,#241830,#1E2030); border-color: var(--border); }
+.ref-add { width: 48px; height: 48px; border-radius: 5px; border: 1px dashed var(--border); display: flex; align-items: center; justify-content: center; font-size: 20px; color: var(--muted); font-weight: 300; flex-shrink: 0; }
+
+/* Bottom bar */
+.bottom-bar { padding: 10px 12px 14px; background: var(--nav); border-top: 1px solid var(--border); }
+.total-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 8px; }
+.total-label { font-size: 8px; color: var(--muted); }
+.total-price { font-family: 'Playfair Display', serif; font-size: 17px; font-weight: 700; color: var(--text); }
+.submit-btn { width: 100%; padding: 10px 0; border-radius: 7px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; font-size: 10px; font-weight: 600; text-align: center; }
+
+/* ── SCREEN 2: Review & send ── */
+.review-block { padding: 10px 12px; border-bottom: 1px solid var(--border); }
+.review-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; border-bottom: 1px solid var(--border); }
+.review-row:last-child { border-bottom: none; }
+.rkey { font-size: 7.5px; color: var(--muted); }
+.rval { font-size: 8px; font-weight: 600; color: var(--text); }
+.rval-price { font-family: 'Playfair Display', serif; font-size: 13px; font-weight: 700; color: var(--text); }
+
+/* ── SCREEN 3: Sent confirmation ── */
+.confirm { padding: 28px 18px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.confirm-icon { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); display: flex; align-items: center; justify-content: center; font-size: 22px; margin-bottom: 4px; }
+.confirm-title { font-family: 'Playfair Display', serif; font-size: 16px; font-weight: 700; color: var(--text); line-height: 1.3; }
+.confirm-sub { font-size: 8.5px; color: var(--muted); line-height: 1.6; }
+.confirm-artist { display: flex; align-items: center; gap: 8px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 9px 12px; width: 100%; margin-top: 4px; }
+.confirm-name { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: var(--text); text-align: left; }
+.confirm-status { font-size: 7px; color: var(--muted); text-align: left; margin-top: 2px; }
+.confirm-btn { width: 100%; padding: 10px 0; border-radius: 7px; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); color: white; font-size: 10px; font-weight: 600; text-align: center; }
+.confirm-sec { width: 100%; padding: 9px 0; border-radius: 7px; border: 1px solid var(--border); color: var(--muted); font-size: 9px; text-align: center; }
+</style>
+
+<h2>Commission request flow</h2>
+<p class="sub">Browse → fill in details → review → sent</p>
+
+<div class="row">
+
+  <!-- Step 1: Tier + details -->
+  <div class="col">
+    <div class="phone">
+      <div class="nav"><span class="back">← Back</span><span class="nav-title">Request Commission</span></div>
+      <div class="artist-hero">
+        <div class="hero-bg"></div>
+        <div class="hero-fade"></div>
+        <div class="hero-info">
+          <div class="av" style="width:24px;height:24px;"><div class="av-i"></div></div>
+          <div><div class="hero-name">Elena Vasquez</div><div class="hero-style">Fantasy · Portrait · Character</div></div>
+        </div>
+      </div>
+
+      <!-- Tier picker -->
+      <div class="section">
+        <div class="sec-label">Choose a tier</div>
+        <div class="tier-opts">
+          <div class="tier-opt">
+            <div><div class="tier-name">Bust</div><div class="tier-desc">Head & shoulders, simple bg</div></div>
+            <div class="tier-price">$80</div>
+          </div>
+          <div class="tier-opt tier-opt-on">
+            <div><div class="tier-name">Half body</div><div class="tier-desc">Waist up, detailed bg</div></div>
+            <div class="tier-price">$140</div>
+          </div>
+          <div class="tier-opt">
+            <div><div class="tier-name">Full body</div><div class="tier-desc">Full figure, full scene</div></div>
+            <div class="tier-price">$220</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="section">
+        <div class="sec-label">Describe your idea</div>
+        <div class="field field-focus" style="height:52px;">A half-elf ranger in forest armour, holding a glowing bow, sunset lighting behind her…</div>
+      </div>
+
+      <!-- References -->
+      <div class="section" style="border-bottom:none;">
+        <div class="sec-label">Reference images <span style="font-weight:400;text-transform:none;letter-spacing:0;">(optional)</span></div>
+        <div class="ref-row">
+          <div class="ref-img ref-img-filled"></div>
+          <div class="ref-img ref-img-filled" style="background:linear-gradient(135deg,#1E2030,#2A2840);"></div>
+          <div class="ref-add">+</div>
+          <div class="ref-add" style="opacity:0.3;"></div>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <div class="total-row"><div class="total-label">Total</div><div class="total-price">$140</div></div>
+        <div class="submit-btn">Review & send →</div>
+      </div>
+    </div>
+    <div class="lbl">1 — Fill in details</div>
+  </div>
+
+  <div class="arrow">→</div>
+
+  <!-- Step 2: Review -->
+  <div class="col">
+    <div class="phone">
+      <div class="nav"><span class="back">← Back</span><span class="nav-title">Review Request</span></div>
+      <div class="artist-hero">
+        <div class="hero-bg"></div>
+        <div class="hero-fade"></div>
+        <div class="hero-info">
+          <div class="av" style="width:24px;height:24px;"><div class="av-i"></div></div>
+          <div><div class="hero-name">Elena Vasquez</div><div class="hero-style">Fantasy · Portrait · Character</div></div>
+        </div>
+      </div>
+
+      <div class="review-block">
+        <div class="sec-label" style="margin-bottom:6px;">Your request</div>
+        <div class="review-row"><span class="rkey">Tier</span><span class="rval">Half body</span></div>
+        <div class="review-row"><span class="rkey">Turnaround</span><span class="rval">7–14 days</span></div>
+        <div class="review-row"><span class="rkey">References</span><span class="rval">2 images</span></div>
+        <div class="review-row"><span class="rkey">Total</span><span class="rval-price">$140</span></div>
+      </div>
+
+      <div class="section">
+        <div class="sec-label">Your description</div>
+        <div style="font-size:8px;color:var(--muted);line-height:1.55;">A half-elf ranger in forest armour, holding a glowing bow, sunset lighting behind her…</div>
+      </div>
+
+      <div class="section" style="border-bottom:none;">
+        <div class="sec-label">References</div>
+        <div class="ref-row">
+          <div class="ref-img ref-img-filled"></div>
+          <div class="ref-img ref-img-filled" style="background:linear-gradient(135deg,#1E2030,#2A2840);"></div>
+        </div>
+      </div>
+
+      <div class="bottom-bar">
+        <div style="font-size:7.5px;color:var(--muted);margin-bottom:7px;line-height:1.5;">You won't be charged until Elena accepts. She has 72h to respond.</div>
+        <div class="submit-btn">Send request</div>
+      </div>
+    </div>
+    <div class="lbl">2 — Review & confirm</div>
+  </div>
+
+  <div class="arrow">→</div>
+
+  <!-- Step 3: Sent -->
+  <div class="col">
+    <div class="phone">
+      <div class="nav"><div style="width:24px;"></div><span class="nav-title" style="flex:1;text-align:center;">Request Sent</span><div style="width:24px;"></div></div>
+      <div class="confirm">
+        <div class="confirm-icon">✓</div>
+        <div class="confirm-title">Request sent<br>to Elena</div>
+        <div class="confirm-sub">She has 72 hours to accept or decline. You'll get a notification either way — no charge until she accepts.</div>
+        <div class="confirm-artist">
+          <div class="av" style="width:34px;height:34px;"><div class="av-i"></div></div>
+          <div>
+            <div class="confirm-name">Elena Vasquez</div>
+            <div class="confirm-status">Half body · $140 · Awaiting response</div>
+          </div>
+        </div>
+        <div style="height:1px;background:var(--border);width:100%;"></div>
+        <div class="confirm-btn">View in DMs →</div>
+        <div class="confirm-sec">Browse more artists</div>
+      </div>
+    </div>
+    <div class="lbl">3 — Confirmation</div>
+  </div>
+
+</div>
+
+<p class="sub" style="margin-top:4px;">Does this flow feel right? Any steps to add or change?</p>

@@ -1,0 +1,191 @@
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --bg: #0F0D14; --surface: #1C1825; --border: #2A2438; --text: #F0EBF8; --muted: #6B5F88; --nav: #16131E; }
+body { background: #08060F; padding: 24px 16px; display: flex; flex-direction: column; align-items: center; gap: 16px; font-family: Inter, sans-serif; }
+h2 { font-family: 'Playfair Display', serif; color: #F0EBF8; }
+.sub { font-size: 11px; color: #6B5F88; text-align: center; max-width: 560px; }
+.row { display: flex; gap: 14px; justify-content: center; align-items: flex-start; flex-wrap: wrap; }
+.col { display: flex; flex-direction: column; align-items: center; gap: 7px; }
+.lbl { font-size: 9px; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; }
+.arrow { font-size: 18px; color: var(--border); align-self: center; margin-top: -20px; }
+
+.phone { width: 220px; background: var(--bg); border-radius: 26px; border: 1.5px solid var(--border); overflow: hidden; box-shadow: 0 16px 50px rgba(0,0,0,0.8); }
+
+/* Nav */
+.nav { background: var(--nav); padding: 10px 13px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--border); }
+.nav-title { font-family: 'Playfair Display', serif; font-size: 14px; font-weight: 700; background: linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.back { font-size: 9px; color: var(--muted); }
+
+/* Avatar */
+.av { border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); padding: 2px; flex-shrink: 0; }
+.av-i { width: 100%; height: 100%; border-radius: 50%; }
+
+/* ── INBOX ── */
+.convo { display: flex; align-items: center; gap: 9px; padding: 10px 13px; border-bottom: 1px solid var(--border); }
+.convo:last-child { border-bottom: none; }
+.convo-body { flex: 1; min-width: 0; }
+.convo-top { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 3px; }
+.convo-name { font-family: 'Playfair Display', serif; font-size: 11px; font-weight: 700; color: var(--text); }
+.convo-name-unread { color: #F0EBF8; }
+.convo-time { font-size: 7px; color: var(--muted); }
+.convo-preview { font-size: 7.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.convo-preview-unread { color: rgba(240,235,248,0.7); }
+.unread-dot { width: 8px; height: 8px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#2B86C5); flex-shrink: 0; }
+.online-ring { position: absolute; bottom: 0; right: 0; width: 10px; height: 10px; border-radius: 50%; background: #48C878; border: 1.5px solid var(--bg); }
+
+/* Commission tag */
+.comm-tag { font-size: 6.5px; font-weight: 600; padding: 1px 5px; border-radius: 3px; background: rgba(120,75,160,0.2); color: #B090D8; border: 1px solid rgba(120,75,160,0.3); margin-right: 4px; }
+
+/* ── CHAT THREAD ── */
+.chat-header { background: var(--nav); padding: 9px 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border); }
+.chat-name { font-family: 'Playfair Display', serif; font-size: 12px; font-weight: 700; color: var(--text); }
+.chat-online { font-size: 7px; color: #48C878; }
+
+.messages { padding: 10px 12px; display: flex; flex-direction: column; gap: 7px; }
+.msg { max-width: 78%; }
+.msg-them { align-self: flex-start; }
+.msg-me   { align-self: flex-end; }
+.bubble { padding: 8px 10px; border-radius: 12px; font-size: 8px; line-height: 1.5; }
+.msg-them .bubble { background: var(--surface); color: var(--text); border-bottom-left-radius: 3px; border: 1px solid var(--border); }
+.msg-me   .bubble { background: linear-gradient(135deg,#2A1040,#1A1840); color: var(--text); border-bottom-right-radius: 3px; }
+.msg-time { font-size: 6.5px; color: var(--muted); margin-top: 3px; }
+.msg-them .msg-time { padding-left: 2px; }
+.msg-me   .msg-time { text-align: right; padding-right: 2px; }
+
+/* Image in message */
+.msg-img { width: 110px; height: 85px; border-radius: 8px; margin-bottom: 4px; }
+.mi1 { background: linear-gradient(135deg,#2A1838,#1E2040); }
+
+/* Input */
+.input-bar { display: flex; align-items: center; gap: 6px; padding: 7px 12px 13px; border-top: 1px solid var(--border); background: var(--nav); }
+.input-field { flex: 1; background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 7px 11px; font-size: 8px; color: var(--muted); }
+.attach-btn { font-size: 13px; color: var(--muted); flex-shrink: 0; }
+.send-btn { width: 28px; height: 28px; border-radius: 50%; background: linear-gradient(135deg,#FF3CAC,#2B86C5); flex-shrink: 0; }
+
+/* bnav */
+.bnav { background: var(--nav); padding: 9px 13px 13px; display: flex; justify-content: space-around; align-items: center; border-top: 1px solid var(--border); }
+.bi { width: 18px; height: 18px; border-radius: 4px; background: var(--border); }
+.bi-on { width: 18px; height: 18px; border-radius: 4px; background: linear-gradient(135deg,#FF3CAC,#2B86C5); }
+.bplus { width: 28px; height: 28px; border-radius: 7px; background: linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5); display:flex;align-items:center;justify-content:center;color:white;font-size:16px;font-weight:300;line-height:1; }
+</style>
+
+<h2>DMs — redesigned</h2>
+<p class="sub">Same layout as today, new visual skin.</p>
+
+<div class="row">
+
+  <!-- Inbox -->
+  <div class="col">
+    <div class="phone">
+      <div class="nav">
+        <span class="nav-title">Messages</span>
+        <div style="width:18px;height:18px;border-radius:4px;background:var(--border);"></div>
+      </div>
+
+      <div class="convo">
+        <div style="position:relative;">
+          <div class="av" style="width:36px;height:36px;"><div class="av-i"></div></div>
+          <div class="online-ring"></div>
+        </div>
+        <div class="convo-body">
+          <div class="convo-top">
+            <div class="convo-name convo-name-unread">Elena Vasquez</div>
+            <div class="convo-time">2m</div>
+          </div>
+          <div class="convo-preview convo-preview-unread"><span class="comm-tag">Commission</span>Here's the first sketch…</div>
+        </div>
+        <div class="unread-dot"></div>
+      </div>
+
+      <div class="convo">
+        <div class="av" style="width:36px;height:36px;"><div class="av-i" style="background:#1E2838;"></div></div>
+        <div class="convo-body">
+          <div class="convo-top"><div class="convo-name">Marco Silva</div><div class="convo-time">1h</div></div>
+          <div class="convo-preview">Thanks for the kind words!</div>
+        </div>
+      </div>
+
+      <div class="convo">
+        <div class="av" style="width:36px;height:36px;"><div class="av-i" style="background:#2A1818;"></div></div>
+        <div class="convo-body">
+          <div class="convo-top">
+            <div class="convo-name convo-name-unread">Priya Nakamura</div>
+            <div class="convo-time">3h</div>
+          </div>
+          <div class="convo-preview convo-preview-unread"><span class="comm-tag">Commission</span>Accepted! Starting soon.</div>
+        </div>
+        <div class="unread-dot"></div>
+      </div>
+
+      <div class="convo">
+        <div class="av" style="width:36px;height:36px;"><div class="av-i" style="background:#181E28;"></div></div>
+        <div class="convo-body">
+          <div class="convo-top"><div class="convo-name">Suki Arai</div><div class="convo-time">Yesterday</div></div>
+          <div class="convo-preview">Did you see my new piece? 🌙</div>
+        </div>
+      </div>
+
+      <div class="convo" style="border-bottom:none;">
+        <div class="av" style="width:36px;height:36px;"><div class="av-i" style="background:#202818;"></div></div>
+        <div class="convo-body">
+          <div class="convo-top"><div class="convo-name">Ravi Osei</div><div class="convo-time">2d</div></div>
+          <div class="convo-preview">Files are on the way!</div>
+        </div>
+      </div>
+
+      <div class="bnav"><div class="bi"></div><div class="bi"></div><div class="bplus">+</div><div class="bi-on"></div><div class="bi"></div></div>
+    </div>
+    <div class="lbl">Inbox</div>
+  </div>
+
+  <div class="arrow">→</div>
+
+  <!-- Chat thread -->
+  <div class="col">
+    <div class="phone">
+      <div class="chat-header">
+        <span class="back">← </span>
+        <div class="av" style="width:28px;height:28px;"><div class="av-i"></div></div>
+        <div style="flex:1;">
+          <div class="chat-name">Elena Vasquez</div>
+          <div class="chat-online">● Online</div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:2px;"><div style="width:3px;height:3px;border-radius:50%;background:var(--muted);"></div><div style="width:3px;height:3px;border-radius:50%;background:var(--muted);"></div><div style="width:3px;height:3px;border-radius:50%;background:var(--muted);"></div></div>
+      </div>
+
+      <div class="messages">
+        <div class="msg msg-them">
+          <div class="bubble">Hey! Got your commission request, love the concept ✨</div>
+          <div class="msg-time">Yesterday 2:14pm</div>
+        </div>
+        <div class="msg msg-me">
+          <div class="bubble">So excited! Take your time 🙏</div>
+          <div class="msg-time">Yesterday 2:30pm</div>
+        </div>
+        <div class="msg msg-them">
+          <div class="bubble">Here's the first rough — does this pose feel right?</div>
+          <div class="msg-time">2m ago</div>
+        </div>
+        <div class="msg msg-them" style="max-width:55%;">
+          <div class="msg-img mi1"></div>
+          <div class="msg-time">2m ago</div>
+        </div>
+        <div class="msg msg-me">
+          <div class="bubble">Yes! Love the energy of it 🔥</div>
+          <div class="msg-time">Just now</div>
+        </div>
+      </div>
+
+      <div class="input-bar">
+        <div class="attach-btn">📎</div>
+        <div class="input-field">Message…</div>
+        <div class="send-btn"></div>
+      </div>
+    </div>
+    <div class="lbl">Thread</div>
+  </div>
+
+</div>
+
+<p class="sub" style="margin-top:4px;">New visual skin on the existing DM layout. Good?</p>
