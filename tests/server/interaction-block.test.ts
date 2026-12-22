@@ -16,6 +16,7 @@ const db = {
   comment: { create: vi.fn(), deleteMany: vi.fn() },
   block: { deleteMany: vi.fn(), create: vi.fn(), findUnique: vi.fn() },
   follow: { deleteMany: vi.fn() },
+  notification: { deleteMany: vi.fn(), create: vi.fn() },
   $transaction: vi.fn(async (ops: unknown[]) => ops),
 }
 const asViewer = (id = "me") => createCaller({ session: { user: { id } } as never, prisma: db as never })
@@ -31,21 +32,24 @@ describe("interaction.toggleLike", () => {
     db.like.deleteMany.mockResolvedValue({ count: 1 })
     expect(await asViewer().interaction.toggleLike({ postId: "p1" })).toEqual({ liked: false })
     expect(db.like.create).not.toHaveBeenCalled()
+    expect(db.notification.deleteMany).toHaveBeenCalledWith({ where: { fromUserId: "me", type: "like:p1" } })
   })
 
   it("likes and notifies the post owner when no like existed", async () => {
     db.like.deleteMany.mockResolvedValue({ count: 0 })
-    db.post.findUnique.mockResolvedValue({ userId: "owner" })
+    db.post.findUnique.mockResolvedValue({ userId: "owner", user: { username: "ownername" } })
     expect(await asViewer().interaction.toggleLike({ postId: "p1" })).toEqual({ liked: true })
     expect(db.like.create).toHaveBeenCalledWith({ data: { userId: "me", postId: "p1" } })
-    expect(sendPushToUser).toHaveBeenCalledWith(db, "owner", expect.objectContaining({ body: "Liker liked your post" }))
+    expect(db.notification.create).toHaveBeenCalledWith({ data: { userId: "owner", fromUserId: "me", type: "like:p1", message: null } })
+    expect(sendPushToUser).toHaveBeenCalledWith(db, "owner", expect.objectContaining({ body: "Liker liked your post", url: "/@ownername/p1" }))
   })
 
   it("does not notify when liking your own post", async () => {
     db.like.deleteMany.mockResolvedValue({ count: 0 })
-    db.post.findUnique.mockResolvedValue({ userId: "me" })
+    db.post.findUnique.mockResolvedValue({ userId: "me", user: { username: "me" } })
     await asViewer().interaction.toggleLike({ postId: "p1" })
     expect(sendPushToUser).not.toHaveBeenCalled()
+    expect(db.notification.create).not.toHaveBeenCalled()
   })
 })
 
