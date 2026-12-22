@@ -50,6 +50,10 @@ model User {
   // sign-in is paused until loginLockedUntil. Reset on a correct password.
   failedLoginCount          Int                          @default(0)
   loginLockedUntil          DateTime?
+  // Settings → Appearance. themeMode: "seasons" (follow the calendar), "fixed" (always themeFixed), "off".
+  themeMode                 String                       @default("seasons")
+  themeFixed                String?
+  themeDecorations          Boolean                      @default(true)
   image                     String?
   createdAt                 DateTime                     @default(now())
   updatedAt                 DateTime                     @updatedAt

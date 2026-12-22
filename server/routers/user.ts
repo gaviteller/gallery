@@ -327,6 +327,38 @@ export const userRouter = router({
     }),
 
   /**
+   * Settings → Appearance choice for the signed-in user. Kept separate from `me` and
+   * falling back to the default, so a database that hasn't got the appearance columns yet
+   * (migration 20261222000000_appearance) can't break the rest of the account.
+   */
+  appearance: protectedProcedure.query(async ({ ctx }) => {
+    const fallback = { themeMode: "seasons", themeFixed: null as string | null, themeDecorations: true }
+    return ctx.prisma.user
+      .findUnique({ where: { id: ctx.session.user.id }, select: { themeMode: true, themeFixed: true, themeDecorations: true } })
+      .then((row) => row ?? fallback)
+      .catch(() => fallback)
+  }),
+
+  /** Settings → Appearance: follow the seasons, keep one theme, or turn themes off; decorations on/off. */
+  updateAppearance: protectedProcedure
+    .input(z.object({
+      mode: z.enum(["seasons", "fixed", "off"]),
+      fixedTheme: z.enum(["gallery", "christmas", "winter", "halloween", "spring"]).nullable(),
+      decorations: z.boolean(),
+    }))
+    .mutation(async ({ ctx, input }) => {
+      return ctx.prisma.user.update({
+        where: { id: ctx.session.user.id },
+        data: {
+          themeMode: input.mode,
+          themeFixed: input.mode === "fixed" ? input.fixedTheme ?? "gallery" : null,
+          themeDecorations: input.decorations,
+        },
+        select: { themeMode: true, themeFixed: true, themeDecorations: true },
+      })
+    }),
+
+  /**
    * Saves the Edit Profile form. A new profile photo or banner is AI-scanned
    * afterwards and reverted if inappropriate (see lib/ai-scan.ts → scanAvatar).
    * `bannerImage` is optional: leaving it out keeps the current banner.

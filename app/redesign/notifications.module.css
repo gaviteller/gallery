@@ -26,8 +26,8 @@
   height: 205px;
   border-radius: 50%;
   transform: rotate(-18deg);
-  border: 1px solid #d098dc56;
-  box-shadow: 0 7px 40px #b057de42, inset 0 -16px 36px #6295eb36;
+  border: 1px solid hsl(var(--gx-secondary-h, 289.4) var(--gx-secondary-s, 49.3%) 72.9% / 0.337);
+  box-shadow: 0 7px 40px hsl(var(--gx-secondary-h, 279.6) var(--gx-secondary-s, 67.2%) 60.6% / 0.259), inset 0 -16px 36px hsl(var(--gx-highlight-h, 217.7) var(--gx-highlight-s, 77.4%) 65.3% / 0.212);
 }
 .hero::after { right: -52px; top: -66px; opacity: .6; }
 .heroIcon {
@@ -36,11 +36,11 @@
   width: 55px;
   height: 55px;
   flex-shrink: 0;
-  color: #f8c4f2;
+  color: hsl(var(--gx-primary-h, 306.9) var(--gx-primary-s, 78.8%) 87.1%);
   border: 1px solid #a75a9c;
   border-radius: 17px;
-  background: linear-gradient(135deg, #71335f, #35285c);
-  box-shadow: 0 0 30px #d055aa28;
+  background: linear-gradient(135deg, hsl(var(--gx-primary-h, 317.4) var(--gx-primary-s, 37.8%) 32.2%), hsl(var(--gx-secondary-h, 255) var(--gx-secondary-s, 39.4%) 25.9%));
+  box-shadow: 0 0 30px hsl(var(--gx-primary-h, 318.5) var(--gx-primary-s, 56.7%) 57.5% / 0.157);
 }
 .title { min-width: 0; margin-right: auto; }
 .title h1 { font: 400 clamp(28px, 4vw, 52px)/1.05 Georgia, serif; letter-spacing: -.045em; }
@@ -54,7 +54,7 @@
   padding: 8px 13px;
   border: 1px solid #62436b;
   border-radius: 9px;
-  color: #f2ceef;
+  color: hsl(var(--gx-primary-h, 305) var(--gx-primary-s, 58.1%) 87.8%);
   background: #1d1528;
   white-space: nowrap;
 }
@@ -72,7 +72,7 @@
   background: #141321;
 }
 .filters button[aria-pressed='true'] { color: #fff; border-color: #af65a4; background: #392240; }
-.filters span { color: #ffd0f1; font-size: 11px; border-radius: 20px; padding: 2px 6px; background: #693968; }
+.filters span { color: hsl(var(--gx-primary-h, 317.9) var(--gx-primary-s, 100%) 90.8%); font-size: 11px; border-radius: 20px; padding: 2px 6px; background: #693968; }
 .group { margin-bottom: 24px; }
 .group h2 { margin: 0 0 11px 3px; color: #d6c5e2; font-size: 14px; }
 .group ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
@@ -95,8 +95,8 @@
   height: 43px;
   flex-shrink: 0;
   border-radius: 50%;
-  background: #30214e;
-  color: #dfaff9;
+  background: hsl(var(--gx-secondary-h, 260) var(--gx-secondary-s, 40.5%) 21.8%);
+  color: hsl(var(--gx-secondary-h, 278.9) var(--gx-secondary-s, 86%) 83.1%);
 }
 .avatar img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
 .avatar span {
@@ -110,19 +110,19 @@
   border: 2px solid #1b1626;
   border-radius: 50%;
   color: #f7e8ff;
-  background: #814eac;
+  background: hsl(var(--gx-secondary-h, 272.6) var(--gx-secondary-s, 37.6%) 49%);
 }
-.avatar span[data-kind='Likes'] { background: #a63774; }
-.avatar span[data-kind='Follows'] { background: #2d7292; }
+.avatar span[data-kind='Likes'] { background: hsl(var(--gx-primary-h, 327) var(--gx-primary-s, 50.2%) 43.3%); }
+.avatar span[data-kind='Follows'] { background: hsl(var(--gx-highlight-h, 199) var(--gx-highlight-s, 52.9%) 37.5%); }
 .message { flex: 1; min-width: 0; overflow-wrap: anywhere; line-height: 1.45; }
 .message p + p { color: #c2b0cc; margin-top: 3px; }
 .message small { display: block; margin-top: 5px; color: #aca2bc; }
 .art { width: 66px; height: 49px; object-fit: cover; border-radius: 7px; }
 .readButton { flex-shrink: 0; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 8px; color: #bb9ac8; }
-.row[data-unread='true'] .readButton { color: #ff85da; }
+.row[data-unread='true'] .readButton { color: hsl(var(--gx-primary-h, 318.2) var(--gx-primary-s, 100%) 76.1%); }
 .readButton:hover { background: #503454; }
-.empty { display: grid; justify-items: center; gap: 16px; padding: 36px 12px; color: #e7c4ef; border: 1px dashed #543d61; border-radius: 13px; }
-.notice { margin-bottom: 14px; color: #e6b7e8; }
+.empty { display: grid; justify-items: center; gap: 16px; padding: 36px 12px; color: hsl(var(--gx-secondary-h, 288.8) var(--gx-secondary-s, 57.3%) 85.3%); border: 1px dashed #543d61; border-radius: 13px; }
+.notice { margin-bottom: 14px; color: hsl(var(--gx-primary-h, 297.6) var(--gx-primary-s, 51.6%) 81.4%); }
 @media (max-width: 540px) {
   .hero { flex-wrap: wrap; gap: 12px; }
   .heroIcon { width: 42px; height: 42px; border-radius: 12px; }

@@ -4,20 +4,76 @@
     {
       "name": "gallery",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 3000,
+      "autoPort": false
+    },
+    {
+      "name": "gallery-3002",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3002"
+      ],
+      "port": 3002,
+      "autoPort": false
+    },
+    {
+      "name": "gallery-prod",
+      "runtimeExecutable": "node",
+      "runtimeArgs": [
+        "--env-file=.env.local",
+        "scripts/start-prod-local.mjs"
+      ],
+      "port": 3002,
+      "autoPort": false
+    },
+    {
+      "name": "gallery-localdb",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/dev-localdb.mjs"],
+      "port": 3004,
       "autoPort": false
     },
     {
       "name": "gallery-admin",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "../gallery-admin", "run", "dev"],
+      "runtimeArgs": [
+        "--prefix",
+        "../gallery-admin",
+        "run",
+        "dev"
+      ],
       "port": 3001
+    },
+    {
+      "name": "codex-feed-demo",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": [
+        "--prefix",
+        "C:/Users/gavri/AppData/Local/Temp/claude/C--Users-gavri-OneDrive-Documents-Projects-gallery/9ea6a17c-4213-4090-88fb-d8d852d5532d/scratchpad/gallery-feed-zip/gallery",
+        "run",
+        "dev",
+        "--",
+        "-p",
+        "3005"
+      ],
+      "port": 3005,
+      "autoPort": false
     },
     {
       "name": "mockup",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["serve", "C:/Users/gavri/OneDrive/Documents/Projects/gallery-admin/.claude/mockups"],
+      "runtimeArgs": [
+        "serve",
+        "C:/Users/gavri/OneDrive/Documents/Projects/gallery-admin/.claude/mockups"
+      ],
       "port": 4445,
       "autoPort": true
     }

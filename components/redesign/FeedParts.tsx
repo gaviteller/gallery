@@ -10,6 +10,7 @@ import StoryViewer from "@/components/StoryViewer"
 import { useShell, Avatar } from "./RedesignShell"
 import GalleryPaintDrips from "./GalleryPaintDrips"
 import AdCard, { useAds } from "./AdCard"
+import { SnowBurst } from "./SeasonalDecorations"
 
 export type FeedPostData = {
   id: string
@@ -35,6 +36,30 @@ export function timeAgo(date: Date): string {
 }
 
 /** The stories row: real stories from you and the people you follow. */
+/**
+ * Christmas: a closable greeting at the top of the feed inviting people to share holiday art.
+ * Closing it is remembered on this device for the rest of the year.
+ */
+export function HolidayBanner() {
+  const { theme, showDecorations } = useShell()
+  const storageKey = `gallery-holiday-banner-${new Date().getFullYear()}`
+  const [closed, setClosed] = useState(true) // start hidden; the browser decides after mount
+  useEffect(() => {
+    try { setClosed(localStorage.getItem(storageKey) === "closed") } catch { setClosed(false) }
+  }, [storageKey])
+  if (closed || !showDecorations || theme.decorations !== "christmas") return null
+  const close = () => {
+    setClosed(true)
+    try { localStorage.setItem(storageKey, "closed") } catch {}
+  }
+  return (
+    <div className="gx-holiday-banner" role="note">
+      <span>Happy holidays from Gallery. Made something for the season? Share it with <b>#holidayart</b>.</span>
+      <button onClick={close} aria-label="Close holiday message"><X size={16} /></button>
+    </div>
+  )
+}
+
 export function StoriesPanel() {
   const { me, openCreate } = useShell()
   const utils = trpc.useUtils()
@@ -93,7 +118,13 @@ export function FeedPost({ post, onLike, onOpen, onReport }: {
   onOpen: () => void
   onReport: () => void
 }) {
-  const { toast } = useShell()
+  const { toast, theme, showDecorations } = useShell()
+  // Christmas: liking a post pops a few snowflakes out of the heart (new key = replay).
+  const [snowBurstKey, setSnowBurstKey] = useState(0)
+  const likeWithSnow = () => {
+    if (!post.likedByMe && showDecorations && theme.decorations === "christmas") setSnowBurstKey((k) => k + 1)
+    onLike()
+  }
   const [following, setFollowing] = useState(post.isFollowing)
   const [menuOpen, setMenuOpen] = useState(false)
   const follow = trpc.follow.follow.useMutation({ onSuccess: () => setFollowing(true) })
@@ -142,8 +173,9 @@ export function FeedPost({ post, onLike, onOpen, onReport }: {
         <span className="artwork-label">{post.title}<span>{post.isAiGenerated ? "AI-GENERATED" : "ORIGINAL ARTWORK"}</span></span>
       </div>
       <div className="post-actions">
-        <button className={post.likedByMe ? "is-liked" : ""} aria-label={post.likedByMe ? "Unlike post" : "Like post"} aria-pressed={post.likedByMe} onClick={onLike}>
-          <Heart size={20} fill={post.likedByMe ? "currentColor" : "none"} />{post._count.likes.toLocaleString()}
+        <button className={post.likedByMe ? "is-liked" : ""} aria-label={post.likedByMe ? "Unlike post" : "Like post"} aria-pressed={post.likedByMe} onClick={likeWithSnow} style={{ position: "relative" }}>
+          <Heart size={20} fill={post.likedByMe ? "currentColor" : "none"} />
+          {snowBurstKey > 0 && <SnowBurst key={snowBurstKey} />}{post._count.likes.toLocaleString()}
         </button>
         <button aria-label="Comments" onClick={onOpen}><MessageCircle size={20} />{post._count.comments}</button>
         <button aria-label="Share post" onClick={copyLink}><Send size={19} /><span className="share-label">Share</span></button>

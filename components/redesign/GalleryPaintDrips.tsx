@@ -12,15 +12,17 @@ const silhouette='M0 0H1672V10Q1655 5 1649 14Q1644 20 1642 28Q1636 34 1631 23Q16
  * Default preserves its pink/blue/cyan colors. Event stops recolor the same
  * clipped paint with a color blend, retaining photographic light and depth.
  */
-export default function GalleryPaintDrips({theme,small=false}:{theme:PaintTheme;small?:boolean}){
- const uid=useId().replace(/:/g,'');const clip=`${uid}-shape`,gradient=`${uid}-palette`,glow=`${uid}-glow`,depth=`${uid}-depth`,center=`${uid}-center`,shine=`${uid}-shine`,feather=`${uid}-feather`,join=`${uid}-join`,centerClip=`${uid}-center-clip`;
- const event=theme.name!=='Gallery';
+/** candyCane (Christmas decorations): red-and-white stripes painted over the drips, keeping their shading. */
+export default function GalleryPaintDrips({theme,small=false,candyCane=false}:{theme:PaintTheme;small?:boolean;candyCane?:boolean}){
+ const uid=useId().replace(/:/g,'');const clip=`${uid}-shape`,gradient=`${uid}-palette`,glow=`${uid}-glow`,depth=`${uid}-depth`,center=`${uid}-center`,shine=`${uid}-shine`,feather=`${uid}-feather`,join=`${uid}-join`,centerClip=`${uid}-center-clip`,stripes=`${uid}-stripes`;
+ const event=theme.id!=='gallery';
  return <svg className={small?'paint paint-small':'paint'} viewBox="0 0 1672 110" preserveAspectRatio="none" aria-hidden="true" style={{isolation:'isolate'}}>
  <defs>
  <linearGradient id={center} gradientUnits="userSpaceOnUse" x1="466" y1="0" x2="1158" y2="0">{(event?theme.stops.map((color,i,arr)=>({color,offset:i/(arr.length-1)})):[{color:'#8312f3',offset:0},{color:'#6f15f1',offset:.078},{color:'#0861ec',offset:.208},{color:'#01a8f5',offset:.382},{color:'#0263f4',offset:.533},{color:'#0174f8',offset:.699},{color:'#1b3ef0',offset:.88},{color:'#1d39f6',offset:1}]).map((stop,i)=><stop key={i} offset={`${100*stop.offset}%`} stopColor={stop.color}/>)}</linearGradient>
  <linearGradient id={shine} x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fff" stopOpacity="0"/><stop offset=".28" stopColor="#052264" stopOpacity=".12"/><stop offset=".7" stopColor="#020620" stopOpacity=".5"/><stop offset="1" stopColor="#90dcff" stopOpacity=".3"/></linearGradient>
  <linearGradient id={join} gradientUnits="userSpaceOnUse" x1="466" y1="0" x2="1158" y2="0"><stop stopColor="white" stopOpacity="0"/><stop offset=".09" stopColor="white"/><stop offset=".91" stopColor="white"/><stop offset="1" stopColor="white" stopOpacity="0"/></linearGradient>
  <mask id={feather} maskUnits="userSpaceOnUse" x="466" y="0" width="692" height="100"><rect x="466" width="692" height="100" fill={`url(#${join})`}/></mask>
+ <pattern id={stripes} width="26" height="26" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><rect width="26" height="26" fill="#f3efe9"/><rect width="13" height="26" fill="#d42234"/></pattern>
  <clipPath id={centerClip}><path d={centerDrips}/></clipPath>
  <clipPath id={clip}><path d={silhouette}/></clipPath>
  <linearGradient id={gradient}>{theme.stops.map((color,i)=><stop key={i} offset={`${100*i/(theme.stops.length-1)}%`} stopColor={color}/>)}</linearGradient>
@@ -30,11 +32,12 @@ export default function GalleryPaintDrips({theme,small=false}:{theme:PaintTheme;
  <g data-layer="glow" opacity=".16" filter={`url(#${glow})`}><path d={silhouette} fill={`url(#${gradient})`}/></g>
  <g data-layer="silhouette" clipPath={`url(#${clip})`}>
  <image data-layer="reference-texture-and-highlights" href="/branding/gallery-paint-reference.png" x="0" y="0" width="1672" height="941" style={event?{filter:'grayscale(1)'}:undefined}/>
- {event&&<path data-layer="editable-gradient" d={silhouette} fill={`url(#${gradient})`} style={{mixBlendMode:'color'}}/>}
+ {event&&!candyCane&&<path data-layer="editable-gradient" d={silhouette} fill={`url(#${gradient})`} style={{mixBlendMode:'color'}}/>}
+ {candyCane&&<path data-layer="candy-cane" d={silhouette} fill={`url(#${stripes})`} style={{mixBlendMode:'hard-light'}} opacity=".9"/>}
  <path data-layer="internal-depth" d={silhouette} fill={`url(#${depth})`} opacity=".15"/>
  </g>
  <g data-layer="extended-center-drips" mask={`url(#${feather})`}>
- <path d={centerDrips} fill={`url(#${center})`}/>
+ <path d={centerDrips} fill={candyCane?`url(#${stripes})`:`url(#${center})`}/>
  <path d={centerDrips} fill={`url(#${shine})`}/>
  <g clipPath={`url(#${centerClip})`}><path d={centerDrips} fill="none" stroke="#b4eaff" strokeWidth="1.7" opacity=".65"/></g>
  <path d="M611 23L611 34M729 31L728 46Q729 53 734 50M952 29L952 52Q953 62 960 59M1073 25L1073 41" fill="none" stroke="#bcf5ff" strokeWidth="1.1" strokeLinecap="round" opacity=".48"/>

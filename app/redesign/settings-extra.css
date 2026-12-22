@@ -2,7 +2,7 @@
    pieces the real Settings page needs that Codex's prototype didn't have. */
 .gx-settings .settings-preview .gx-avatar-fallback,
 .gx-settings .profile-photo .gx-avatar-fallback {
-  width: 62px; height: 62px; border-radius: 50%; border: 2px solid #c382bb;
+  width: 62px; height: 62px; border-radius: 50%; border: 2px solid hsl(var(--gx-primary-h, 307.4) var(--gx-primary-s, 35.1%) 63.7%);
   display: grid; place-items: center; font: 700 22px Georgia, serif; color: #f2e5f7; background: #2b1f38; margin: 0;
 }
 .gx-settings .settings-loading { padding: 40px 24px; color: #c7add5; font-size: 13px; }
@@ -14,3 +14,28 @@
 .gx-settings .settings-blocked > span { flex: 1; min-width: 0; display: flex; flex-direction: column; }
 .gx-settings .settings-blocked small { color: #c7add5; font-size: 11px; }
 .gx-settings .settings-toggles > div:last-child { margin-top: 22px; }
+
+/* Settings → Appearance (theme choice). Colours use the page's accent variables so the
+   section itself shows the theme being chosen. */
+.gx-settings .appearance-options { display: grid; gap: 10px; margin-bottom: 8px; }
+.gx-settings .appearance-option {
+  border: 1px solid #4b3556; border-radius: 12px; padding: 13px 15px;
+  transition: border-color .15s, background-color .15s;
+}
+.gx-settings .appearance-option[data-selected] { border-color: var(--pink); background: color-mix(in srgb, var(--pink) 8%, transparent); }
+.gx-settings .appearance-option label { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; }
+.gx-settings .appearance-option input {
+  appearance: none; flex: 0 0 auto; width: 16px; height: 16px; margin: 2px 0 0;
+  border: 1.5px solid #956e9e; border-radius: 50%; cursor: pointer;
+}
+.gx-settings .appearance-option input:checked { border: 5px solid var(--pink); }
+.gx-settings .appearance-option input:focus-visible { outline: 2px solid var(--pink); outline-offset: 3px; }
+.gx-settings .appearance-option strong { display: block; font-size: 13px; color: #f2e5f7; }
+.gx-settings .appearance-option small { display: block; color: #c7add5; margin-top: 4px; font-size: 11px; line-height: 1.4; }
+.gx-settings .appearance-swatches { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 2px 28px; }
+.gx-settings .appearance-swatches button {
+  display: flex; align-items: center; gap: 7px; padding: 6px 11px 6px 7px;
+  border: 1px solid #4b3556; border-radius: 99px; color: #e6d8ee; font-size: 12px; background: #1a1424;
+}
+.gx-settings .appearance-swatches button[aria-checked="true"] { border-color: var(--pink); color: #fff; }
+.gx-settings .appearance-swatches i { width: 14px; height: 14px; border-radius: 50%; }

@@ -17,7 +17,9 @@ import React, { Suspense, useEffect, useState } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useSession, signOut } from "next-auth/react"
-import { Bell, Check, CircleUserRound, ImagePlus, KeyRound, LockKeyhole } from "lucide-react"
+import { Bell, Check, CircleUserRound, ImagePlus, KeyRound, LockKeyhole, Palette } from "lucide-react"
+import { galleryThemes, getSeasonalTheme, type ThemeId } from "@/components/redesign/galleryThemes"
+import { useThemePreference } from "@/components/redesign/useGalleryTheme"
 import { trpc } from "@/components/providers"
 import { uploadImage } from "@/lib/upload"
 import RedesignShell, { GallerySidebar, Avatar } from "@/components/redesign/RedesignShell"
@@ -26,6 +28,7 @@ const SECTIONS = [
   { label: "Edit profile", icon: CircleUserRound },
   { label: "Notifications", icon: Bell },
   { label: "Privacy", icon: LockKeyhole },
+  { label: "Appearance", icon: Palette },
   { label: "Account", icon: KeyRound },
 ] as const
 type Section = typeof SECTIONS[number]["label"]
@@ -160,7 +163,7 @@ function SettingsView() {
   return (
     <div className="desktop-layout settings-layout">
       <GallerySidebar />
-      <main className="settings-main" style={{ "--settings-gradient": "linear-gradient(115deg, #dc4aa1, #8756d8, #50bddd)" } as React.CSSProperties}>
+      <main className="settings-main" style={{ "--settings-gradient": "var(--gradient)" } as React.CSSProperties}>
         <header className="settings-hero">
           <div aria-hidden="true" className="settings-art"><span /></div>
           <h1>Settings</h1>
@@ -225,6 +228,7 @@ function SettingsView() {
             <div className="settings-card">
               <h2>{section}</h2>
               {section === "Notifications" && <NotificationSettings />}
+              {section === "Appearance" && <AppearanceSettings />}
               {section === "Privacy" && <PrivacySettings showRealName={!!user.showRealName} adOptOut={!!user.adTargetingOptOut} />}
               {section === "Account" && <AccountSettings email={user.email} sellingEnabled={!!user.sellingEnabled} />}
             </div>
@@ -242,6 +246,68 @@ function Toggle({ label, description, checked, disabled, onChange }: { label: st
       <span><strong>{label}</strong><small>{description}</small></span>
       <input type="checkbox" role="switch" checked={checked} disabled={disabled} onChange={(e) => onChange(e.target.checked)} />
     </label>
+  )
+}
+
+/**
+ * Settings → Appearance: follow the seasonal themes, keep one theme all year, or turn
+ * themes off; plus a switch for the decorations (lights, snow…). Saves on every change
+ * and updates the cached choice first, so the page re-themes instantly.
+ */
+function AppearanceSettings() {
+  const preference = useThemePreference()
+  const utils = trpc.useUtils()
+  const [error, setError] = useState("")
+  const save = trpc.user.updateAppearance.useMutation({
+    onMutate: (next) => {
+      setError("")
+      utils.user.appearance.setData(undefined, { themeMode: next.mode, themeFixed: next.fixedTheme, themeDecorations: next.decorations })
+    },
+    onError: () => {
+      setError("Your appearance choice couldn't be saved. Try again.")
+      void utils.user.appearance.invalidate()
+    },
+  })
+  const update = (change: Partial<{ mode: "seasons" | "fixed" | "off"; fixedTheme: ThemeId | null; decorations: boolean }>) =>
+    save.mutate({ mode: preference.mode, fixedTheme: preference.fixedTheme, decorations: preference.decorations, ...change })
+
+  const seasonNow = getSeasonalTheme()
+  const options = [
+    { mode: "seasons", title: "Follow the seasons", hint: seasonNow.id === "gallery" ? "Colours and decorations change for holidays." : `Colours and decorations change for holidays, like ${seasonNow.name} right now.` },
+    { mode: "fixed", title: "Always use one style", hint: "Pick one and keep it all year." },
+    { mode: "off", title: "Turn off themes", hint: "Always the normal Gallery look, with no decorations." },
+  ] as const
+
+  return (
+    <div className="settings-appearance">
+      <div className="appearance-options" role="radiogroup" aria-label="Theme">
+        {options.map((option) => {
+          const selected = preference.mode === option.mode
+          return (
+            <div key={option.mode} className="appearance-option" data-selected={selected || undefined}>
+              <label>
+                <input type="radio" name="theme-mode" checked={selected} onChange={() => update({ mode: option.mode, fixedTheme: option.mode === "fixed" ? preference.fixedTheme ?? "gallery" : null })} />
+                <span><strong>{option.title}</strong><small>{option.hint}</small></span>
+              </label>
+              {option.mode === "fixed" && selected && (
+                <div className="appearance-swatches" role="radiogroup" aria-label="Style to keep">
+                  {galleryThemes.map((theme) => (
+                    <button key={theme.id} type="button" role="radio" aria-checked={preference.fixedTheme === theme.id} onClick={() => update({ fixedTheme: theme.id })}>
+                      <i style={{ background: `linear-gradient(135deg, ${theme.stops.slice(0, 3).join(", ")})` }} aria-hidden="true" />{theme.name}
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
+          )
+        })}
+      </div>
+      <div className="settings-toggles">
+        <Toggle label="Decorations" description="Lights, snow and other holiday touches. The colours stay when this is off."
+          checked={preference.decorations} disabled={preference.mode === "off"} onChange={(on) => update({ decorations: on })} />
+      </div>
+      {error && <p className="settings-error" role="alert">{error}</p>}
+    </div>
   )
 }
 

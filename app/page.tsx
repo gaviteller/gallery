@@ -13,7 +13,7 @@ import { trpc } from "@/components/providers"
 import PostModal from "@/components/PostModal"
 import ReportModal from "@/components/ReportModal"
 import RedesignShell, { GallerySidebar } from "@/components/redesign/RedesignShell"
-import { StoriesPanel, FeedPost, FeedRightRail, type FeedPostData } from "@/components/redesign/FeedParts"
+import { HolidayBanner, StoriesPanel, FeedPost, FeedRightRail, type FeedPostData } from "@/components/redesign/FeedParts"
 import AdCard, { useAds } from "@/components/redesign/AdCard"
 import { useNewPosts, updateNewPost, removeNewPost } from "@/lib/new-posts"
 
@@ -106,6 +106,7 @@ function FeedColumn() {
 
   return (
     <main className="feed">
+      <HolidayBanner />
       <StoriesPanel />
       <div className="post-stream" aria-label="Scrollable post stream">
         <div className="feed-sort">

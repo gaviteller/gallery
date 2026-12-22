@@ -26,7 +26,7 @@ html body:has(.gx) { background: #090b16; overflow-x: hidden; }
 
 /* Links styled like the design's buttons. */
 .gx .post-menu a { display: flex; align-items: center; gap: 8px; font-size: 11px; padding: 10px; }
-.gx .tags a { font-size: 9px; padding: 5px 8px; border-radius: 4px; background: #211a30; color: #b494ce; }
+.gx .tags a { font-size: 9px; padding: 5px 8px; border-radius: 4px; background: #211a30; color: hsl(var(--gx-secondary-h, 273.1) var(--gx-secondary-s, 37.2%) 69.4%); }
 .gx .artist-row > a:nth-child(2) { min-width: 0; flex: 1; }
 .gx .right-rail footer a { color: inherit; }
 .gx .artwork-label:empty { display: none; }
@@ -40,12 +40,12 @@ html body:has(.gx) { background: #090b16; overflow-x: hidden; }
 .gx .gx-notifications .gallery-shell-notification-list > button { width: 100%; display: flex; align-items: center; gap: 10px; padding: 11px 14px; border-bottom: 1px solid #1d1b2a; text-align: left; font-size: 11px; }
 .gx .gx-notifications .gallery-shell-notification-list > p { padding: 24px 14px; text-align: center; color: var(--muted); font-size: 12px; margin: 0; }
 .gx .gx-notifications .gallery-system-avatar { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--gradient); font-weight: 800; flex: 0 0 auto; }
-.gx .gx-profile-menu a, .gx .gx-profile-menu button { display: block; color: #e592d3; font-size: 11px; margin-top: 10px; }
+.gx .gx-profile-menu a, .gx .gx-profile-menu button { display: block; color: hsl(var(--gx-primary-h, 313) var(--gx-primary-s, 61.5%) 73.5%); font-size: 11px; margin-top: 10px; }
 .gx .popover { z-index: 60; }
 
 .gx .gx-empty-note { font-size: 10px; color: var(--muted); margin: 14px 0; line-height: 1.6; }
-.gx .gx-error { color: #f58fa8; }
-.gx .composer-tools button:nth-child(2) svg { color: #a07ce4; }
+.gx .gx-error { color: hsl(var(--gx-primary-h, 345.3) var(--gx-primary-s, 83.6%) 76.1%); }
+.gx .composer-tools button:nth-child(2) svg { color: hsl(var(--gx-secondary-h, 260.8) var(--gx-secondary-s, 65.8%) 69%); }
 
 /* Feed: compact stories strip so posts get more room. */
 .gx-feed .stories-panel { padding: 10px 16px 9px; margin-bottom: 12px; }
@@ -66,8 +66,8 @@ html body:has(.gx) .auth-route-frame, html body:has(.gx) .auth-route-frame-inner
 .gx-profile .profile-portrait .profile-portrait-img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: flex; font-size: 30px; }
 .gx-profile .profile-actions > div { display: flex; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
 .gx .gx-post-overlay { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 6px; align-items: center; justify-content: center; padding: 10px; text-align: center; font-size: 11px; font-weight: 700; color: #fef08a; background: rgba(0,0,0,.6); }
-.gx .gx-post-overlay.removed { color: #f87171; }
-.gx .gx-post-overlay a { color: #c4a8ff; text-decoration: underline; }
+.gx .gx-post-overlay.removed { color: hsl(var(--gx-primary-h, 0) var(--gx-primary-s, 90.6%) 70.8%); }
+.gx .gx-post-overlay a { color: hsl(var(--gx-secondary-h, 259.3) var(--gx-secondary-s, 100%) 82.9%); text-decoration: underline; }
 .gx .gx-sheet-backdrop { position: fixed; inset: 0; z-index: 60; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(0,0,0,.6); }
 .gx .gx-sheet { width: 100%; max-width: 420px; max-height: 70vh; overflow-y: auto; padding: 18px; border: 1px solid var(--line, #3a2d4a); border-radius: 14px; background: var(--panel, #171826); }
 .gx .gx-sheet h2 { font-size: 15px; margin: 0 0 10px; }
@@ -111,10 +111,10 @@ html body:has(.gx) .auth-route-frame, html body:has(.gx) .auth-route-frame-inner
 .gx .gx-ad-copy { display: flex; flex-direction: column; gap: 6px; padding: 14px 16px 16px; }
 .gx .gx-ad-label { font-size: 10px; letter-spacing: 1.6px; text-transform: uppercase; color: var(--muted, #8f8ba6); }
 .gx .gx-ad-partner .gx-ad-label { color: #e0b65a; }
-.gx .gx-ad-artist_spotlight .gx-ad-label { color: #f263bd; }
+.gx .gx-ad-artist_spotlight .gx-ad-label { color: hsl(var(--gx-primary-h, 322.2) var(--gx-primary-s, 84.6%) 66.9%); }
 .gx .gx-ad-copy strong { font-size: 15px; font-weight: 600; }
 .gx .gx-ad-body { font-size: 12px; line-height: 1.5; color: var(--muted, #8f8ba6); }
-.gx .gx-ad-cta { display: inline-flex; align-items: center; gap: 5px; margin-top: 2px; font-size: 12px; color: #e592d3; }
+.gx .gx-ad-cta { display: inline-flex; align-items: center; gap: 5px; margin-top: 2px; font-size: 12px; color: hsl(var(--gx-primary-h, 313) var(--gx-primary-s, 61.5%) 73.5%); }
 .gx .gx-ad-banner { flex-direction: row; align-items: stretch; margin: 0 0 22px; }
 .gx .gx-ad-banner img { width: 38%; max-height: 190px; }
 .gx .gx-ad-banner .gx-ad-copy { justify-content: center; padding: 18px 22px; }
@@ -129,7 +129,7 @@ html body:has(.gx) .auth-route-frame, html body:has(.gx) .auth-route-frame-inner
 .gx-auth .spotlight-ad-backdrop { object-fit: cover; filter: blur(28px) brightness(.55) saturate(1.2); transform: scale(1.15); }
 .gx-auth .spotlight-ad-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,10,20,.15) 0%, rgba(9,10,20,.05) 35%, rgba(9,10,20,.82) 78%, rgba(9,10,20,.94) 100%); }
 .gx-auth .spotlight-ad-copy { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 28px 30px 28px; }
-.gx-auth .spotlight-ad-label { font-size: 10px; letter-spacing: 2.4px; color: #e7b8ea; background: rgba(9,10,20,.55); border: 1px solid #6e4a7388; border-radius: 20px; padding: 4px 10px; }
+.gx-auth .spotlight-ad-label { font-size: 10px; letter-spacing: 2.4px; color: hsl(var(--gx-primary-h, 296.4) var(--gx-primary-s, 54.3%) 82%); background: rgba(9,10,20,.55); border: 1px solid #6e4a7388; border-radius: 20px; padding: 4px 10px; }
 .gx-auth .spotlight-ad-headline { line-height: 1.06; letter-spacing: -1px; max-width: 16ch; text-wrap: balance; color: #fbf1fb; text-shadow: 0 2px 18px rgba(0,0,0,.55); }
 .gx-auth .spotlight-ad-body { max-width: 48ch; font-size: 14px; line-height: 1.5; color: #dccbe4; text-shadow: 0 1px 8px rgba(0,0,0,.6); }
 .gx-auth .spotlight-ad .spotlight-action { margin-top: 6px; background: rgba(9,10,20,.55); }

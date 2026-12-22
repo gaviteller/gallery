@@ -14,7 +14,8 @@ import { AtSign, CheckCircle2, LoaderCircle, AlertCircle, Sparkles, Users, Paint
 import { trpc } from "@/components/providers"
 import GalleryLogo from "@/components/redesign/GalleryLogo"
 import GalleryPaintDrips from "@/components/redesign/GalleryPaintDrips"
-import { galleryThemes, getActiveTheme } from "@/components/redesign/galleryThemes"
+import { themeAccentVars } from "@/components/redesign/galleryThemes"
+import { useGalleryTheme } from "@/components/redesign/useGalleryTheme"
 import { Avatar } from "@/components/redesign/RedesignShell"
 
 const INTERESTS = [
@@ -26,7 +27,8 @@ const STAGES = ["Identity", "Role", "Interests", "Artists"]
 export default function OnboardingPage() {
   const router = useRouter()
   const { data: session, update, status } = useSession()
-  const [theme, setTheme] = useState(galleryThemes[0])
+  const { theme, showDecorations } = useGalleryTheme()
+  const christmas = showDecorations && theme.decorations === "christmas"
   const [step, setStep] = useState(1)
   const [username, setUsername] = useState("")
   const [agreedToTerms, setAgreedToTerms] = useState(false)
@@ -36,7 +38,6 @@ export default function OnboardingPage() {
   const [pending, setPending] = useState<string[]>([])
   const [error, setError] = useState("")
 
-  useEffect(() => { setTheme(getActiveTheme()) }, [])
   useEffect(() => { if (status === "unauthenticated") router.push("/signin") }, [status, router])
   const hasUsername = !!session?.user?.username
 
@@ -82,10 +83,10 @@ export default function OnboardingPage() {
   const reassurance = step === 1 ? (hasUsername ? "A few small choices. A more personal Gallery." : "Your username must be unique.") : step === 2 ? "You can update this later in Settings." : step === 3 ? "A little inspiration, picked by you." : "You can discover and follow more artists anytime."
 
   return (
-    <div className="gx gx-onboarding">
+    <div className="gx gx-onboarding" data-theme={theme.id} data-decor={christmas ? "christmas" : undefined} style={themeAccentVars(theme)}>
       <header className="onboarding-header">
-        <GalleryPaintDrips theme={theme} />
-        <Link href="/" className="gallery-brand" aria-label="Gallery"><GalleryLogo theme={theme} /></Link>
+        <GalleryPaintDrips theme={theme} candyCane={christmas} />
+        <Link href="/" className="gallery-brand" aria-label="Gallery"><GalleryLogo theme={theme} santaHat={christmas} /></Link>
         <span className="header-note">A little setup. A world of possibility.</span>
       </header>
       <main className="onboarding-main">

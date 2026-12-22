@@ -17,25 +17,26 @@ import TermsContent from "@/components/TermsContent"
 import { isAtLeast13 } from "@/lib/age"
 import GalleryLogo from "./GalleryLogo"
 import GalleryPaintDrips from "./GalleryPaintDrips"
-import { galleryThemes, getActiveTheme } from "./galleryThemes"
+import { themeAccentVars } from "./galleryThemes"
+import { useGalleryTheme } from "./useGalleryTheme"
 import { useAds, adStyle, AD_FONTS, AD_SIZES, type AdData } from "./AdCard"
 
 type Mode = "signin" | "signup" | "forgot"
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export default function AuthShell({ mode }: { mode: Mode }) {
-  const [theme, setTheme] = useState(galleryThemes[0])
+  const { theme, showDecorations } = useGalleryTheme()
+  const christmas = showDecorations && theme.decorations === "christmas"
   const [googleEnabled, setGoogleEnabled] = useState(false)
   useEffect(() => {
-    setTheme(getActiveTheme())
     getProviders().then((providers) => setGoogleEnabled(!!providers?.google)).catch(() => {})
   }, [])
 
   return (
-    <div className="gx gx-auth">
+    <div className="gx gx-auth" data-theme={theme.id} data-decor={christmas ? "christmas" : undefined} style={themeAccentVars(theme)}>
       <header className="auth-header">
-        <GalleryPaintDrips theme={theme} />
-        <Link className="brand" href="/" aria-label="Gallery home"><GalleryLogo theme={theme} /></Link>
+        <GalleryPaintDrips theme={theme} candyCane={christmas} />
+        <Link className="brand" href="/" aria-label="Gallery home"><GalleryLogo theme={theme} santaHat={christmas} /></Link>
         <div className="header-note"><span />A home for every kind of artist.</div>
       </header>
       <main className={`auth-layout ${mode === "signup" ? "signup-layout" : ""}`}>
