@@ -12,7 +12,7 @@ export default function ShopItemPage({
   params: Promise<{ username: string; itemId: string }>
 }) {
   const { username, itemId } = use(params)
-  const displayUsername = username.startsWith("@") ? username.slice(1) : username
+  const displayUsername = decodeURIComponent(username).replace(/^@/, "")
   const { data: session } = useSession()
   const { items: cartItems, dispatch } = useCart()
   const [checkoutError, setCheckoutError] = useState<string | null>(null)

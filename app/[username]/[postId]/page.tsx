@@ -171,12 +171,12 @@ export default function PostDetailPage({ params }: { params: Promise<{ username:
         {/* Caption zone */}
         <div style={{ padding: "13px 14px 11px", borderBottom: "1px solid var(--border)" }}>
           {post.title && (
-            <div style={{ fontFamily: "'Playfair Display',serif", fontSize: 14, fontWeight: 700, color: "var(--text)", lineHeight: 1.3, marginBottom: 4 }}>
+            <div style={{ fontFamily: "'Playfair Display',serif", fontSize: 14, fontWeight: 700, color: "var(--text)", lineHeight: 1.3, overflowWrap: "anywhere", marginBottom: 4 }}>
               {post.title}
             </div>
           )}
           {post.description && (
-            <div style={{ fontFamily: "Inter,sans-serif", fontSize: 10, color: "#9080B8", lineHeight: 1.5 }}>
+            <div style={{ fontFamily: "Inter,sans-serif", fontSize: 10, color: "#9080B8", lineHeight: 1.5, overflowWrap: "anywhere" }}>
               {post.description}
             </div>
           )}
@@ -213,7 +213,7 @@ export default function PostDetailPage({ params }: { params: Promise<{ username:
                 <div style={{ fontSize: 9, fontWeight: 600, color: "var(--text)", fontFamily: "Inter,sans-serif" }}>
                   {c.user.name ?? `@${c.user.username}`}
                 </div>
-                <div style={{ fontSize: 9, color: "var(--muted)", marginTop: 2, lineHeight: 1.4, fontFamily: "Inter,sans-serif" }}>{c.text}</div>
+                <div style={{ fontSize: 9, color: "var(--muted)", marginTop: 2, lineHeight: 1.4, overflowWrap: "anywhere", fontFamily: "Inter,sans-serif" }}>{c.text}</div>
                 <div style={{ fontSize: 8, color: "#4A3F68", marginTop: 3, fontFamily: "Inter,sans-serif" }}>{timeAgo(c.createdAt)}</div>
               </div>
             </div>

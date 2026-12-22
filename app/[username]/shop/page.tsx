@@ -47,7 +47,8 @@ export default function ArtistShopPage({
   params: Promise<{ username: string }>
 }) {
   const { username } = use(params)
-  const displayUsername = username.startsWith("@") ? username.slice(1) : username
+  // The address can arrive encoded ("%40name"), so decode it before removing the "@".
+  const displayUsername = decodeURIComponent(username).replace(/^@/, "")
   const { data: session } = useSession()
   const { items: cartItems, count: cartCount, dispatch } = useCart()
   const [cartOpen, setCartOpen] = useState(false)

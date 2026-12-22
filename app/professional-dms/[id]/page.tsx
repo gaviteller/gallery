@@ -212,6 +212,8 @@ function CommissionThread({ id, userId }: { id: string; userId: string }) {
   const isBuyer = commission.buyerId === userId
   const otherParty = isArtist ? commission.buyer : commission.artist
   const isClosed = CLOSED.includes(commission.status)
+  // A finished commission is closed for chat, but the buyer can still leave their one rating.
+  const canRate = isBuyer && commission.status === "COMPLETE" && commission.buyerRating === null
   const refPhotos = commission.referencePhotos as string[]
   const dropdownSelections = commission.dropdownSelections as Record<string, string>
   const heroBg = otherParty?.bannerImage
@@ -325,7 +327,7 @@ function CommissionThread({ id, userId }: { id: string; userId: string }) {
       </div>
 
       {/* Action bar — compact, status-specific */}
-      {!isClosed && (
+      {(!isClosed || canRate) && (
         <div style={{ flexShrink: 0, padding: "10px 14px", borderTop: "1px solid var(--border)", background: "var(--nav)" }}>
 
           {/* Artist: accept or decline PENDING */}
@@ -433,7 +435,7 @@ function CommissionThread({ id, userId }: { id: string; userId: string }) {
           )}
 
           {/* Rating — buyer, COMPLETE, not yet rated */}
-          {isBuyer && commission.status === "COMPLETE" && commission.buyerRating === null && (
+          {canRate && (
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
               <div style={{ display: "flex", gap: 3 }}>
                 {[1, 2, 3, 4, 5].map(star => (

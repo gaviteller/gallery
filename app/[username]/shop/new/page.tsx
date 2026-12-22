@@ -12,7 +12,8 @@ export default function NewListingPage({
   params: Promise<{ username: string }>
 }) {
   const { username } = use(params)
-  const displayUsername = username.startsWith("@") ? username.slice(1) : username
+  // The address can arrive encoded ("%40name"), so decode it before removing the "@".
+  const displayUsername = decodeURIComponent(username).replace(/^@/, "")
   const { data: session, status } = useSession()
   const router = useRouter()
 

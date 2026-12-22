@@ -193,3 +193,6 @@ textarea::placeholder {
     flex-shrink: 0;
   }
 }
+
+/* Long words or links people type wrap instead of pushing the page wider than the screen. */
+h1, h2, h3, p, .artwork-label { overflow-wrap: anywhere; }
