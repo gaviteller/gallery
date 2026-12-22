@@ -1,4 +1,4 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import "./globals.css"
 import "./gallery-feed.css"
 import "./gallery-final.css"
@@ -18,7 +18,13 @@ const FONTS_URL = "https://fonts.googleapis.com/css2?family=Inter:wght@100..900&
 export const metadata: Metadata = {
   title: "Gallery",
   description: "The platform built for every kind of creator",
+  // Home-screen app on iPhone/iPad (Android and desktop read app/manifest.ts).
+  appleWebApp: { capable: true, title: "Gallery", statusBarStyle: "black-translucent" },
+  icons: { apple: "/apple-touch-icon.png" },
 }
+
+// Colours the phone's status bar / browser toolbar to match the site.
+export const viewport: Viewport = { themeColor: "#090b16" }
 
 export default function RootLayout({
   children,
