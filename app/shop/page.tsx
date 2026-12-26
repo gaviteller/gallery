@@ -16,7 +16,7 @@ import { useCart } from "@/lib/cart"
 import { PAYMENTS_LIVE, PAYMENTS_SOON } from "@/lib/payments"
 import ProtectedArtwork from "@/components/ProtectedArtwork"
 import RedesignShell, { GallerySidebar, Avatar, useShell } from "@/components/redesign/RedesignShell"
-import { timeAgo } from "@/components/redesign/FeedParts"
+import { timeAgo } from "@/lib/time-ago"
 
 const CATEGORIES = ["All", "Digital", "Prints", "Originals", "Merch", "Stickers", "Wallpapers", "Brushes", "Commissions"] as const
 const money = (dollars: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" }).format(dollars)

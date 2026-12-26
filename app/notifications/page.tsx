@@ -14,7 +14,7 @@ import { useSession } from "next-auth/react"
 import { Bell, Brush, CheckCheck, Circle, Heart, MessageCircle, Settings2, Sparkles, UserPlus } from "lucide-react"
 import { trpc } from "@/components/providers"
 import RedesignShell, { GallerySidebar, Avatar } from "@/components/redesign/RedesignShell"
-import { timeAgo } from "@/components/redesign/FeedParts"
+import { timeAgo } from "@/lib/time-ago"
 import { notificationLink, notificationText } from "@/lib/notification-text"
 
 const FILTERS = ["All", "Unread", "Likes", "Follows", "Messages", "Commissions", "Gallery"] as const

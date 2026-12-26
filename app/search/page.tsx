@@ -15,7 +15,8 @@ import { useSession } from "next-auth/react"
 import { SlidersHorizontal, X, ArrowDownWideNarrow, ArrowRight, Heart, Sparkles } from "lucide-react"
 import { trpc } from "@/components/providers"
 import ProtectedArtwork from "@/components/ProtectedArtwork"
-import RedesignShell, { GallerySidebar, Avatar } from "@/components/redesign/RedesignShell"
+import { useReturnToScroll } from "@/lib/use-return-to-scroll"
+import RedesignShell, { GallerySidebar, Avatar, opensOnTop, useShell } from "@/components/redesign/RedesignShell"
 import AdCard, { useAds } from "@/components/redesign/AdCard"
 import { FeedRightRail } from "@/components/redesign/FeedParts"
 
@@ -90,6 +91,7 @@ function Discover() {
   const { data: risingStars } = trpc.discovery.risingStars.useQuery({ limit: 12 })
   const { data: forYou, isLoading } = trpc.discovery.forYou.useQuery({ limit: 24 })
   const artworks = forYou?.items ?? []
+  useReturnToScroll("explore", artworks.length > 0)
   return (
     <>
       <ArtistRow title="Rising Stars" artists={risingStars?.items ?? []} />
@@ -165,6 +167,8 @@ function ArtistRow({ title, subtitle, artists }: { title: string; subtitle?: str
 }
 
 function ArtworkGrid({ title, subtitle, artworks, loading }: { title: string; subtitle?: string; artworks: ArtworkSummary[]; loading: boolean }) {
+  const { openPost } = useShell()
+  const utils = trpc.useUtils()
   return (
     <section className="explore-section">
       <div className="section-heading grid-heading">
@@ -174,19 +178,20 @@ function ArtworkGrid({ title, subtitle, artworks, loading }: { title: string; su
         <div className="art-grid">
           {artworks.map((artwork) => {
             const href = `/@${artwork.user.username}/${artwork.id}`
+            const open = (e: React.MouseEvent) => opensOnTop(e, () => openPost({ id: artwork.id, username: artwork.user.username, image: artwork.image, onDeleted: () => { utils.discovery.forYou.invalidate(); utils.search.posts.invalidate() } }))
             const caption = artwork.description?.split("\n")[0] || "Untitled"
             return (
               <article className="art-card" key={artwork.id}>
-                <Link className="art-card-image" href={href} aria-label={`View ${caption}`}>
+                <Link className="art-card-image" href={href} onClick={open} aria-label={`View ${caption}`}>
                   <ProtectedArtwork src={artwork.image} alt={caption} />
                   <span className="image-view">View artwork</span>
                 </Link>
                 <div className="art-card-body">
-                  <Link className="art-title" href={href}>{caption}</Link>
+                  <Link className="art-title" href={href} onClick={open}>{caption}</Link>
                   <div className="art-artist-row">
                     <Link className="art-artist" href={`/@${artwork.user.username}`}><span>@{artwork.user.username}</span></Link>
                   </div>
-                  {artwork._count && <div className="art-stats"><Link href={href}><Heart size={15} />{artwork._count.likes.toLocaleString()}</Link></div>}
+                  {artwork._count && <div className="art-stats"><Link href={href} onClick={open}><Heart size={15} />{artwork._count.likes.toLocaleString()}</Link></div>}
                 </div>
               </article>
             )

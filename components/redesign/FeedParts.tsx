@@ -2,12 +2,13 @@
 /** Pieces of the redesigned Feed page (Codex design), each wired to real data. */
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { Heart, MessageCircle, Send, MoreHorizontal, Check, Flag, Link as LinkIcon, Plus, ArrowRight, ArrowUpRight, Sparkles, Eye, ChevronsRight, ChevronsLeft, X } from "lucide-react"
+import { Heart, MessageCircle, Send, MoreHorizontal, Check, Flag, Link as LinkIcon, Plus, ArrowUpRight, Sparkles, Eye, X } from "lucide-react"
 import { trpc } from "@/components/providers"
 import MentionText from "@/components/MentionText"
-import ProtectedArtwork from "@/components/ProtectedArtwork"
 import StoryViewer from "@/components/StoryViewer"
-import { useShell, Avatar } from "./RedesignShell"
+import { useShell, Avatar, opensOnTop } from "./RedesignShell"
+import LikeableArtwork from "./LikeableArtwork"
+import { timeAgo } from "@/lib/time-ago"
 import GalleryPaintDrips from "./GalleryPaintDrips"
 import AdCard, { useAds } from "./AdCard"
 import { SnowBurst } from "./SeasonalDecorations"
@@ -27,15 +28,6 @@ export type FeedPostData = {
   user: { id: string; username: string | null; name: string | null; image: string | null }
 }
 
-export function timeAgo(date: Date): string {
-  const seconds = Math.floor((Date.now() - new Date(date).getTime()) / 1000)
-  if (seconds < 60) return "just now"
-  if (seconds < 3600) return `${Math.floor(seconds / 60)}m ago`
-  if (seconds < 86400) return `${Math.floor(seconds / 3600)}h ago`
-  return `${Math.floor(seconds / 86400)}d ago`
-}
-
-/** The stories row: real stories from you and the people you follow. */
 /**
  * Christmas: a closable greeting at the top of the feed inviting people to share holiday art.
  * Closing it is remembered on this device for the rest of the year.
@@ -60,19 +52,24 @@ export function HolidayBanner() {
   )
 }
 
+/** The stories row: yours first, then the people you follow. */
 export function StoriesPanel() {
   const { me, openCreate } = useShell()
   const utils = trpc.useUtils()
   const { data: groups = [] } = trpc.story.getFeed.useQuery(undefined, { enabled: !!me })
   const [viewing, setViewing] = useState<(typeof groups)[number] | null>(null)
+  const haveOwn = groups.some((group) => group.username === me?.username)
 
   return (
     <section className="stories-panel panel">
-      <div className="section-heading">
-        <h2>Stories</h2>
-        <button onClick={() => document.querySelector(".stories-track")?.scrollBy({ left: 270, behavior: "smooth" })}>See All <ArrowRight size={13} /></button>
-      </div>
+      <h2>Stories</h2>
       <div className="stories-track">
+        {me && !haveOwn && (
+          <button className="story your-story" onClick={() => openCreate("Story")}>
+            <span className="story-ring"><Avatar src={me.image} name={me.name} className="" /><i><Plus size={14} /></i></span>
+            <span>Your Story</span>
+          </button>
+        )}
         {groups.map((group) => {
           const isMe = group.userId === me?.username || group.username === me?.username
           const hasStory = group.stories.length > 0
@@ -97,7 +94,7 @@ export function StoriesPanel() {
 export function FeedPost({ post, onLike, onOpen, onReport }: {
   post: FeedPostData
   onLike: () => void
-  onOpen: () => void
+  onOpen: (focusComment?: boolean) => void
   onReport: () => void
 }) {
   const { toast, theme, showDecorations } = useShell()
@@ -140,7 +137,7 @@ export function FeedPost({ post, onLike, onOpen, onReport }: {
           {menuOpen && <>
             <button className="menu-dismiss" aria-label="Close post menu" onClick={() => setMenuOpen(false)} />
             <div className="post-menu">
-              <Link href={postUrl}><Eye size={14} />View post</Link>
+              <Link href={postUrl} onClick={(e) => opensOnTop(e, () => { setMenuOpen(false); onOpen() })}><Eye size={14} />View post</Link>
               <button onClick={copyLink}><LinkIcon size={14} />Copy link</button>
               {!post.isOwnPost && (post.viewerHasReported
                 ? <button disabled><Flag size={14} />Reported</button>
@@ -151,7 +148,9 @@ export function FeedPost({ post, onLike, onOpen, onReport }: {
       </div>
       {post.description && <p className="post-caption"><MentionText text={post.description} /></p>}
       <div className="artwork-wrap">
-        <Link href={postUrl}><ProtectedArtwork src={post.image} alt={post.title ?? post.description ?? `Artwork by ${displayName}`} className="artwork" /></Link>
+        <Link href={postUrl} onClick={(e) => { if (e.detail === 0) opensOnTop(e, () => onOpen()); else if (!e.metaKey && !e.ctrlKey && !e.shiftKey) e.preventDefault() }}>
+          <LikeableArtwork src={post.image} alt={post.title ?? post.description ?? `Artwork by ${displayName}`} onTap={() => onOpen()} onDoubleTap={() => { if (!post.likedByMe) likeWithSnow() }} />
+        </Link>
         <span className="artwork-label">{post.title}{post.isAiGenerated && <span>AI-GENERATED</span>}</span>
       </div>
       <div className="post-actions">
@@ -159,13 +158,24 @@ export function FeedPost({ post, onLike, onOpen, onReport }: {
           <Heart size={20} fill={post.likedByMe ? "currentColor" : "none"} />
           {snowBurstKey > 0 && <SnowBurst key={snowBurstKey} />}{post._count.likes.toLocaleString()}
         </button>
-        <button aria-label="Comments" onClick={onOpen}><MessageCircle size={20} />{post._count.comments}</button>
+        <button aria-label="Comments" onClick={() => onOpen(true)}><MessageCircle size={20} />{post._count.comments}</button>
         <button aria-label="Share post" onClick={copyLink}><Send size={19} /><span className="share-label">Share</span></button>
       </div>
       {hashtags.length > 0 && (
         <div className="tags">{hashtags.map((tag) => <Link key={tag} href={`/search?q=${encodeURIComponent(tag)}`}>{tag}</Link>)}</div>
       )}
     </article>
+  )
+}
+
+/** Stands in for a post while the feed loads. */
+export function FeedPostSkeleton() {
+  return (
+    <div className="feed-post panel" aria-hidden="true">
+      <div className="post-header"><span className="pv-skeleton pv-skeleton-avatar" /><span className="pv-skeleton pv-skeleton-line" /></div>
+      <div className="pv-skeleton pv-skeleton-art" style={{ width: "100%" }} />
+      <div className="post-actions"><span className="pv-skeleton pv-skeleton-line" /></div>
+    </div>
   )
 }
 
@@ -176,46 +186,43 @@ export function FeedRightRail() {
   const { data: suggested } = trpc.discovery.risingStars.useQuery({ limit: showAll ? 8 : 3, excludeFollowed: true })
   const { data: trending } = trpc.discovery.trendingTags.useQuery({ limit: 5 })
   const sidebarAd = useAds("SIDEBAR")[0]
-  // The viewer can shrink the rail to a thin strip or remove it; remembered on this device.
+  // Hiding this column is remembered on this device.
   const railRef = useRef<HTMLElement>(null)
-  const [mode, setMode] = useState<"open" | "collapsed" | "hidden">("open")
-  useEffect(() => { try { const saved = localStorage.getItem("gx.rightRail"); if (saved === "collapsed" || saved === "hidden") setMode(saved) } catch {} }, [])
+  const [hidden, setHidden] = useState(false)
+  useEffect(() => { try { setHidden(localStorage.getItem("gx.rightRail") === "hidden") } catch {} }, [])
   useEffect(() => {
     const root = railRef.current?.closest(".gx")
-    root?.classList.toggle("rail-collapsed", mode === "collapsed")
-    root?.classList.toggle("rail-hidden", mode === "hidden")
-    try { localStorage.setItem("gx.rightRail", mode) } catch {}
-    return () => { root?.classList.remove("rail-collapsed", "rail-hidden") }
-  }, [mode])
+    root?.classList.toggle("rail-hidden", hidden)
+    return () => root?.classList.remove("rail-hidden")
+  }, [hidden])
+  const changeHidden = (next: boolean) => {
+    setHidden(next)
+    try { localStorage.setItem("gx.rightRail", next ? "hidden" : "open") } catch {}
+  }
 
-  if (mode !== "open") {
+  if (hidden) {
     return (
-      <aside ref={railRef} className={`right-rail gx-rail-${mode}`}>
-        <button className="gx-rail-toggle" onClick={() => setMode("open")} aria-label="Show suggestions sidebar" title="Show sidebar"><ChevronsLeft size={16} /></button>
+      <aside ref={railRef} className="right-rail gx-rail-hidden">
+        <button className="gx-show-rail" onClick={() => changeHidden(false)}>Show suggestions</button>
       </aside>
     )
   }
 
   return (
     <aside ref={railRef} className="right-rail">
-      <div className="gx-rail-controls">
-        <button onClick={() => setMode("collapsed")} aria-label="Shrink sidebar" title="Shrink"><ChevronsRight size={15} /></button>
-        <button onClick={() => setMode("hidden")} aria-label="Remove sidebar" title="Remove"><X size={15} /></button>
-      </div>
-      {/* Both lists stay hidden until there is something to show in them. */}
-      {!!suggested?.items.length && <section className="suggested">
+      <section className="suggested">
         <div className="section-heading"><h2>Suggested for you</h2><button onClick={() => setShowAll(!showAll)}>{showAll ? "Show less" : "See All"}</button></div>
-        {suggested.items.map((artist) => <SuggestedArtist key={artist.id} artist={artist} />)}
-      </section>}
-      {!!trending?.items.length && <section className="trending">
+        {suggested?.items.map((artist) => <SuggestedArtist key={artist.id} artist={artist} />)}
+      </section>
+      <section className="trending">
         <div className="section-heading"><h2><Sparkles size={16} /> Trending now</h2><span className="eyebrow">THIS MONTH</span></div>
-        {trending.items.slice(0, 5).map((item, index) => (
+        {trending?.items.slice(0, 5).map((item, index) => (
           <Link className="trend-row" key={item.tag} href={`/search?q=${encodeURIComponent("#" + item.tag)}`}>
             <span className="trend-number">0{index + 1}</span><strong>#{item.tag}</strong>
             <span>{item.count}<ArrowUpRight size={11} /></span>
           </Link>
         ))}
-      </section>}
+      </section>
       {sidebarAd && <AdCard ad={sidebarAd} />}
       <section className="promo panel">
         <GalleryPaintDrips theme={theme} small />
@@ -223,7 +230,7 @@ export function FeedRightRail() {
         <button className="gradient-button" onClick={() => openCreate()}>Create Something<ArrowUpRight size={16} /></button>
       </section>
       <footer>
-        <Link href="/terms">Terms</Link> · <Link href="/privacy">Privacy</Link> · <Link href="/dmca">DMCA</Link>
+        <Link href="/terms">Terms</Link> · <Link href="/privacy">Privacy</Link> · <Link href="/dmca">DMCA</Link> · <button className="gx-hide-rail" onClick={() => changeHidden(true)}>Hide sidebar</button>
         <br /><span>© 2026 Gallery</span>
       </footer>
     </aside>

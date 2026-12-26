@@ -11,7 +11,7 @@ export default function MentionText({ text }: { text: string }) {
         if (/^@[a-zA-Z0-9_]+$/.test(part)) {
           return (
             <Link key={i} href={`/@${part.slice(1)}`}
-              className="text-blue-500 hover:underline font-medium"
+              className="gx-tag hover:underline font-medium"
               onClick={(e) => e.stopPropagation()}>
               {part}
             </Link>
@@ -19,8 +19,8 @@ export default function MentionText({ text }: { text: string }) {
         }
         if (/^#[a-zA-Z0-9_]+$/.test(part)) {
           return (
-            <Link key={i} href={`/hashtag/${part.slice(1).toLowerCase()}`}
-              className="text-blue-500 hover:underline font-medium"
+            <Link key={i} href={`/search?q=${encodeURIComponent(part)}`}
+              className="gx-tag hover:underline font-medium"
               onClick={(e) => e.stopPropagation()}>
               {part}
             </Link>

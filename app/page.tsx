@@ -10,10 +10,10 @@ import { useRouter } from "next/navigation"
 import { Fragment, useEffect, useRef, useState } from "react"
 import { ArrowDownWideNarrow, Sparkles } from "lucide-react"
 import { trpc } from "@/components/providers"
-import PostModal from "@/components/PostModal"
 import ReportModal from "@/components/ReportModal"
-import RedesignShell, { GallerySidebar } from "@/components/redesign/RedesignShell"
-import { HolidayBanner, StoriesPanel, FeedPost, FeedRightRail, type FeedPostData } from "@/components/redesign/FeedParts"
+import RedesignShell, { GallerySidebar, useShell } from "@/components/redesign/RedesignShell"
+import { HolidayBanner, StoriesPanel, FeedPost, FeedPostSkeleton, FeedRightRail, type FeedPostData } from "@/components/redesign/FeedParts"
+import { useReturnToScroll } from "@/lib/use-return-to-scroll"
 import AdCard, { useAds } from "@/components/redesign/AdCard"
 import { useNewPosts, updateNewPost, removeNewPost } from "@/lib/new-posts"
 
@@ -38,15 +38,23 @@ export default function FeedPage() {
   )
 }
 
+// Coming back to the feed within a few minutes shows the same feed, so you land where you left off.
+const SNAPSHOT_LIFETIME_MS = 5 * 60 * 1000
+let snapshot = 0
+function currentSnapshot() {
+  if (Date.now() - snapshot > SNAPSHOT_LIFETIME_MS) snapshot = Date.now()
+  return snapshot
+}
+
 function FeedColumn() {
   const utils = trpc.useUtils()
-  const [openPost, setOpenPost] = useState<FeedPostData | null>(null)
+  const { openPost } = useShell()
   const [reportingPostId, setReportingPostId] = useState<string | null>(null)
   const [mostLovedFirst, setMostLovedFirst] = useState(false)
   const sentinelRef = useRef<HTMLDivElement>(null)
 
   // Ranking is frozen to when the page opened so it doesn't reshuffle while scrolling or liking.
-  const [feedSnapshotTime] = useState(() => Date.now())
+  const [feedSnapshotTime] = useState(currentSnapshot)
   const feedQueryInput = { asOf: feedSnapshotTime }
   const { data, isLoading, error, fetchNextPage, hasNextPage, isFetchingNextPage } = trpc.post.getFeed.useInfiniteQuery(
     feedQueryInput,
@@ -72,10 +80,27 @@ function FeedColumn() {
       })
       return { previous }
     },
+    onSuccess: (_result, { postId }) => utils.interaction.getPostData.invalidate({ postId }),
     onError: (_error, input, context) => {
       updateNewPost(input.postId, (post) => ({ ...post, likedByMe: !post.likedByMe, _count: { ...post._count, likes: post._count.likes + (post.likedByMe ? -1 : 1) } }))
       if (context?.previous) utils.post.getFeed.setInfiniteData(feedQueryInput, context.previous)
     },
+  })
+
+  /** Changes one post on screen, without asking the server. */
+  const changePost = (postId: string, change: (post: FeedPostData) => FeedPostData) => {
+    updateNewPost(postId, change)
+    utils.post.getFeed.setInfiniteData(feedQueryInput, (old) => old && {
+      ...old,
+      pages: old.pages.map((page) => ({ ...page, posts: page.posts.map((post) => (post.id === postId ? { ...post, ...change(post as FeedPostData) } : post)) })) as typeof old.pages,
+    })
+  }
+
+  const showPost = (post: FeedPostData, focusComment?: boolean) => openPost({
+    id: post.id, username: post.user.username, image: post.image, focusComment,
+    onLikeChange: (liked) => changePost(post.id, (p) => (p.likedByMe === liked ? p : { ...p, likedByMe: liked, _count: { ...p._count, likes: p._count.likes + (liked ? 1 : -1) } })),
+    onCommentCountChange: (by) => changePost(post.id, (p) => ({ ...p, _count: { ...p._count, comments: Math.max(0, p._count.comments + by) } })),
+    onDeleted: () => { removeNewPost(post.id); utils.post.getFeed.invalidate() },
   })
 
   useEffect(() => {
@@ -95,6 +120,7 @@ function FeedColumn() {
   const ranked = (data?.pages.flatMap((page) => page.posts) ?? []) as FeedPostData[]
   const posts = [...newPosts, ...ranked.filter((p) => !newIds.has(p.id))]
   const shownPosts = mostLovedFirst ? [...newPosts, ...posts.slice(newPosts.length).sort((a, b) => b._count.likes - a._count.likes)] : posts
+  useReturnToScroll("feed", posts.length > 0)
   const feedAds = useAds("FEED")
   const adEvery = Math.max(3, feedAds[0]?.frequency ?? 8)
   // Ad goes after every `adEvery` posts. A short feed still gets one, after the 2nd post (or the last).
@@ -108,11 +134,11 @@ function FeedColumn() {
     <main className="feed">
       <HolidayBanner />
       <StoriesPanel />
-      <div className="post-stream" aria-label="Scrollable post stream">
+      <div className="post-stream" aria-label="Posts">
         <div className="feed-sort">
           <button style={{ marginLeft: "auto" }} onClick={() => setMostLovedFirst(!mostLovedFirst)}><ArrowDownWideNarrow size={14} />{mostLovedFirst ? "Most loved" : "For you"}</button>
         </div>
-        {isLoading && <div className="end-note">Loading…</div>}
+        {isLoading && [0, 1].map((i) => <FeedPostSkeleton key={i} />)}
         {error && <div className="empty panel"><h2>Couldn’t load the feed.</h2><p>{error.message}</p></div>}
         {!isLoading && !error && posts.length === 0 && (
           <div className="empty panel"><Sparkles /><h2>No artwork yet.</h2><p>Follow artists from Explore to fill your feed.</p></div>
@@ -123,7 +149,7 @@ function FeedColumn() {
           <FeedPost
             post={post}
             onLike={() => toggleLike.mutate({ postId: post.id })}
-            onOpen={() => setOpenPost(post)}
+            onOpen={(focusComment) => showPost(post, focusComment)}
             onReport={() => setReportingPostId(post.id)}
           />
           </Fragment>
@@ -139,16 +165,6 @@ function FeedColumn() {
           postId={reportingPostId}
           onClose={() => setReportingPostId(null)}
           onReported={() => { setReportingPostId(null); utils.post.getFeed.invalidate() }}
-        />
-      )}
-      {openPost && (
-        <PostModal
-          post={{ ...openPost, pinned: false }}
-          profileUser={{ username: openPost.user.username, name: openPost.user.name, image: openPost.user.image }}
-          isOwn={openPost.isOwnPost}
-          autoFocusComment
-          onClose={() => setOpenPost(null)}
-          onDelete={(id) => { removeNewPost(id); utils.post.getFeed.invalidate(); setOpenPost(null) }}
         />
       )}
     </main>

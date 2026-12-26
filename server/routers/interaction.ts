@@ -192,6 +192,7 @@ export const interactionRouter = router({
         body: `${commenterName}: ${input.text.slice(0, 80)}`,
         tag: `comment-${input.postId}`,
       }))
+      return { id: comment.id }
     }),
 
   /** Deletes a comment — only its author can. Silently does nothing otherwise. */

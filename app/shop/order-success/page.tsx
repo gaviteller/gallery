@@ -1,5 +1,6 @@
 "use client"
 
+import { CheckCircle2 } from "lucide-react"
 import Link from "next/link"
 import { useCart } from "@/lib/cart"
 import { useEffect } from "react"
@@ -18,7 +19,7 @@ export default function OrderSuccessPage() {
       style={{ background: "var(--bg)" }}
     >
       <div className="max-w-md mx-auto px-6 text-center">
-        <div className="text-5xl mb-4">🎉</div>
+        <CheckCircle2 size={48} strokeWidth={1.5} className="mx-auto mb-4 text-white" aria-hidden="true" />
         <h1 className="text-2xl font-bold text-white mb-3">Purchase complete!</h1>
         <p className="text-sm mb-2" style={{ color: "rgba(255,255,255,0.6)" }}>
           Check your email for your download link. It expires in 24 hours.

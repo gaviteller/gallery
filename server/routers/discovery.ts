@@ -178,7 +178,25 @@ export const discoveryRouter = router({
         .slice(0, input.limit)
         .map(({ u }) => toArtistCard(u))
 
-      return { items, total: candidates.length }
+      // Suggestions shouldn't run dry when few people joined lately: top up with
+      // longer-standing artists. (Rising Stars on Explore stays new artists only.)
+      if (input.excludeFollowed && items.length < input.limit) {
+        const established = await ctx.prisma.user.findMany({
+          where: {
+            createdAt: { lt: ninetyDaysAgo },
+            username: { not: null },
+            posts: { some: { status: "PUBLISHED" } },
+            bannedUntil: null,
+            ...(hiddenUserIds.size > 0 ? { id: { notIn: [...hiddenUserIds] } } : {}),
+          },
+          select: CANDIDATE_SELECT,
+          take: input.limit - items.length,
+          orderBy: { followers: { _count: "desc" } },
+        })
+        items.push(...(established as ScoredCandidate[]).map(toArtistCard))
+      }
+
+      return { items, total: items.length }
     }),
 
   spotlight: publicProcedure

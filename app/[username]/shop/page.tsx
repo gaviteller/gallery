@@ -1,5 +1,6 @@
 "use client"
 
+import { CreditCard } from "lucide-react"
 import { use, useState } from "react"
 import { trpc } from "@/components/providers"
 import { useSession } from "next-auth/react"
@@ -7,7 +8,7 @@ import Link from "next/link"
 import Image from "next/image"
 import { useCart } from "@/lib/cart"
 import CartDrawer from "@/components/CartDrawer"
-import { PAYMENTS_LIVE, PAYMENTS_SOON } from "@/lib/payments"
+import { PAYMENTS_LIVE } from "@/lib/payments"
 
 function ConnectBanner() {
   const utils = trpc.useUtils()
@@ -23,7 +24,7 @@ function ConnectBanner() {
       className="rounded-2xl p-4 mb-6 flex items-start gap-3"
       style={{ background: "rgba(255, 180, 0, 0.08)", border: "1px solid rgba(255, 180, 0, 0.2)" }}
     >
-      <span className="text-xl">⚡</span>
+      <CreditCard size={20} className="text-white/70" aria-hidden="true" />
       <div className="flex-1 min-w-0">
         <p className="text-sm font-semibold text-white mb-1">Connect Stripe to receive payouts</p>
         <p className="text-xs mb-3" style={{ color: "rgba(255,255,255,0.5)" }}>
