@@ -11,7 +11,7 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { signIn, getProviders } from "next-auth/react"
-import { Mail, ArrowRight, ArrowLeft, LoaderCircle, ShieldCheck, Paintbrush, Eye, EyeOff, LockKeyhole, UserRound, AtSign, CheckCircle2, XCircle, CalendarDays, Check, ArrowDown, KeyRound, AlertCircle, Sparkles, X, ArrowUpRight } from "lucide-react"
+import { Mail, ArrowRight, ArrowLeft, LoaderCircle, Paintbrush, Eye, EyeOff, LockKeyhole, UserRound, AtSign, CheckCircle2, XCircle, CalendarDays, Check, ArrowDown, KeyRound, AlertCircle, Sparkles, X, ArrowUpRight } from "lucide-react"
 import { trpc } from "@/components/providers"
 import TermsContent from "@/components/TermsContent"
 import { isAtLeast13 } from "@/lib/age"
@@ -37,7 +37,7 @@ export default function AuthShell({ mode }: { mode: Mode }) {
       <header className="auth-header">
         <GalleryPaintDrips theme={theme} candyCane={christmas} />
         <Link className="brand" href="/" aria-label="Gallery home"><GalleryLogo theme={theme} santaHat={christmas} /></Link>
-        <div className="header-note"><span />A home for every kind of artist.</div>
+        
       </header>
       <main className={`auth-layout ${mode === "signup" ? "signup-layout" : ""}`}>
         <SpotlightCarousel />
@@ -107,7 +107,6 @@ function SignInPanel({ googleEnabled }: { googleEnabled: boolean }) {
     <aside className="signin-column">
       <div className="signin-panel">
         <span className="form-emblem"><Paintbrush size={22} /></span>
-        <span className="panel-kicker">YOUR NEXT CHAPTER STARTS HERE</span>
         <h2>Sign in to Gallery</h2>
         <p className="form-tagline">ANYONE CAN BE AN ARTIST</p>
         {justReset && <StatusMessage kind="success">Password reset — sign in with your new password.</StatusMessage>}
@@ -130,7 +129,6 @@ function SignInPanel({ googleEnabled }: { googleEnabled: boolean }) {
         </form>
         <p className="signup-copy">No account? <Link href="/signup">Sign up</Link></p>
       </div>
-      <p className="signin-footnote"><ShieldCheck size={12} /> A little inspiration. A place to belong.</p>
     </aside>
   )
 }
@@ -185,7 +183,7 @@ function SignUpPanel({ googleEnabled }: { googleEnabled: boolean }) {
   }
 
   const textFields = [
-    { id: "name", label: "Full name", icon: UserRound, placeholder: "What should we call you?", auto: "name", type: "text" },
+    { id: "name", label: "Full name", icon: UserRound, placeholder: "Your name", auto: "name", type: "text" },
     { id: "email", label: "Email address", icon: Mail, placeholder: "you@example.com", auto: "email", type: "email" },
   ] as const
 
@@ -193,7 +191,6 @@ function SignUpPanel({ googleEnabled }: { googleEnabled: boolean }) {
     <aside className="signin-column signup-column">
       <div className="signin-panel signup-panel">
         <span className="form-emblem"><Paintbrush size={20} /></span>
-        <span className="panel-kicker">THERE’S ROOM FOR YOUR KIND OF ART</span>
         <h2>Create your account</h2>
         <p className="form-tagline">ANYONE CAN BE AN ARTIST</p>
         {googleEnabled && <GoogleButton label="Sign up with Google" callbackUrl="/onboarding" />}
@@ -236,7 +233,6 @@ function SignUpPanel({ googleEnabled }: { googleEnabled: boolean }) {
         </form>
         <p className="signup-copy">Already have an account? <Link href="/signin">Sign in</Link></p>
       </div>
-      <p className="signin-footnote"><ShieldCheck size={12} /> A home for every kind of artist.</p>
       {termsOpen && <TermsModal onClose={() => setTermsOpen(false)} onAccept={() => setAgreed(true)} />}
     </aside>
   )
@@ -250,7 +246,7 @@ function TermsModal({ onClose, onAccept }: { onClose: () => void; onAccept: () =
   return (
     <dialog className="terms-dialog" ref={dialogRef} onCancel={onClose} onClick={(e) => { if (e.target === dialogRef.current) onClose() }}>
       <div className="terms-header">
-        <span className="eyebrow">GALLERY COMMUNITY</span><h2>Terms of Service</h2>
+        <h2>Terms of Service</h2>
         <button aria-label="Close Terms of Service" className="close-modal" onClick={onClose}><X size={19} /></button>
       </div>
       <p className="terms-instruction"><ArrowDown size={13} />Read to the end to enable agreement.</p>
@@ -276,19 +272,16 @@ function ForgotPasswordPanel() {
     <aside className="signin-column">
       <div className="signin-panel forgot-panel">
         <span className="form-emblem"><KeyRound size={23} /></span>
-        <span className="panel-kicker">LET’S GET YOU BACK TO CREATING</span>
         <h2>Forgot your password?</h2>
-        <p className="form-tagline">YOUR INSPIRATION IS STILL HERE</p>
         {sent ? (
           <div className="reset-sent">
-            <StatusMessage kind="success">Check your inbox.</StatusMessage>
-            <h3>A fresh start is on its way.</h3>
+            <h3>Check your email</h3>
             <p>If <strong>{email}</strong> belongs to an account, we’ve sent a link to reset your password. It works for 1 hour.</p>
             <button className="text-action" onClick={() => forgotPassword.reset()}>Try another email</button>
           </div>
         ) : (
           <>
-            <p className="reset-intro">It happens to the best of us. Enter your email and we’ll help you find your way back.</p>
+            <p className="reset-intro">Enter your email and we’ll send you a link to reset it.</p>
             <form noValidate onSubmit={(e) => {
               e.preventDefault()
               if (!EMAIL_PATTERN.test(email.trim())) { setError("Enter a valid email address."); return }
@@ -306,9 +299,8 @@ function ForgotPasswordPanel() {
           </>
         )}
         <Link className="back-to-signin" href="/signin"><ArrowLeft size={15} />Back to sign in</Link>
-        <div className="reset-help"><span>New around here?</span><Link href="/signup">Find your creative home →</Link></div>
+        <div className="reset-help"><span>New around here?</span><Link href="/signup">Create an account</Link></div>
       </div>
-      <p className="signin-footnote"><ShieldCheck size={12} /> A fresh start. The same creative you.</p>
     </aside>
   )
 }
@@ -379,19 +371,16 @@ function SpotlightCarousel() {
 
   return (
     <section className={`spotlight ${slide?.kind === "ad" ? "has-ad" : ""}`} aria-label="Gallery Spotlight" onMouseEnter={() => setPaused(true)} onMouseLeave={() => setPaused(false)}>
-      <div className="spotlight-label"><span><Sparkles size={13} /> GALLERY SPOTLIGHT</span><span className="curated-label">A WORLD OF ORIGINALS</span></div>
+      <div className="spotlight-label"><span><Sparkles size={13} /> GALLERY SPOTLIGHT</span></div>
       {slide?.kind === "ad" ? (
         <SpotlightAd ad={slide.ad} external={adExternal} onClick={() => recordClick.mutate({ id: slide.ad.id })} />
       ) : (
         <div className="spotlight-slide">
           <div className="slide-category"><span>FEATURED ARTWORK</span></div>
-          <h1>Where imagination finds a home.</h1>
-          <p className="slide-description">Discover new work from artists across Gallery.</p>
+          <h1>Art from Gallery</h1>
           {slide && (
             <div className="spotlight-art">
               <img src={slide.image} alt={slide.alt} />
-              <span className="art-frame-corner" aria-hidden="true">✧</span>
-              <span className="artwork-index">ORIGINAL PERSPECTIVES</span>
             </div>
           )}
           {slide && (
@@ -412,7 +401,6 @@ function SpotlightCarousel() {
           <div className="carousel-position"><span>{String(index + 1).padStart(2, "0")}<i>/ {String(slides.length).padStart(2, "0")}</i></span></div>
         </div>
       )}
-      <p className="spotlight-note">For the makers. The dreamers. The beautifully curious. <span>✦</span></p>
     </section>
   )
 }

@@ -104,7 +104,7 @@ export default function RedesignShell({ wrapperClass, children }: { wrapperClass
         {children}
         <MobileBottomNav />
         {createMode === "Image" && <CreatePostDialog onClose={() => setCreateMode(null)} onStory={() => setCreateMode("Story")} />}
-        {toastMessage && <div role="status" className="toast">✦ {toastMessage}</div>}
+        {toastMessage && <div role="status" className="toast">{toastMessage}</div>}
       </div>
       {createMode === "Story" && (
         <StoryUpload onClose={() => setCreateMode(null)} onSuccess={() => { setCreateMode(null); setToastMessage("Your story is live.") }} />
@@ -138,11 +138,10 @@ function GalleryHeader() {
       <Link href="/" className="logo-link" aria-label="Gallery home"><GalleryLogo theme={theme} santaHat={showDecorations && theme.decorations === "christmas"} /></Link>
       <form className="search" role="search" onSubmit={(e) => { e.preventDefault(); router.push(query.trim() ? `/search?q=${encodeURIComponent(query.trim())}` : "/search") }}>
         <Search size={18} />
-        <input id="gallery-search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search art, artists, and inspiration..." />
+        <input id="gallery-search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search art and artists" />
         <kbd>⌘ K</kbd>
       </form>
       <div className="header-actions">
-        <span className="live-label"><i /> A space for your imagination</span>
         <Link className="icon-button mobile-search" aria-label="Search" href="/search"><Search size={20} /></Link>
         <button className="icon-button notification" aria-label="Notifications" aria-expanded={popover === "notifications"} onClick={() => setPopover(popover === "notifications" ? "" : "notifications")}>
           <Bell size={21} />{!!unread?.count && <i />}
@@ -180,20 +179,18 @@ const NAV_ITEMS = [
 ]
 
 /** Left navigation. On phones it becomes a slide-in drawer opened from the header's menu button. */
-export function GallerySidebar({ note = "Good things start\nwith a little spark." }: { note?: string }) {
+export function GallerySidebar() {
   const { drawerOpen, setDrawerOpen, openCreate, me } = useShell()
   const pathname = usePathname()
   const { data: dmUnread } = trpc.dm.getUnreadCount.useQuery(undefined, { enabled: !!me, refetchInterval: 30_000 })
   const profileHref = me ? `/@${me.username}` : "/"
   const close = () => setDrawerOpen(false)
-  const [firstLine, secondLine] = note.split("\n")
 
   return (
     <>
       <div className={`drawer-backdrop ${drawerOpen ? "show" : ""}`} onClick={close} />
       <aside className={`sidebar ${drawerOpen ? "is-open" : ""}`}>
         <button className="drawer-close icon-button" onClick={close} aria-label="Close navigation"><X /></button>
-        <div className="eyebrow nav-caption">YOUR CREATIVE CORNER</div>
         <nav aria-label="Main navigation">
           {NAV_ITEMS.map(({ name, href, icon: Icon, isActive }) => {
             const active = isActive(pathname)
@@ -222,7 +219,6 @@ export function GallerySidebar({ note = "Good things start\nwith a little spark.
           )}
         </nav>
         <div className="sidebar-bottom">
-          <div className="make-note">{firstLine}<br />{secondLine} <span>✧</span></div>
           <button className="gradient-button create-post" onClick={() => { close(); openCreate() }}><Plus size={18} /> Create Post</button>
           {me && (
             <Link className="sidebar-user" href={profileHref} onClick={close}>
@@ -309,7 +305,6 @@ function CreatePostDialog({ onClose, onStory }: { onClose: () => void; onStory: 
       <div className="dialog-inner">
         <button className="icon-button dialog-close" aria-label="Close dialog" onClick={onClose}><X /></button>
         <form onSubmit={publish}>
-          <span className="eyebrow">MAKE YOUR MARK</span>
           <h2>Create something.</h2>
           <div className="modal-modes">
             <button type="button" className="selected">Image</button>
@@ -318,7 +313,7 @@ function CreatePostDialog({ onClose, onStory }: { onClose: () => void; onStory: 
             <button type="button" className={isCommission ? "selected" : ""} aria-pressed={isCommission} onClick={() => setIsCommission(!isCommission)}>Commission work</button>
           </div>
           <label className="sr-only" htmlFor="post-text">Post caption</label>
-          <textarea id="post-text" autoFocus maxLength={2200} placeholder="What are you creating today? Add #tags to be found." value={caption} onChange={(e) => setCaption(e.target.value)} />
+          <textarea id="post-text" autoFocus maxLength={2200} placeholder="Write a caption. Add #tags to be found." value={caption} onChange={(e) => setCaption(e.target.value)} />
           <label className="upload">
             <ImagePlus size={24} />{image ? "Artwork attached — click to replace" : "Add your artwork"}
             <input type="file" accept="image/*" onChange={(e) => onPickFile(e.target.files?.[0])} />

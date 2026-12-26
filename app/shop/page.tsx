@@ -31,7 +31,7 @@ export default function ShopPage() {
   return (
     <RedesignShell wrapperClass="gx-shop">
       <div className="desktop-layout shop-layout">
-        <GallerySidebar note={"Support the makers.\nCollect the magic."} />
+        <GallerySidebar />
         <ShopMain />
       </div>
     </RedesignShell>
@@ -77,9 +77,7 @@ function ShopMain() {
     <main className="shop-main" aria-label="Shop content">
       <div className="shop-page-heading">
         <div>
-          <span className="eyebrow">ART YOU LOVE. ARTISTS YOU BELIEVE IN.</span>
-          <h1>Shop <span>✦</span></h1>
-          <p>Support artists and discover unique creations.</p>
+          <h1>Shop</h1>
         </div>
         <button className="shop-cart-button" onClick={() => setCartOpen(true)}><ShoppingBag size={18} />Cart<span>{cart.count}</span></button>
       </div>
@@ -93,7 +91,7 @@ function ShopMain() {
       {sellers.length > 0 && (
         <section className="rising-artists">
           <div className="shop-section-heading">
-            <div><h2>Rising Stars <span>✧</span></h2><p>Small shops. Big creative energy.</p></div>
+            <div><h2>Rising Stars</h2></div>
             <Link href="/search" style={{ display: "inline-flex", alignItems: "center", gap: 6 }}>See All <ArrowRight size={13} /></Link>
           </div>
           <div className="rising-highlight-row">
@@ -111,8 +109,8 @@ function ShopMain() {
       <section className="shop-results">
         <div className="shop-section-heading">
           <div>
-            <h2>{sellerFilter ? `Shop @${sellerFilter}` : category === "All" ? "Find something that feels like you" : category}</h2>
-            <p>{filtered.length} unique creations · Made with a little soul</p>
+            <h2>{sellerFilter ? `Shop @${sellerFilter}` : category === "All" ? "All items" : category}</h2>
+            <p>{filtered.length} {filtered.length === 1 ? "item" : "items"}</p>
           </div>
           {(sellerFilter || category !== "All") && <button onClick={() => { setSellerFilter(""); setCategory("All") }}><X size={13} />Clear filters</button>}
         </div>
@@ -129,7 +127,7 @@ function ShopMain() {
         ))}
         {catalog.length > 0 && (
           <div className="community-catalog">
-            {shopGroups.length > 0 && <div className="shop-section-heading"><div><h2>More to fall in love with</h2><p>Little discoveries from across the creative community.</p></div></div>}
+            {shopGroups.length > 0 && <div className="shop-section-heading"><div><h2>More items</h2></div></div>}
             <div className="community-product-grid">
               {catalog.map((listing) => (
                 <div className="catalog-item" key={listing.id}>
@@ -142,14 +140,14 @@ function ShopMain() {
         )}
         {!isLoading && filtered.length === 0 && (
           <div className="shop-empty">
-            <ShoppingBag size={32} /><h3>A little discovery takes a little wandering.</h3>
+            <ShoppingBag size={32} /><h3>No items found</h3>
             <p>No products match these filters. Try another category or artist.</p>
-            <button onClick={() => { setCategory("All"); setSellerFilter("") }}>Explore all creations →</button>
+            <button onClick={() => { setCategory("All"); setSellerFilter("") }}>Show all items</button>
           </div>
         )}
-        {hasNextPage && <button className="keep-browsing" disabled={isFetchingNextPage} onClick={() => fetchNextPage()}>{isFetchingNextPage ? "Loading…" : "Load more creations"}</button>}
+        {hasNextPage && <button className="keep-browsing" disabled={isFetchingNextPage} onClick={() => fetchNextPage()}>{isFetchingNextPage ? "Loading…" : "Load more"}</button>}
       </section>
-      <footer className="shop-footer"><p>Every purchase is a little vote for a more creative world. <span>✧</span></p><span>GALLERY · MADE FOR THE MAKERS · 2026</span></footer>
+      <footer className="shop-footer"><span>© 2026 Gallery</span></footer>
 
       {openListing && <ShopDialog onClose={() => setOpenListing(null)} wide><ProductDetail listing={openListing} inCart={cart.items.some((item) => item.id === openListing.id)} onAdd={() => addToCart(openListing)} /></ShopDialog>}
       {cartOpen && <ShopDialog onClose={() => setCartOpen(false)}><CartContent onBrowse={() => setCartOpen(false)} /></ShopDialog>}
@@ -174,7 +172,7 @@ function FeaturedCarousel({ listings, index, onIndex, onOpen }: { listings: List
           <p>@{listing.user.username}<span>·</span>{timeAgo(listing.createdAt)}</p>
           <button onClick={() => onOpen(listing)}>View Product<ArrowRight size={17} /></button>
         </div>
-        <span className="featured-price">{money(listing.price)}<small>BY AN INDEPENDENT ARTIST</small></span>
+        <span className="featured-price">{money(listing.price)}</span>
         {listings.length > 1 && <>
           <button className="carousel-arrow previous" aria-label="Previous featured product" onClick={() => move(-1)}><ChevronLeft size={21} /></button>
           <button className="carousel-arrow next" aria-label="Next featured product" onClick={() => move(1)}><ChevronRight size={21} /></button>
@@ -224,7 +222,6 @@ function ProductDetail({ listing, inCart, onAdd }: { listing: Listing; inCart: b
     <div className="product-detail">
       <div className="product-detail-image"><ProtectedArtwork src={listing.image} alt={listing.title} /></div>
       <div className="product-detail-copy">
-        <span className="eyebrow">MADE BY AN INDEPENDENT ARTIST</span>
         {listing.tags[0] && <span className="detail-category">{listing.tags[0]}</span>}
         <h2>{listing.title}</h2>
         <Link className="detail-artist" href={`/@${listing.user.username}`}><Avatar src={listing.user.image} name={listing.user.name ?? listing.user.username ?? "?"} className="" />@{listing.user.username}<ArrowUpRight size={13} /></Link>
@@ -243,7 +240,6 @@ function CartContent({ onBrowse }: { onBrowse: () => void }) {
   const checkout = trpc.shop.createCartCheckout.useMutation({ onSuccess: ({ url }) => { window.location.href = url } })
   return (
     <div className="cart-content">
-      <span className="eyebrow">A LITTLE ART. A LOT OF JOY.</span>
       <h2>Your cart <span>{count}</span></h2>
       {items.length ? <>
         <div className="cart-items">
@@ -261,11 +257,11 @@ function CartContent({ onBrowse }: { onBrowse: () => void }) {
           <div><span>Total</span><strong>{money(total)}</strong></div>
           {checkout.error && <p className="gx-error">{checkout.error.message}</p>}
           <button className="gradient-button" disabled={!PAYMENTS_LIVE || checkout.isPending} onClick={() => checkout.mutate({ items: items.map((item) => ({ id: item.id })) })}>{!PAYMENTS_LIVE ? PAYMENTS_SOON : checkout.isPending ? "Opening checkout…" : <>Continue to checkout<ArrowRight size={16} /></>}</button>
-          <button className="keep-browsing" onClick={onBrowse}>Keep exploring the shop</button>
+          <button className="keep-browsing" onClick={onBrowse}>Keep shopping</button>
         </div>
       </> : (
         <div className="empty-cart">
-          <ShoppingBag size={42} /><h3>Make room for something special.</h3><p>Your cart is waiting for its first little piece of art.</p>
+          <ShoppingBag size={42} /><h3>Your cart is empty</h3>
           <button className="gradient-button" onClick={onBrowse}>Explore the shop<ArrowRight size={15} /></button>
         </div>
       )}

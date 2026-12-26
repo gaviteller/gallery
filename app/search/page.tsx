@@ -12,7 +12,7 @@ import { Suspense, useState } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useSession } from "next-auth/react"
-import { SlidersHorizontal, X, ArrowDownWideNarrow, ArrowRight, ArrowUpRight, Heart, Sparkles } from "lucide-react"
+import { SlidersHorizontal, X, ArrowDownWideNarrow, ArrowRight, Heart, Sparkles } from "lucide-react"
 import { trpc } from "@/components/providers"
 import ProtectedArtwork from "@/components/ProtectedArtwork"
 import RedesignShell, { GallerySidebar, Avatar } from "@/components/redesign/RedesignShell"
@@ -30,7 +30,7 @@ export default function ExplorePage() {
   return (
     <RedesignShell wrapperClass="gx-explore">
       <div className="desktop-layout explore-layout">
-        <GallerySidebar note={"Follow your curiosity.\nSee where it takes you."} />
+        <GallerySidebar />
         <Suspense fallback={<main className="explore-main" />}><ExploreMain /></Suspense>
         <FeedRightRail />
       </div>
@@ -50,7 +50,7 @@ function ExploreMain() {
     <main className="explore-main" aria-label="Explore discovery content">
       <section className="explore-toolbar" aria-label="Explore categories and filters">
         <div className="toolbar-heading">
-          <h1>Explore <span>✦</span></h1>
+          <h1>Explore</h1>
           {query && (
             <button className={`filter-toggle ${showFilters ? "selected" : ""}`} onClick={() => setShowFilters(!showFilters)} aria-expanded={showFilters}>
               <SlidersHorizontal size={16} /><span>Filters</span>
@@ -81,7 +81,6 @@ function ExploreMain() {
         )}
       </section>
       {query ? <SearchResults query={query} sort={sort} /> : <Discover />}
-      <p className="explore-end">Stay curious. Your next favorite artist is out there. <span>✦</span></p>
     </main>
   )
 }
@@ -93,10 +92,10 @@ function Discover() {
   const artworks = forYou?.items ?? []
   return (
     <>
-      <ArtistRow title="Rising Stars" subtitle="A little ahead of the curve. A lot worth following." artists={risingStars?.items ?? []} />
+      <ArtistRow title="Rising Stars" artists={risingStars?.items ?? []} />
       {exploreAd && <AdCard ad={exploreAd} variant="banner" />}
-      <ArtworkGrid title="Highlights" subtitle="Extraordinary work. Fresh perspectives." artworks={artworks.slice(0, 4)} loading={isLoading} />
-      <ArtworkGrid title="For You" subtitle={`${Math.max(artworks.length - 4, 0)} discoveries to spark your next idea`} artworks={artworks.slice(4)} loading={isLoading} />
+      <ArtworkGrid title="Highlights" artworks={artworks.slice(0, 4)} loading={isLoading} />
+      <ArtworkGrid title="For You" artworks={artworks.slice(4)} loading={isLoading} />
     </>
   )
 }
@@ -150,7 +149,7 @@ function ArtistRow({ title, subtitle, artists }: { title: string; subtitle?: str
   return (
     <section className="rising-stars">
       <div className="section-heading">
-        <div><h2>{title} <span className="tiny-star">✧</span></h2>{subtitle && <p>{subtitle}</p>}</div>
+        <div><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div>
         <button onClick={(e) => e.currentTarget.closest("section")?.querySelector(".stars-track")?.scrollBy({ left: 330, behavior: "smooth" })}>See All <ArrowRight size={14} /></button>
       </div>
       <div className="stars-track">
@@ -169,8 +168,7 @@ function ArtworkGrid({ title, subtitle, artworks, loading }: { title: string; su
   return (
     <section className="explore-section">
       <div className="section-heading grid-heading">
-        <div><h2>{title}{title === "Highlights" && <span className="tiny-star">✦</span>}</h2>{subtitle && <p>{subtitle}</p>}</div>
-        {title === "Highlights" && <span className="curated-label">HANDPICKED INSPIRATION<ArrowUpRight size={12} /></span>}
+        <div><h2>{title}</h2>{subtitle && <p>{subtitle}</p>}</div>
       </div>
       {loading ? <p className="gx-empty-note">Loading…</p> : artworks.length ? (
         <div className="art-grid">
@@ -181,7 +179,7 @@ function ArtworkGrid({ title, subtitle, artworks, loading }: { title: string; su
               <article className="art-card" key={artwork.id}>
                 <Link className="art-card-image" href={href} aria-label={`View ${caption}`}>
                   <ProtectedArtwork src={artwork.image} alt={caption} />
-                  <span className="image-view">Take a closer look ↗</span>
+                  <span className="image-view">View artwork</span>
                 </Link>
                 <div className="art-card-body">
                   <Link className="art-title" href={href}>{caption}</Link>
@@ -197,8 +195,8 @@ function ArtworkGrid({ title, subtitle, artworks, loading }: { title: string; su
       ) : (
         <div className="discovery-empty panel">
           <Sparkles size={25} />
-          <h3>A new direction is just a search away.</h3>
-          <p>Nothing here yet. Try another category or artist.</p>
+          <h3>No artwork here yet</h3>
+          <p>Try another category or artist.</p>
         </div>
       )}
     </section>

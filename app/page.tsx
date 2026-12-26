@@ -30,7 +30,7 @@ export default function FeedPage() {
   return (
     <RedesignShell wrapperClass="gx-feed">
       <div className="desktop-layout">
-        <GallerySidebar note={"Good things start\nwith a little spark."} />
+        <GallerySidebar />
         <FeedColumn />
         <FeedRightRail />
       </div>
@@ -110,8 +110,7 @@ function FeedColumn() {
       <StoriesPanel />
       <div className="post-stream" aria-label="Scrollable post stream">
         <div className="feed-sort">
-          <span>From your creative world</span>
-          <button onClick={() => setMostLovedFirst(!mostLovedFirst)}><ArrowDownWideNarrow size={14} />{mostLovedFirst ? "Most loved" : "For you"}</button>
+          <button style={{ marginLeft: "auto" }} onClick={() => setMostLovedFirst(!mostLovedFirst)}><ArrowDownWideNarrow size={14} />{mostLovedFirst ? "Most loved" : "For you"}</button>
         </div>
         {isLoading && <div className="end-note">Loading…</div>}
         {error && <div className="empty panel"><h2>Couldn’t load the feed.</h2><p>{error.message}</p></div>}
@@ -132,7 +131,7 @@ function FeedColumn() {
         {adSlots.has(shownPosts.length) && <AdCard ad={feedAds[adSlots.get(shownPosts.length)!]} />}
         <div ref={sentinelRef} />
         {isFetchingNextPage && <div className="end-note">Loading more…</div>}
-        {!hasNextPage && posts.length > 0 && <div className="end-note">You’re all caught up. Go make something beautiful. ✦</div>}
+        {!hasNextPage && posts.length > 0 && <div className="end-note">You’re all caught up.</div>}
       </div>
 
       {reportingPostId && (

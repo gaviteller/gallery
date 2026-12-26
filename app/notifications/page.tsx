@@ -75,7 +75,6 @@ function Inbox() {
             <div className={styles.heroIcon}><Bell size={27} aria-hidden="true" /></div>
             <div className={styles.title}>
               <h1 id="notifications-title">Notifications</h1>
-              <p>Catch up on activity from your creative circle.</p>
             </div>
             <Link href="/settings?section=Notifications" className={styles.action}><Settings2 size={16} /> Preferences</Link>
           </section>

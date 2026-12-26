@@ -2,7 +2,7 @@
 /** Pieces of the redesigned Feed page (Codex design), each wired to real data. */
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { Heart, MessageCircle, Send, MoreHorizontal, Check, Flag, Link as LinkIcon, Plus, ArrowRight, ArrowUpRight, Image as ImageIcon, Sparkles, Eye, ChevronsRight, ChevronsLeft, X } from "lucide-react"
+import { Heart, MessageCircle, Send, MoreHorizontal, Check, Flag, Link as LinkIcon, Plus, ArrowRight, ArrowUpRight, Sparkles, Eye, ChevronsRight, ChevronsLeft, X } from "lucide-react"
 import { trpc } from "@/components/providers"
 import MentionText from "@/components/MentionText"
 import ProtectedArtwork from "@/components/ProtectedArtwork"
@@ -69,7 +69,7 @@ export function StoriesPanel() {
   return (
     <section className="stories-panel panel">
       <div className="section-heading">
-        <h2>Stories <span className="tiny-star">✦</span></h2>
+        <h2>Stories</h2>
         <button onClick={() => document.querySelector(".stories-track")?.scrollBy({ left: 270, behavior: "smooth" })}>See All <ArrowRight size={13} /></button>
       </div>
       <div className="stories-track">
@@ -89,24 +89,6 @@ export function StoriesPanel() {
         })}
       </div>
       {viewing && <StoryViewer user={viewing} onClose={() => { setViewing(null); utils.story.getFeed.invalidate() }} />}
-    </section>
-  )
-}
-
-/** "What are you creating today?" box — opens the real create dialog. */
-export function PostComposer() {
-  const { me, openCreate } = useShell()
-  return (
-    <section className="composer panel">
-      <div className="composer-input">
-        <Avatar src={me?.image} name={me?.name ?? "You"} />
-        <button onClick={() => openCreate()}>What are you creating today?<ArrowUpRight size={18} /></button>
-      </div>
-      <div className="composer-tools">
-        <button onClick={() => openCreate()}><ImageIcon size={16} />Image</button>
-        <button onClick={() => openCreate("Story")}><Sparkles size={16} />Story</button>
-        <span>Let your creativity out.</span>
-      </div>
     </section>
   )
 }
@@ -170,7 +152,7 @@ export function FeedPost({ post, onLike, onOpen, onReport }: {
       {post.description && <p className="post-caption"><MentionText text={post.description} /></p>}
       <div className="artwork-wrap">
         <Link href={postUrl}><ProtectedArtwork src={post.image} alt={post.title ?? post.description ?? `Artwork by ${displayName}`} className="artwork" /></Link>
-        <span className="artwork-label">{post.title}<span>{post.isAiGenerated ? "AI-GENERATED" : "ORIGINAL ARTWORK"}</span></span>
+        <span className="artwork-label">{post.title}{post.isAiGenerated && <span>AI-GENERATED</span>}</span>
       </div>
       <div className="post-actions">
         <button className={post.likedByMe ? "is-liked" : ""} aria-label={post.likedByMe ? "Unlike post" : "Like post"} aria-pressed={post.likedByMe} onClick={likeWithSnow} style={{ position: "relative" }}>
@@ -220,33 +202,29 @@ export function FeedRightRail() {
         <button onClick={() => setMode("collapsed")} aria-label="Shrink sidebar" title="Shrink"><ChevronsRight size={15} /></button>
         <button onClick={() => setMode("hidden")} aria-label="Remove sidebar" title="Remove"><X size={15} /></button>
       </div>
-      <section className="suggested">
+      {/* Both lists stay hidden until there is something to show in them. */}
+      {!!suggested?.items.length && <section className="suggested">
         <div className="section-heading"><h2>Suggested for you</h2><button onClick={() => setShowAll(!showAll)}>{showAll ? "Show less" : "See All"}</button></div>
-        {!suggested?.items.length && <p className="gx-empty-note">New artists will show up here.</p>}
-        {suggested?.items.map((artist) => <SuggestedArtist key={artist.id} artist={artist} />)}
-      </section>
-      <section className="trending">
+        {suggested.items.map((artist) => <SuggestedArtist key={artist.id} artist={artist} />)}
+      </section>}
+      {!!trending?.items.length && <section className="trending">
         <div className="section-heading"><h2><Sparkles size={16} /> Trending now</h2><span className="eyebrow">THIS MONTH</span></div>
-        {!trending?.items.length && <p className="gx-empty-note">Add #tags to your captions to start a trend.</p>}
-        {trending?.items.slice(0, 5).map((item, index) => (
+        {trending.items.slice(0, 5).map((item, index) => (
           <Link className="trend-row" key={item.tag} href={`/search?q=${encodeURIComponent("#" + item.tag)}`}>
             <span className="trend-number">0{index + 1}</span><strong>#{item.tag}</strong>
             <span>{item.count}<ArrowUpRight size={11} /></span>
           </Link>
         ))}
-      </section>
+      </section>}
       {sidebarAd && <AdCard ad={sidebarAd} />}
       <section className="promo panel">
         <GalleryPaintDrips theme={theme} small />
-        <span className="promo-caption">THAT IDEA IN YOUR HEAD?</span>
         <p>Anyone<br />can be<br /><em>an artist.</em></p>
-        <span className="promo-star">✧</span>
-        <span className="promo-note">The world needs your kind of art.</span>
         <button className="gradient-button" onClick={() => openCreate()}>Create Something<ArrowUpRight size={16} /></button>
       </section>
       <footer>
         <Link href="/terms">Terms</Link> · <Link href="/privacy">Privacy</Link> · <Link href="/dmca">DMCA</Link>
-        <br /><span>© 2026 Gallery. Made for the makers. ✦</span>
+        <br /><span>© 2026 Gallery</span>
       </footer>
     </aside>
   )
