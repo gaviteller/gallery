@@ -61,14 +61,6 @@ describe("post.getByUsername ownership comes from the session, not the input", (
   })
 })
 
-describe("hashtag.getPosts", () => {
-  it("only returns published posts", async () => {
-    db.post.findMany.mockResolvedValue([])
-    await asViewer(null).hashtag.getPosts({ tag: "#Fantasy" })
-    expect(db.post.findMany.mock.calls[0][0].where).toMatchObject({ status: "PUBLISHED", hashtags: { some: { tag: "fantasy" } } })
-  })
-})
-
 describe("DMCA post links", () => {
   it("understands real post URLs", () => {
     expect(extractPostIdFromUrl("https://gallery.app/@artist_1/cmabc123")).toBe("cmabc123")

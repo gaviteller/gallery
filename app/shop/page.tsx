@@ -185,18 +185,23 @@ function FeaturedCarousel({ listings, index, onIndex, onOpen }: { listings: List
 }
 
 function SellerCard({ seller, onSelect }: { seller: Seller; onSelect: () => void }) {
-  const [following, setFollowing] = useState(false)
-  const follow = trpc.follow.follow.useMutation({ onSuccess: () => setFollowing(true) })
-  const unfollow = trpc.follow.unfollow.useMutation({ onSuccess: () => setFollowing(false) })
+  const { me } = useShell()
+  const utils = trpc.useUtils()
+  const isMe = me?.username === seller.username
+  const { data: status } = trpc.follow.status.useQuery({ username: seller.username }, { enabled: !isMe })
+  const following = !!status?.following
+  const refresh = { onSuccess: () => utils.follow.status.invalidate({ username: seller.username }) }
+  const follow = trpc.follow.follow.useMutation(refresh)
+  const unfollow = trpc.follow.unfollow.useMutation(refresh)
   return (
     <article className="artist-highlight">
       <button className="highlight-image" onClick={onSelect} aria-label={`Shop ${seller.name}`}><img loading="lazy" decoding="async" src={seller.listings[0].image} alt={`${seller.name}'s artwork`} /><ArrowUpRight size={15} /></button>
       <div className="highlight-body">
         <Link className="highlight-name" href={`/@${seller.username}`}>@{seller.username}</Link>
         <span>{seller.listings.length} for sale</span>
-        <button className={`highlight-follow ${following ? "following" : ""}`} disabled={follow.isPending || unfollow.isPending} onClick={() => (following ? unfollow : follow).mutate({ username: seller.username })} aria-pressed={following}>
+        {!isMe && <button className={`highlight-follow ${following ? "following" : ""}`} disabled={!status || follow.isPending || unfollow.isPending} onClick={() => (following ? unfollow : follow).mutate({ username: seller.username })} aria-pressed={following}>
           {following ? <><Check size={11} />Following</> : "+ Follow"}
-        </button>
+        </button>}
       </div>
     </article>
   )

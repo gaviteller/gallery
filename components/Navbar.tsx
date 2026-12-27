@@ -7,10 +7,12 @@ import { useEffect, useRef, useState } from "react"
 import { trpc } from "@/components/providers"
 import Link from "next/link"
 import Avatar from "@/components/Avatar"
+import { notificationLink, notificationText } from "@/lib/notification-text"
 import GalleryLogo from "@/components/GalleryLogo"
 import GalleryPaintDrips from "@/components/GalleryPaintDrips"
 
 function NotificationPanel({ onClose }: { onClose: () => void }) {
+  const { data: session } = useSession()
   const { data: notifications } = trpc.notification.getAll.useQuery()
   const markAllRead = trpc.notification.markAllRead.useMutation()
   const utils = trpc.useUtils()
@@ -36,47 +38,7 @@ function NotificationPanel({ onClose }: { onClose: () => void }) {
           notifications.map((n) => {
             const isSystem = n.fromUserId === null || n.fromUser === null
 
-            function getNotificationLink(): string | null {
-              if (isSystem) return null
-              if (n.type === "follow") return `/@${n.fromUser!.username}`
-              const [prefix, id] = n.type.split(":")
-              if (prefix === "dm") return `/messages/${id}`
-              return `/professional-dms/${id}`
-            }
-            function getNotificationText(): string {
-              if (n.message) return n.message
-              const prefix = n.type.split(":")[0]
-              const map: Record<string, string> = {
-                follow: "started following you",
-                dm: "sent you a message",
-                commission_request: "sent you a commission request",
-                commission_message: "sent you a message",
-                commission_accepted: "accepted your commission request",
-                commission_declined: "declined your commission request",
-                commission_cancelled: "cancelled their commission",
-                commission_paid: "confirmed payment for their commission",
-                commission_delivered: "delivered your commission",
-                commission_complete: "confirmed commission receipt",
-                commission_deadline_set: "set a deadline for your commission",
-                commission_deadline_updated: "updated the commission deadline",
-                commission_deadline_approaching: "commission deadline is approaching",
-                ban: "Your account has been suspended.",
-                lift_ban: "Your account suspension has been lifted.",
-                post_deleted: "A post was removed from your account.",
-                post_removed_tos: "A post was removed for violating our Terms of Service.",
-                post_removed_dmca: "A post was removed following a DMCA copyright claim.",
-                post_removed_moderator: "A post was removed following a moderation review.",
-                post_auto_removed: "A post was automatically removed after 14 days in pending review.",
-                post_pending_review: "One of your posts has been flagged and is under review.",
-                appeal_approved: "Your appeal has been approved.",
-                appeal_denied: "Your appeal has been denied.",
-                strike_reversed: "A moderation action has been reversed.",
-                site_notice: n.message ?? "A message from the Gallery team.",
-              }
-              return map[prefix] ?? n.type
-            }
-
-            const link = getNotificationLink()
+            const link = notificationLink(n, session?.user?.username)
             const isRemoval = ["post_removed_tos", "post_removed_moderator", "post_auto_removed"].includes(n.type)
 
             return (
@@ -105,7 +67,7 @@ function NotificationPanel({ onClose }: { onClose: () => void }) {
                 )}
                 <p className="text-sm" style={{ color: "var(--text)" }}>
                   <span className="font-semibold">{isSystem ? "Gallery" : `@${n.fromUser!.username}`}</span>{" "}
-                  {getNotificationText()}
+                  {notificationText(n)}
                   {isRemoval && (
                     <> · <Link href="/appeal" className="text-violet-400 underline" onClick={e => e.stopPropagation()}>Appeal →</Link></>
                   )}

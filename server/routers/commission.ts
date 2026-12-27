@@ -838,25 +838,6 @@ export const commissionRouter = router({
       return ctx.prisma.commission.findUnique({ where: { id: input.id } })
     }),
 
-  /** Completes a DELIVERED commission once 5 days pass without a dispute (also done nightly by /api/cron/auto-release). */
-  checkAutoRelease: protectedProcedure
-    .input(z.object({ id: z.string() }))
-    .mutation(async ({ ctx, input }) => {
-      const commission = await findCommission(ctx.prisma, input.id)
-      if (!commission || commission.status !== "DELIVERED" || commission.disputedAt || !commission.deliveredAt) return null
-      if (commission.buyerId !== ctx.session.user.id && commission.artistId !== ctx.session.user.id) {
-        throw new TRPCError({ code: "FORBIDDEN" })
-      }
-      const fiveDaysMs = 5 * 24 * 60 * 60 * 1000
-      if (Date.now() - commission.deliveredAt.getTime() >= fiveDaysMs) {
-        return ctx.prisma.commission.update({
-          where: { id: input.id },
-          data: { status: "COMPLETE" },
-        })
-      }
-      return null
-    }),
-
   /** Buyer rates a completed commission 1–5 stars, once. */
   submitRating: protectedProcedure
     .input(z.object({
@@ -964,20 +945,6 @@ export const commissionRouter = router({
       // the same AI check as any other post.
       await scanPost(ctx.prisma, post.id, artistId, deliveredImage)
       return { posted: true }
-    }),
-
-  /** Artist declines the offer to share the delivered work to their feed. */
-  dismissFeedShare: protectedProcedure
-    .input(z.object({ id: z.string() }))
-    .mutation(async ({ ctx, input }) => {
-      const commission = await findCommission(ctx.prisma, input.id)
-      if (!commission) throw new TRPCError({ code: "NOT_FOUND" })
-      if (commission.artistId !== ctx.session.user.id) throw new TRPCError({ code: "FORBIDDEN" })
-      if (commission.artistFeedShareOffered) throw new TRPCError({ code: "BAD_REQUEST", message: "Already responded" })
-      return ctx.prisma.commission.update({
-        where: { id: input.id },
-        data: { artistFeedShareOffered: true },
-      })
     }),
 
   /** The artist's Trust Score: average rating minus selling-strike deductions, cancel rate and tier. Shown publicly after 10 completions. */

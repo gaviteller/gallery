@@ -14,7 +14,6 @@ import { postRouter } from "./post"
 import { followRouter } from "./follow"
 import { notificationRouter } from "./notification"
 import { interactionRouter } from "./interaction"
-import { hashtagRouter } from "./hashtag"
 import { shopRouter } from "./shop"
 import { commissionRouter } from "./commission"
 import { commissionMessageRouter } from "./commissionMessage"
@@ -35,7 +34,6 @@ export const appRouter = router({
   follow: followRouter,                       // follow / unfollow, follower lists
   notification: notificationRouter,           // in-app notification bell
   interaction: interactionRouter,             // likes, comments, reports
-  hashtag: hashtagRouter,                     // hashtag pages
   shop: shopRouter,                           // shop listings, cart checkout, orders
   commission: commissionRouter,               // commission requests and their full lifecycle
   commissionMessage: commissionMessageRouter, // messages inside a commission thread
@@ -46,7 +44,7 @@ export const appRouter = router({
   auth: authRouter,                           // signup, password reset
   block: blockRouter,                         // blocking users
   search: searchRouter,                       // the /search page results
-  discovery: discoveryRouter,                 // Rising Stars, Spotlight, For You, trending tags
+  discovery: discoveryRouter,                 // Rising Stars, For You, trending tags
 })
 
 /** Type of the whole API — the frontend imports this so every call is type-checked. */

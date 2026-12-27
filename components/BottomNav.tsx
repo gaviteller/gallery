@@ -7,12 +7,14 @@ import { usePathname, useRouter } from "next/navigation"
 import { trpc } from "@/components/providers"
 import Link from "next/link"
 import Avatar from "@/components/Avatar"
+import { notificationLink, notificationText } from "@/lib/notification-text"
 import GalleryDesktopSidebar from "@/components/GalleryDesktopSidebar"
 import GalleryLogo from "@/components/GalleryLogo"
 
 // ── Desktop notification panel ─────────────────────────────────────────────
 
 function DesktopNotifPanel({ onClose }: { onClose: () => void }) {
+  const { data: session } = useSession()
   const { data: notifications } = trpc.notification.getAll.useQuery()
   const markAllRead = trpc.notification.markAllRead.useMutation()
   const utils = trpc.useUtils()
@@ -25,48 +27,6 @@ function DesktopNotifPanel({ onClose }: { onClose: () => void }) {
     // Only once, when the notifications panel opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
-
-  function getText(n: NonNullable<typeof notifications>[number]): string {
-    if (n.message) return n.message
-    const prefix = n.type.split(":")[0]
-    const map: Record<string, string> = {
-      follow: "started following you",
-      dm: "sent you a message",
-      commission_request: "sent you a commission request",
-      commission_message: "sent you a message",
-      commission_accepted: "accepted your commission request",
-      commission_declined: "declined your commission request",
-      commission_cancelled: "cancelled their commission",
-      commission_paid: "confirmed payment for their commission",
-      commission_delivered: "delivered your commission",
-      commission_complete: "confirmed commission receipt",
-      commission_deadline_set: "set a deadline for your commission",
-      commission_deadline_updated: "updated the commission deadline",
-      commission_deadline_approaching: "commission deadline is approaching",
-      ban: "Your account has been suspended.",
-      lift_ban: "Your account suspension has been lifted.",
-      post_deleted: "A post was removed from your account.",
-      post_removed_tos: "A post was removed for violating our Terms of Service.",
-      post_removed_dmca: "A post was removed following a DMCA copyright claim.",
-      post_removed_moderator: "A post was removed following a moderation review.",
-      post_auto_removed: "A post was automatically removed after 14 days in pending review.",
-      post_pending_review: "One of your posts has been flagged and is under review.",
-      appeal_approved: "Your appeal has been approved.",
-      appeal_denied: "Your appeal has been denied.",
-      strike_reversed: "A moderation action has been reversed.",
-      site_notice: n.message ?? "A message from the Gallery team.",
-    }
-    return map[prefix!] ?? n.type
-  }
-
-  function getLink(n: NonNullable<typeof notifications>[number]): string | null {
-    const isSystem = n.fromUserId === null || n.fromUser === null
-    if (isSystem) return null
-    if (n.type === "follow") return `/@${n.fromUser!.username}`
-    const [prefix, id] = n.type.split(":")
-    if (prefix === "dm") return `/messages/${id}`
-    return `/professional-dms/${id}`
-  }
 
   return (
     <div className="sidenav-notif-panel" style={{
@@ -83,7 +43,7 @@ function DesktopNotifPanel({ onClose }: { onClose: () => void }) {
           <p style={{ fontSize: 13, textAlign: "center", padding: "32px 0", color: "var(--muted)", fontFamily: "Inter,sans-serif" }}>No notifications yet</p>
         ) : notifications.map((n) => {
           const isSystem = n.fromUserId === null || n.fromUser === null
-          const link = getLink(n)
+          const link = notificationLink(n, session?.user?.username)
           return (
             <button
               key={n.id}
@@ -98,7 +58,7 @@ function DesktopNotifPanel({ onClose }: { onClose: () => void }) {
                 <Avatar src={n.fromUser!.image} name={n.fromUser!.name} username={n.fromUser!.username} size={32} />
               )}
               <p style={{ fontSize: 12, color: "var(--text)", lineHeight: 1.4, fontFamily: "Inter,sans-serif" }}>
-                <span style={{ fontWeight: 600 }}>{isSystem ? "Gallery" : `@${n.fromUser!.username}`}</span>{" "}{getText(n)}
+                <span style={{ fontWeight: 600 }}>{isSystem ? "Gallery" : `@${n.fromUser!.username}`}</span>{" "}{notificationText(n)}
               </p>
             </button>
           )

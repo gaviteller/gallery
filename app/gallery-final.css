@@ -1355,3 +1355,7 @@ body { overflow-x: hidden; }
   }
   .gallery-shell-user-avatar img { width:100%; height:100%; object-fit:cover; }
 }
+/* Older pages: the side menu sits over the header's logo and has its own "G", so don't show half a logo behind it. */
+@media (min-width: 768px) {
+  body:has(nav.desktop-sidenav) .gallery-desktop-header .gallery-code-brand { display: none !important; }
+}

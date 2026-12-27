@@ -153,17 +153,6 @@ export const userRouter = router({
       })
     }),
 
-  /** Opens or closes the artist's commissions. */
-  updateCommissionStatus: protectedProcedure
-    .input(z.object({ status: z.enum(["OPEN", "CLOSED"]) }))
-    .mutation(async ({ ctx, input }) => {
-      return ctx.prisma.user.update({
-        where: { id: ctx.session.user.id },
-        data: { commissionStatus: input.status },
-        select: OWN_ACCOUNT_FIELDS,
-      })
-    }),
-
   /** Changes the username (letters, numbers, underscores; 3–30 chars). Fails if taken, ignoring case. */
   changeUsername: protectedProcedure
     .input(z.object({

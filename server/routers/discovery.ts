@@ -3,7 +3,6 @@
  *
  *   trendingTags → sidebar "Trending" box
  *   risingStars  → newer artists (joined ≤ 90 days ago) growing fast; also the sidebar "Suggested" list
- *   spotlight    → established artists (joined > 90 days ago) with the biggest following
  *   forYou       → "You Might Like" post grid, excluding people the viewer already follows
  *
  * Every list hides blocked users. AI moderation results are never used here: the AI only
@@ -51,17 +50,6 @@ function scoreRisingStar(artist: ScoredCandidate): number {
   const likesPerDay = totalLikes(artist.posts) / accountAgeDays
   const ratingScore = avgRating(artist.artistCommissions) / 5
   return followersPerDay * 0.4 + likesPerDay * 0.35 + ratingScore * 0.25
-}
-
-/** Spotlight score: total followers, completed commissions, likes and rating. */
-function scoreSpotlight(artist: ScoredCandidate): number {
-  const completedCommissions = artist.artistCommissions.length
-  return (
-    artist._count.followers * 0.4 +
-    completedCommissions * 10 * 0.3 +
-    totalLikes(artist.posts) * 0.15 +
-    (avgRating(artist.artistCommissions) / 5) * 100 * 0.15
-  )
 }
 
 /** The small artist object the UI cards need. */
@@ -197,34 +185,6 @@ export const discoveryRouter = router({
       }
 
       return { items, total: items.length }
-    }),
-
-  spotlight: publicProcedure
-    .input(z.object({ limit: z.number().int().min(1).max(50).default(15) }))
-    .query(async ({ ctx, input }) => {
-      const blockedIds = await getBlockedUserIds(ctx.prisma, ctx.session?.user?.id)
-      const ninetyDaysAgo = new Date(Date.now() - DISCOVERY_WINDOW_MS)
-
-      const candidates = await ctx.prisma.user.findMany({
-        where: {
-          createdAt: { lt: ninetyDaysAgo },
-          username: { not: null },
-          posts: { some: { status: "PUBLISHED" } },
-          bannedUntil: null,
-          ...(blockedIds.size > 0 ? { id: { notIn: [...blockedIds] } } : {}),
-        },
-        select: CANDIDATE_SELECT,
-        take: 200,
-        orderBy: { followers: { _count: "desc" } },
-      })
-
-      const items = (candidates as ScoredCandidate[])
-        .map(u => ({ u, score: scoreSpotlight(u) }))
-        .sort((a, b) => b.score - a.score)
-        .slice(0, input.limit)
-        .map(({ u }) => toArtistCard(u))
-
-      return { items, total: candidates.length }
     }),
 
   /**
