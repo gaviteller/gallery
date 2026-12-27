@@ -87,6 +87,10 @@ html body:has(.gx) .auth-route-frame, html body:has(.gx) .auth-route-frame-inner
 .gx-profile .profile-hero { overflow: visible; }
 .gx-profile .profile-cover { width: 100%; }
 
+/* Explore's search box. 16px text, because iPhones zoom the page in on anything smaller. */
+.gx.gx-explore .explore-search-row { margin-top: 16px; }
+.gx.gx-explore .explore-search input { height: 100%; font-size: 16px; color: var(--text); outline: 0; }
+
 /* Sidebar: identical on every page. The per-page files each have their own sizes, so the doubled .gx here
    makes these win. Nav items spread down the full height; no duplicate profile card. */
 .gx.gx { --left: 228px; }

@@ -12,7 +12,7 @@ import { Suspense, useState } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useSession } from "next-auth/react"
-import { SlidersHorizontal, X, ArrowDownWideNarrow, ArrowRight, Heart, Sparkles } from "lucide-react"
+import { Search, SlidersHorizontal, X, ArrowDownWideNarrow, ArrowRight, Heart, Sparkles } from "lucide-react"
 import { trpc } from "@/components/providers"
 import ProtectedArtwork from "@/components/ProtectedArtwork"
 import { useReturnToScroll } from "@/lib/use-return-to-scroll"
@@ -58,6 +58,13 @@ function ExploreMain() {
             </button>
           )}
         </div>
+        {/* Search lives here only, not in the top bar (user, 2026-12-27). */}
+        <form className="explore-search-row" role="search" onSubmit={(e) => { e.preventDefault(); setQuery(String(new FormData(e.currentTarget).get("q") ?? "").trim()) }}>
+          <label className="explore-search">
+            <Search size={18} />
+            <input key={query} name="q" type="search" enterKeyHint="search" defaultValue={query} aria-label="Search art and artists" placeholder="Search art and artists" />
+          </label>
+        </form>
         <div className="category-chips" aria-label="Artwork categories">
           {CATEGORIES.map((category) => (
             <button key={category} aria-pressed={activeCategory === category} className={activeCategory === category ? "selected" : ""} onClick={() => setQuery(category === "All" ? "" : category)}>{category}</button>

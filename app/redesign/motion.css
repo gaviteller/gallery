@@ -43,6 +43,19 @@
 .gx.gx-feed .artwork-wrap .gx-art { aspect-ratio: var(--shape); max-height: 80vh; width: 100%; }
 .gx.gx-feed .artwork-wrap .gx-art > div { height: 100%; }
 .gx.gx-feed .artwork-wrap .gx-art img { height: 100%; max-height: none; object-fit: contain; }
+/* Caption goes under the picture. */
+.gx.gx-feed .artwork-wrap + .post-caption { margin: 0; padding-top: 12px; padding-bottom: 0; }
+/* Name row: the profile picture and Follow never squash. When there's little room, the time moves under the username. */
+.gx.gx-feed .post-header { gap: 10px; }
+.gx.gx-feed .post-header > * { flex-shrink: 0; }
+.gx.gx-feed .post-header .avatar { flex-shrink: 0; }
+.gx.gx-feed .post-header .post-author { flex: 1 1 0; min-width: 0; container-type: inline-size; }
+.gx.gx-feed .post-author strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gx.gx-feed .post-author span { display: flex; min-width: 0; white-space: nowrap; }
+.gx.gx-feed .post-author i { overflow: hidden; font-style: normal; text-overflow: ellipsis; }
+.gx.gx-feed .follow-text { white-space: nowrap; }
+@container (max-width: 170px) { .gx.gx-feed .post-author span { display: block; } .gx.gx-feed .post-author :is(i, time) { display: block; white-space: normal; overflow-wrap: anywhere; } .gx.gx-feed .post-author b { display: none; } }
+@media (min-width: 801px) and (max-width: 1000px) { .gx.gx-feed .post-header { gap: 6px; padding-inline: 12px 6px; } .gx.gx-feed .post-header .follow-text { padding-inline: 0; } }
 @media (max-width: 800px) {
   .gx.gx-feed .feed { padding-inline: 0; padding-top: 10px; }
   .gx.gx-feed :is(.stories-panel, .feed-post) { border-inline: 0; border-radius: 0; }

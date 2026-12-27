@@ -125,7 +125,7 @@ export function FeedPost({ post, onLike, onOpen, onReport }: {
         <Link href={`/@${username}`}><Avatar src={post.user.image} name={displayName} /></Link>
         <div className="post-author">
           <Link href={`/@${username}`}><strong>{displayName}</strong></Link>
-          <span>@{username}<b>·</b>{timeAgo(post.createdAt)}</span>
+          <span><i>@{username}</i><b>·</b><time dateTime={new Date(post.createdAt).toISOString()}>{timeAgo(post.createdAt)}</time></span>
         </div>
         {!post.isOwnPost && (
           <button className="follow-text" disabled={follow.isPending || unfollow.isPending} onClick={() => (following ? unfollow : follow).mutate({ username })}>
@@ -146,13 +146,13 @@ export function FeedPost({ post, onLike, onOpen, onReport }: {
           </>}
         </div>
       </div>
-      {post.description && <p className="post-caption"><MentionText text={post.description} /></p>}
       <div className="artwork-wrap">
         <Link href={postUrl} onClick={(e) => { if (e.detail === 0) opensOnTop(e, () => onOpen()); else if (!e.metaKey && !e.ctrlKey && !e.shiftKey) e.preventDefault() }}>
           <LikeableArtwork src={post.image} alt={post.title ?? post.description ?? `Artwork by ${displayName}`} onTap={() => onOpen()} onDoubleTap={() => { if (!post.likedByMe) likeWithSnow() }} />
         </Link>
         <span className="artwork-label">{post.title}{post.isAiGenerated && <span>AI-GENERATED</span>}</span>
       </div>
+      {post.description && <p className="post-caption"><MentionText text={post.description} /></p>}
       <div className="post-actions">
         <button className={post.likedByMe ? "is-liked" : ""} aria-label={post.likedByMe ? "Unlike post" : "Like post"} aria-pressed={post.likedByMe} onClick={likeWithSnow} style={{ position: "relative" }}>
           <Heart size={20} fill={post.likedByMe ? "currentColor" : "none"} />

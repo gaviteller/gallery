@@ -8,7 +8,7 @@
 import { addNewPost } from "@/lib/new-posts"
 import { createContext, useContext, useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { usePathname, useRouter } from "next/navigation"
+import { usePathname } from "next/navigation"
 import { useSession, signOut } from "next-auth/react"
 import { Search, Bell, Menu, House, ShoppingBag, Brush, Compass, MessageCircle, LayoutDashboard, User, Settings, LogOut, Plus, ArrowUpRight, X, ImagePlus, Sparkles } from "lucide-react"
 import { trpc } from "@/components/providers"
@@ -176,18 +176,12 @@ function PostOverlay({ post, toast, onClosed }: { post: OpenPost; toast: (messag
 
 function GalleryHeader() {
   const { theme, showDecorations, setDrawerOpen, drawerOpen, me } = useShell()
-  const router = useRouter()
   const [popover, setPopover] = useState<"" | "notifications" | "profile">("")
-  const [query, setQuery] = useState("")
   const { data: unread } = trpc.notification.unreadCount.useQuery(undefined, { enabled: !!me, refetchInterval: 30_000 })
 
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") setPopover("")
-      if ((event.metaKey || event.ctrlKey) && event.key === "k") {
-        event.preventDefault()
-        document.getElementById("gallery-search")?.focus()
-      }
     }
     window.addEventListener("keydown", onKey)
     return () => window.removeEventListener("keydown", onKey)
@@ -197,13 +191,7 @@ function GalleryHeader() {
     <header className="header">
       <GalleryPaintDrips theme={theme} candyCane={showDecorations && theme.decorations === "christmas"} />
       <Link href="/" className="logo-link" aria-label="Gallery home"><GalleryLogo theme={theme} santaHat={showDecorations && theme.decorations === "christmas"} /></Link>
-      <form className="search" role="search" onSubmit={(e) => { e.preventDefault(); router.push(query.trim() ? `/search?q=${encodeURIComponent(query.trim())}` : "/search") }}>
-        <Search size={18} />
-        <input id="gallery-search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search art and artists" />
-        <kbd>⌘ K</kbd>
-      </form>
       <div className="header-actions">
-        <Link className="icon-button mobile-search" aria-label="Search" href="/search"><Search size={20} /></Link>
         <button className="icon-button notification" aria-label="Notifications" aria-expanded={popover === "notifications"} onClick={() => setPopover(popover === "notifications" ? "" : "notifications")}>
           <Bell size={21} />{!!unread?.count && <i />}
         </button>
