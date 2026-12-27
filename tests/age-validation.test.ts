@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest"
-import { isAtLeast13 } from "@/lib/age"
+import { birthdayProblem, isAtLeast13 } from "@/lib/age"
 
 describe("isAtLeast13", () => {
   it("accepts someone born exactly 13 years ago today", () => {
@@ -29,5 +29,20 @@ describe("isAtLeast13", () => {
 
   it("rejects an invalid date string", () => {
     expect(isAtLeast13("not-a-date")).toBe(false)
+  })
+})
+
+describe("birthdayProblem", () => {
+  it("accepts a real birthday of someone old enough", () => {
+    expect(birthdayProblem("1995-06-14")).toBeNull()
+  })
+
+  it("tells people under 13 they can't join", () => {
+    const year = new Date().getFullYear() - 10
+    expect(birthdayProblem(`${year}-01-01`)).toMatch(/at least 13/)
+  })
+
+  it.each(["", "not-a-date", "0204-06-14", "1995-13-40", "2999-01-01"])("rejects %j as not a real birthday", (date) => {
+    expect(birthdayProblem(date)).toMatch(/real date/)
   })
 })

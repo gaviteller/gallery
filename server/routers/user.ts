@@ -14,7 +14,8 @@ import { toStoredImage } from "@/lib/image-links"
 import { z } from "zod"
 import { after } from "next/server"
 import bcrypt from "bcryptjs"
-import { router, publicProcedure, protectedProcedure } from "@/lib/trpc"
+import { router, publicProcedure, protectedProcedure, signedInProcedure } from "@/lib/trpc"
+import { birthdayProblem } from "@/lib/age"
 import { TRPCError } from "@trpc/server"
 import { scanAvatar, scanProfileText } from "@/lib/ai-scan"
 import { getBlockedUserIds, excludeIds } from "@/server/lib/blocks"
@@ -126,6 +127,18 @@ export const userRouter = router({
         select: { id: true },
       })
       return { available: !existing }
+    }),
+
+  /** Saves a birthday (YYYY-MM-DD) once. It can't be changed afterwards, so nobody can edit their way past the age rule. */
+  saveBirthday: signedInProcedure
+    .input(z.object({ dateOfBirth: z.string() }))
+    .mutation(async ({ ctx, input }) => {
+      const problem = birthdayProblem(input.dateOfBirth)
+      if (problem) throw new TRPCError({ code: "BAD_REQUEST", message: problem })
+      await ctx.prisma.user.updateMany({
+        where: { id: ctx.session.user.id, dateOfBirth: null },
+        data: { dateOfBirth: new Date(input.dateOfBirth) },
+      })
     }),
 
   /** Final onboarding step: records whether the user wants to sell, and marks onboarding done. */

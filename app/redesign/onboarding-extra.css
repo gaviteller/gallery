@@ -1,0 +1,7 @@
+/* Setup page additions for the birthday question (onboarding.css itself is generated). */
+.gx-onboarding .identity-fields .username-feedback + label { margin-top: 26px; }
+.gx-onboarding .username-input.invalid { border-color: #ff5d6c; }
+.gx-onboarding .username-feedback .birthday-problem { color: #ff7a86; }
+.gx-onboarding .username-input input[type="date"] { color-scheme: dark; }
+.gx-onboarding .identity-fields > .identity-note { display: flex; margin: 26px 0 0; cursor: pointer; }
+.gx-onboarding .panel-top + .step-content { margin-top: 22px; }

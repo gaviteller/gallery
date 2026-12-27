@@ -168,6 +168,11 @@ export const authOptions: NextAuthOptions = {
         })
         token.bannedUntil = dbUser?.bannedUntil?.toISOString() ?? null
       }
+      // Look until a birthday is saved, then never again. Covers Google sign-ups and older accounts.
+      if (token.id && token.needsBirthday !== false) {
+        const account = await prisma.user.findUnique({ where: { id: token.id }, select: { dateOfBirth: true } })
+        token.needsBirthday = !account?.dateOfBirth
+      }
       // Strip fields NextAuth adds by default that we don't need in the cookie
       delete token.name
       delete token.email
@@ -182,6 +187,7 @@ export const authOptions: NextAuthOptions = {
         session.user.sellingEnabled = token.sellingEnabled as boolean
         session.user.onboardingComplete = token.onboardingComplete as boolean
         session.user.bannedUntil = (token.bannedUntil as string | null) ?? null
+        session.user.needsBirthday = token.needsBirthday
       }
       return session
     },

@@ -5,7 +5,9 @@
  * WHO is allowed to call it:
  *
  *   publicProcedure    → anyone, even logged out
- *   protectedProcedure → must be logged in (ctx.session.user is guaranteed)
+ *   signedInProcedure  → must be logged in (ctx.session.user is guaranteed)
+ *   protectedProcedure → logged in, and has given a birthday before changing anything.
+ *                        The normal choice for anything that needs an account.
  *   modProcedure       → must be a moderator or admin
  *   adminProcedure     → must be an admin
  *
@@ -37,7 +39,7 @@ export const publicProcedure = baseProcedure
 export const createCallerFactory = t.createCallerFactory
 
 /** Rejects the call with UNAUTHORIZED unless someone is logged in. */
-export const protectedProcedure = baseProcedure.use(({ ctx, next }) => {
+export const signedInProcedure = baseProcedure.use(({ ctx, next }) => {
   if (!ctx.session?.user?.id) {
     throw new TRPCError({ code: "UNAUTHORIZED" })
   }
@@ -47,6 +49,14 @@ export const protectedProcedure = baseProcedure.use(({ ctx, next }) => {
       session: ctx.session,
     },
   })
+})
+
+/** Logged in. People who haven't given a birthday can look around, but not post, comment or change anything. */
+export const protectedProcedure = signedInProcedure.use(({ ctx, type, next }) => {
+  if (type === "mutation" && ctx.session.user.needsBirthday) {
+    throw new TRPCError({ code: "FORBIDDEN", message: "Add your date of birth to continue." })
+  }
+  return next()
 })
 
 /** Logged in AND flagged as moderator or admin in the database. */

@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar"
 import BottomNav from "@/components/BottomNav"
 import PushInit from "@/components/PushInit"
 import BanBanner from "@/components/BanBanner"
+import BirthdayGate from "@/components/BirthdayGate"
 import CookieConsent from "@/components/CookieConsent"
 import SiteTheme from "@/components/redesign/SiteTheme"
 import PageViewTracker from "@/components/PageViewTracker"
@@ -43,6 +44,7 @@ export default function RootLayout({
         <Providers>
           <SiteTheme />
           <BanBanner />
+          <BirthdayGate />
           <CookieConsent />
           <Suspense fallback={null}><PageViewTracker /></Suspense>
           <PushInit />

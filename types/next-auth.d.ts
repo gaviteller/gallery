@@ -8,6 +8,7 @@ declare module "next-auth" {
       sellingEnabled: boolean
       onboardingComplete: boolean
       bannedUntil: string | null  // ISO string or null
+      needsBirthday?: boolean     // true until the account has a date of birth
     } & DefaultSession["user"]
   }
 
@@ -25,5 +26,6 @@ declare module "next-auth/jwt" {
     sellingEnabled: boolean
     onboardingComplete: boolean
     bannedUntil: string | null  // ISO string or null
+    needsBirthday?: boolean     // missing on cookies made before this was added
   }
 }
