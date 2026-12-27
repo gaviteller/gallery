@@ -11,7 +11,7 @@ import LikeableArtwork from "./LikeableArtwork"
 import { timeAgo } from "@/lib/time-ago"
 import GalleryPaintDrips from "./GalleryPaintDrips"
 import AdCard, { useAds } from "./AdCard"
-import { SnowBurst } from "./SeasonalDecorations"
+import { LikeBurst } from "./SeasonalDecorations"
 
 export type FeedPostData = {
   id: string
@@ -33,13 +33,13 @@ export type FeedPostData = {
  * Closing it is remembered on this device for the rest of the year.
  */
 export function HolidayBanner() {
-  const { theme, showDecorations } = useShell()
+  const { decorations } = useShell()
   const storageKey = `gallery-holiday-banner-${new Date().getFullYear()}`
   const [closed, setClosed] = useState(true) // start hidden; the browser decides after mount
   useEffect(() => {
     try { setClosed(localStorage.getItem(storageKey) === "closed") } catch { setClosed(false) }
   }, [storageKey])
-  if (closed || !showDecorations || theme.decorations !== "christmas") return null
+  if (closed || decorations !== "christmas") return null
   const close = () => {
     setClosed(true)
     try { localStorage.setItem(storageKey, "closed") } catch {}
@@ -97,11 +97,11 @@ export function FeedPost({ post, onLike, onOpen, onReport }: {
   onOpen: (focusComment?: boolean) => void
   onReport: () => void
 }) {
-  const { toast, theme, showDecorations } = useShell()
+  const { toast, decorations } = useShell()
   // Christmas: liking a post pops a few snowflakes out of the heart (new key = replay).
-  const [snowBurstKey, setSnowBurstKey] = useState(0)
+  const [likeBurstKey, setLikeBurstKey] = useState(0)
   const likeWithSnow = () => {
-    if (!post.likedByMe && showDecorations && theme.decorations === "christmas") setSnowBurstKey((k) => k + 1)
+    if (!post.likedByMe && decorations) setLikeBurstKey((k) => k + 1)
     onLike()
   }
   const [following, setFollowing] = useState(post.isFollowing)
@@ -156,7 +156,7 @@ export function FeedPost({ post, onLike, onOpen, onReport }: {
       <div className="post-actions">
         <button className={post.likedByMe ? "is-liked" : ""} aria-label={post.likedByMe ? "Unlike post" : "Like post"} aria-pressed={post.likedByMe} onClick={likeWithSnow} style={{ position: "relative" }}>
           <Heart size={20} fill={post.likedByMe ? "currentColor" : "none"} />
-          {snowBurstKey > 0 && <SnowBurst key={snowBurstKey} />}{post._count.likes.toLocaleString()}
+          {likeBurstKey > 0 && <LikeBurst key={likeBurstKey} />}{post._count.likes.toLocaleString()}
         </button>
         <button aria-label="Comments" onClick={() => onOpen(true)}><MessageCircle size={20} />{post._count.comments}</button>
         <button aria-label="Share post" onClick={copyLink}><Send size={19} /><span className="share-label">Share</span></button>

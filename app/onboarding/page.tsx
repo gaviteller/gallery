@@ -27,8 +27,7 @@ const STAGES = ["Identity", "Role", "Interests", "Artists"]
 export default function OnboardingPage() {
   const router = useRouter()
   const { data: session, update, status } = useSession()
-  const { theme, showDecorations } = useGalleryTheme()
-  const christmas = showDecorations && theme.decorations === "christmas"
+  const { theme, decorations } = useGalleryTheme()
   const [step, setStep] = useState(1)
   const [username, setUsername] = useState("")
   const [agreedToTerms, setAgreedToTerms] = useState(false)
@@ -83,10 +82,10 @@ export default function OnboardingPage() {
   const reassurance = step === 1 ? (hasUsername ? "You can change all of this later in Settings." : "Your username must be unique.") : step === 2 ? "You can update this later in Settings." : step === 3 ? "You can update this later in Settings." : "You can discover and follow more artists anytime."
 
   return (
-    <div className="gx gx-onboarding" data-theme={theme.id} data-decor={christmas ? "christmas" : undefined} style={themeAccentVars(theme)}>
+    <div className="gx gx-onboarding" data-theme={theme.id} data-decor={decorations} style={themeAccentVars(theme)}>
       <header className="onboarding-header">
-        <GalleryPaintDrips theme={theme} candyCane={christmas} />
-        <Link href="/" className="gallery-brand" aria-label="Gallery"><GalleryLogo theme={theme} santaHat={christmas} /></Link>
+        <GalleryPaintDrips theme={theme} candyCane={decorations === "christmas"} />
+        <Link href="/" className="gallery-brand" aria-label="Gallery"><GalleryLogo theme={theme} hat={decorations} /></Link>
       </header>
       <main className="onboarding-main">
         <section className="onboarding-panel">

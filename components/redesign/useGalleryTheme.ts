@@ -14,6 +14,7 @@ import {
   DEFAULT_THEME,
   DEFAULT_THEME_PREFERENCE,
   resolveTheme,
+  type Decorations,
   type PaintTheme,
   type ThemeId,
   type ThemePreference,
@@ -32,7 +33,8 @@ export function useThemePreference(): ThemePreference {
   }
 }
 
-export function useGalleryTheme(): { theme: PaintTheme; showDecorations: boolean } {
+/** The current theme, and its decorations unless the person switched them off. */
+export function useGalleryTheme(): { theme: PaintTheme; decorations?: Decorations } {
   const preference = useThemePreference()
   const [now, setNow] = useState<Date | null>(null)
 
@@ -43,5 +45,5 @@ export function useGalleryTheme(): { theme: PaintTheme; showDecorations: boolean
   }, [])
 
   const theme = now ? resolveTheme(preference, now) : DEFAULT_THEME
-  return { theme, showDecorations: preference.decorations && Boolean(theme.decorations) }
+  return { theme, decorations: preference.decorations ? theme.decorations : undefined }
 }

@@ -14,9 +14,9 @@ import { Search, Bell, Menu, House, ShoppingBag, Brush, Compass, MessageCircle, 
 import { trpc } from "@/components/providers"
 import GalleryLogo from "./GalleryLogo"
 import GalleryPaintDrips from "./GalleryPaintDrips"
-import { themeAccentVars, type PaintTheme } from "./galleryThemes"
+import { themeAccentVars, type Decorations, type PaintTheme } from "./galleryThemes"
 import { useGalleryTheme } from "./useGalleryTheme"
-import { HolidayLights, Snowfall } from "./SeasonalDecorations"
+import { FallingPieces, HeaderTrim } from "./SeasonalDecorations"
 import { NotificationPanel } from "@/components/GalleryDesktopSidebar"
 import StoryUpload from "@/components/StoryUpload"
 import { applyWatermark } from "@/lib/watermark"
@@ -33,7 +33,7 @@ type OpenPost = PostViewEvents & { id: string; username: string | null; image?: 
 type ShellContext = {
   theme: PaintTheme
   /** True when the theme has decorations and the person hasn't switched them off. */
-  showDecorations: boolean
+  decorations?: Decorations
   openCreate: (mode?: "Image" | "Story") => void
   toast: (message: string) => void
   /** Opens a post over the current page; Back (or ✕) returns to exactly where you were. */
@@ -80,7 +80,7 @@ function resizeImage(file: File, maxSize = 1200): Promise<string> {
 
 export default function RedesignShell({ wrapperClass, children }: { wrapperClass: string; children: React.ReactNode }) {
   const { data: session } = useSession()
-  const { theme, showDecorations } = useGalleryTheme()
+  const { theme, decorations } = useGalleryTheme()
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [createMode, setCreateMode] = useState<"Image" | "Story" | null>(null)
   const [toastMessage, setToastMessage] = useState("")
@@ -101,7 +101,7 @@ export default function RedesignShell({ wrapperClass, children }: { wrapperClass
   const me = known?.username ? { username: known.username, name: known.name ?? known.username, image: known.image ?? null } : null
 
   const context: ShellContext = {
-    theme, showDecorations, drawerOpen, setDrawerOpen, me,
+    theme, decorations, drawerOpen, setDrawerOpen, me,
     openCreate: (mode = "Image") => setCreateMode(mode),
     toast: setToastMessage,
     openPost: (next) => {
@@ -116,10 +116,10 @@ export default function RedesignShell({ wrapperClass, children }: { wrapperClass
       <div
         className={`gx ${wrapperClass}`}
         data-theme={theme.id}
-        data-decor={showDecorations ? theme.decorations : undefined}
+        data-decor={decorations}
         style={themeAccentVars(theme)}
       >
-        {showDecorations && <Snowfall />}
+        {decorations && <FallingPieces />}
         <GalleryHeader />
         {children}
         <MobileBottomNav />
@@ -183,7 +183,7 @@ function useTuckedHeader() {
 }
 
 function GalleryHeader() {
-  const { theme, showDecorations, setDrawerOpen, drawerOpen, me } = useShell()
+  const { theme, decorations, setDrawerOpen, drawerOpen, me } = useShell()
   const router = useRouter()
   const [popover, setPopover] = useState<"" | "notifications" | "profile">("")
   const tucked = useTuckedHeader()
@@ -204,8 +204,8 @@ function GalleryHeader() {
 
   return (
     <header className={`header ${tucked && !popover && !drawerOpen ? "is-tucked" : ""}`}>
-      <GalleryPaintDrips theme={theme} candyCane={showDecorations && theme.decorations === "christmas"} />
-      <Link href="/" className="logo-link" aria-label="Gallery home"><GalleryLogo theme={theme} santaHat={showDecorations && theme.decorations === "christmas"} /></Link>
+      <GalleryPaintDrips theme={theme} candyCane={decorations === "christmas"} />
+      <Link href="/" className="logo-link" aria-label="Gallery home"><GalleryLogo theme={theme} hat={decorations} /></Link>
       <form className="search" role="search" onSubmit={(e) => { e.preventDefault(); router.push(query.trim() ? `/search?q=${encodeURIComponent(query.trim())}` : "/search") }}>
         <Search size={18} />
         <input id="gallery-search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search art and artists" />
@@ -234,7 +234,7 @@ function GalleryHeader() {
         </div>
       )}
       {popover && <button className="popover-dismiss" aria-label="Close" onClick={() => setPopover("")} />}
-      {showDecorations && theme.decorations === "christmas" && <HolidayLights />}
+      {decorations && <HeaderTrim decorations={decorations} />}
     </header>
   )
 }

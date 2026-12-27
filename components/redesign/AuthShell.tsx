@@ -25,18 +25,17 @@ type Mode = "signin" | "signup" | "forgot"
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
 export default function AuthShell({ mode }: { mode: Mode }) {
-  const { theme, showDecorations } = useGalleryTheme()
-  const christmas = showDecorations && theme.decorations === "christmas"
+  const { theme, decorations } = useGalleryTheme()
   const [googleEnabled, setGoogleEnabled] = useState(false)
   useEffect(() => {
     getProviders().then((providers) => setGoogleEnabled(!!providers?.google)).catch(() => {})
   }, [])
 
   return (
-    <div className="gx gx-auth" data-theme={theme.id} data-decor={christmas ? "christmas" : undefined} style={themeAccentVars(theme)}>
+    <div className="gx gx-auth" data-theme={theme.id} data-decor={decorations} style={themeAccentVars(theme)}>
       <header className="auth-header">
-        <GalleryPaintDrips theme={theme} candyCane={christmas} />
-        <Link className="brand" href="/" aria-label="Gallery home"><GalleryLogo theme={theme} santaHat={christmas} /></Link>
+        <GalleryPaintDrips theme={theme} candyCane={decorations === "christmas"} />
+        <Link className="brand" href="/" aria-label="Gallery home"><GalleryLogo theme={theme} hat={decorations} /></Link>
         
       </header>
       <main className={`auth-layout ${mode === "signup" ? "signup-layout" : ""}`}>

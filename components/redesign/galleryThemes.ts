@@ -6,13 +6,17 @@
  *  2. `accents`     — the hue + saturation of the three accent colour families in the page CSS
  *                     (see scripts/theme-accent-css.mjs). Each colour keeps its own lightness,
  *                     so dark backgrounds and text stay readable. No `accents` = original colours.
- *  3. `decorations` — optional extra touches (lights, snow…), drawn by SeasonalDecorations.tsx.
+ *  3. `decorations` — the style's own extra touches (lights, snow, petals…), drawn by
+ *                     SeasonalDecorations.tsx, SeasonalHat.tsx and app/redesign/seasonal.css.
  *
  * Dates are yearly "MM-DD" windows, inclusive; a window may wrap the new year ("12-26" → "01-05").
  * People can override all of this in Settings → Appearance (see ThemePreference below).
  */
 
 export type ThemeId = "gallery" | "christmas" | "winter" | "halloween" | "spring"
+
+/** Which set of decorations a style draws. The normal Gallery look has none. */
+export type Decorations = Exclude<ThemeId, "gallery">
 
 /** Hue (0–360) and saturation (0–100) for one accent family. */
 type Accent = { h: number; s: number }
@@ -25,7 +29,7 @@ export type PaintTheme = {
   accents?: { primary: Accent; secondary: Accent; highlight: Accent }
   /** Replaces the pages' main button gradient (--gradient); without it the gradient follows `accents`. */
   buttonGradient?: string
-  decorations?: "christmas"
+  decorations?: Decorations
 }
 
 export const galleryThemes: PaintTheme[] = [
@@ -49,6 +53,7 @@ export const galleryThemes: PaintTheme[] = [
     windows: [["12-01", "12-09"], ["12-26", "01-05"]],
     stops: ["#4ae9eb", "#6577ff", "#d7edff", "#ac55ff"],
     accents: { primary: { h: 186, s: 80 }, secondary: { h: 232, s: 85 }, highlight: { h: 272, s: 85 } },
+    decorations: "winter",
   },
   {
     id: "halloween",
@@ -56,6 +61,7 @@ export const galleryThemes: PaintTheme[] = [
     windows: [["10-25", "10-31"]],
     stops: ["#ff7b20", "#d34bfa", "#762ad4", "#ff962d"],
     accents: { primary: { h: 24, s: 95 }, secondary: { h: 272, s: 65 }, highlight: { h: 33, s: 100 } },
+    decorations: "halloween",
   },
   {
     id: "spring",
@@ -63,6 +69,7 @@ export const galleryThemes: PaintTheme[] = [
     windows: [["03-20", "04-10"]],
     stops: ["#fb75bc", "#b98cff", "#81e3c6", "#ffb5dd"],
     accents: { primary: { h: 328, s: 90 }, secondary: { h: 265, s: 90 }, highlight: { h: 162, s: 60 } },
+    decorations: "spring",
   },
 ]
 
