@@ -186,10 +186,10 @@ export function FeedRightRail() {
   const { data: suggested } = trpc.discovery.risingStars.useQuery({ limit: showAll ? 8 : 3, excludeFollowed: true })
   const { data: trending } = trpc.discovery.trendingTags.useQuery({ limit: 5 })
   const sidebarAd = useAds("SIDEBAR")[0]
-  // Hiding this column is remembered on this device.
+  // Hiding this column is remembered on this device. Phones have no side column, so there it never applies.
   const railRef = useRef<HTMLElement>(null)
   const [hidden, setHidden] = useState(false)
-  useEffect(() => { try { setHidden(localStorage.getItem("gx.rightRail") === "hidden") } catch {} }, [])
+  useEffect(() => { try { setHidden(localStorage.getItem("gx.rightRail") === "hidden" && !matchMedia("(max-width: 800px)").matches) } catch {} }, [])
   useEffect(() => {
     const root = railRef.current?.closest(".gx")
     root?.classList.toggle("rail-hidden", hidden)
@@ -230,7 +230,7 @@ export function FeedRightRail() {
         <button className="gradient-button" onClick={() => openCreate()}>Create Something<ArrowUpRight size={16} /></button>
       </section>
       <footer>
-        <Link href="/terms">Terms</Link> · <Link href="/privacy">Privacy</Link> · <Link href="/dmca">DMCA</Link> · <button className="gx-hide-rail" onClick={() => changeHidden(true)}>Hide sidebar</button>
+        <Link href="/terms">Terms</Link> · <Link href="/privacy">Privacy</Link> · <Link href="/dmca">DMCA</Link><span className="gx-hide-rail"> · <button onClick={() => changeHidden(true)}>Hide sidebar</button></span>
         <br /><span>© 2026 Gallery</span>
       </footer>
     </aside>

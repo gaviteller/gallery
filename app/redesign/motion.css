@@ -71,9 +71,11 @@
 @keyframes gx-shimmer { 50% { opacity: .45 } }
 
 /* ── Suggestions column: one quiet link to hide it, one to bring it back ── */
-.gx .right-rail .gx-hide-rail { color: inherit; font-size: inherit; padding: 0; text-decoration: underline; }
+.gx .right-rail footer .gx-hide-rail { color: inherit; font-size: inherit; }
+.gx .right-rail .gx-hide-rail button { color: inherit; font-size: inherit; padding: 0; text-decoration: underline; }
 .gx .gx-show-rail { position: fixed; right: 18px; bottom: 14px; z-index: 20; font-size: 12px; color: var(--muted); text-decoration: underline; }
-@media (max-width: 800px) { .gx .gx-show-rail { display: none; } }
+/* Phones have no side column, so no show/hide choice there. */
+@media (max-width: 800px) { .gx .gx-show-rail, .gx .right-rail footer .gx-hide-rail { display: none; } }
 
 /* ── Opened post ── */
 .gx .pv-backdrop { position: fixed; inset: 0; z-index: 48; display: grid; place-items: center; background: rgba(4, 4, 10, .82); animation: gx-fade-in .16s ease-out; }
