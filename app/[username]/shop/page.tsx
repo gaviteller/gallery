@@ -9,6 +9,10 @@ import { useCart } from "@/lib/cart"
 import CartDrawer from "@/components/CartDrawer"
 import { PAYMENTS_LIVE, PAYMENTS_SOON } from "@/lib/payments"
 
+/** Edit, Pause and Remove under each of the seller's own listings. */
+const OWNER_BUTTON =
+  "block w-full text-center text-sm py-2 rounded-lg text-white/80 bg-white/5 border border-white/10 hover:bg-white/10 transition-colors disabled:opacity-50"
+
 function ConnectBanner() {
   const utils = trpc.useUtils()
   const createLink = trpc.shop.createConnectLink.useMutation({
@@ -194,38 +198,35 @@ export default function ArtistShopPage({
                       )}
                     </div>
                   </Link>
-                  <div className="p-3 flex items-center justify-between gap-2">
+                  <div className={`p-3 flex gap-2 ${isOwner ? "flex-col" : "items-center justify-between"}`}>
                     <div className="min-w-0">
-                      <p className="text-xs" style={{ color: "rgba(255,255,255,0.4)" }}>@{displayUsername}</p>
+                      <p className="text-xs truncate" style={{ color: "rgba(255,255,255,0.6)" }}>
+                        {isOwner ? item.title : `@${displayUsername}`}
+                      </p>
                       <span className="text-sm font-bold text-white">${item.price.toFixed(2)}</span>
                     </div>
-                    <div className="flex items-center gap-1 flex-shrink-0">
+                    <div className={isOwner ? "grid gap-2" : "flex-shrink-0"}>
                       {isOwner ? (
                         <>
+                          <Link href={`/@${displayUsername}/shop/${item.id}/edit`} className={OWNER_BUTTON}>
+                            Edit
+                          </Link>
                           <button
                             onClick={() => togglePauseMutation.mutate({ id: item.id })}
                             disabled={togglePauseMutation.isPending}
-                            className="text-xs px-2 py-1 rounded-lg transition-colors"
-                            style={{
-                              background: "rgba(255,255,255,0.06)",
-                              color: "rgba(255,255,255,0.5)",
-                            }}
+                            className={OWNER_BUTTON}
                           >
                             {item.status === "ACTIVE" ? "Pause" : "Unpause"}
                           </button>
                           <button
                             onClick={() => {
-                              if (confirm("Delete this listing? This cannot be undone."))
+                              if (confirm("Remove this listing? This cannot be undone."))
                                 deleteMutation.mutate({ id: item.id })
                             }}
                             disabled={deleteMutation.isPending}
-                            className="text-xs px-2 py-1 rounded-lg transition-colors"
-                            style={{
-                              background: "rgba(255,255,255,0.06)",
-                              color: "rgba(248,113,113,0.7)",
-                            }}
+                            className={`${OWNER_BUTTON} !text-red-400`}
                           >
-                            Delete
+                            Remove
                           </button>
                         </>
                       ) : (

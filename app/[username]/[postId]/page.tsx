@@ -5,6 +5,7 @@ import { useSession } from "next-auth/react"
 import { useRouter } from "next/navigation"
 import { trpc } from "@/components/providers"
 import Avatar from "@/components/Avatar"
+import PostOptionsMenu from "@/components/PostOptionsMenu"
 
 const GRADIENT = "linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5)"
 
@@ -93,6 +94,11 @@ export default function PostDetailPage({ params }: { params: Promise<{ username:
     addComment.mutate({ postId, text: commentText.trim() })
   }
 
+  function handleDeleted() {
+    utils.post.invalidate()
+    router.replace(`/@${post?.user.username}`)
+  }
+
   function handleFollow() {
     if (!session || !post?.user.username || following) return
     followMutation.mutate({ username: post.user.username })
@@ -108,7 +114,7 @@ export default function PostDetailPage({ params }: { params: Promise<{ username:
         </div>
 
         {/* Top bar */}
-        <div style={{ position: "absolute", top: 0, left: 0, right: 0, padding: "11px 14px", display: "flex", alignItems: "center", justifyContent: "space-between", background: "linear-gradient(rgba(8,6,15,0.75), transparent)" }}>
+        <div style={{ position: "absolute", top: 0, left: 0, right: 0, zIndex: 1, padding: "11px 14px", display: "flex", alignItems: "center", justifyContent: "space-between", background: "linear-gradient(rgba(8,6,15,0.75), transparent)" }}>
           <button
             onClick={() => router.back()}
             style={{ background: "none", border: "none", cursor: "pointer", color: "rgba(240,235,248,0.85)", fontFamily: "Inter,sans-serif", fontSize: 12, display: "flex", alignItems: "center", gap: 4, padding: 0 }}
@@ -118,11 +124,7 @@ export default function PostDetailPage({ params }: { params: Promise<{ username:
             </svg>
             Back
           </button>
-          <div style={{ display: "flex", flexDirection: "column", gap: 3, padding: 4 }}>
-            <div style={{ width: 3, height: 3, borderRadius: "50%", background: "rgba(240,235,248,0.6)" }} />
-            <div style={{ width: 3, height: 3, borderRadius: "50%", background: "rgba(240,235,248,0.6)" }} />
-            <div style={{ width: 3, height: 3, borderRadius: "50%", background: "rgba(240,235,248,0.6)" }} />
-          </div>
+          <PostOptionsMenu postId={postId} isOwn={isOwn} onDeleted={handleDeleted} />
         </div>
 
         {/* Bottom overlay — actions + artist row */}

@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react"
 import { useSession } from "next-auth/react"
 import Link from "next/link"
 import { trpc } from "@/components/providers"
+import DeletePostDialog from "@/components/DeletePostDialog"
 import MentionText from "@/components/MentionText"
 import ProtectedArtwork from "@/components/ProtectedArtwork"
 
@@ -134,6 +135,7 @@ export default function PostModal({
   const { data: session } = useSession()
   const [comment, setComment] = useState("")
   const [replyTo, setReplyTo] = useState<{ id: string; username: string } | null>(null)
+  const [confirmingDelete, setConfirmingDelete] = useState(false)
   const commentInputRef = useRef<HTMLInputElement>(null)
   const utils = trpc.useUtils()
 
@@ -155,7 +157,6 @@ export default function PostModal({
   })
 
   const deleteComment = trpc.interaction.deleteComment.useMutation({ onSuccess: invalidate })
-  const deletePost = trpc.post.delete.useMutation({ onSuccess: () => onDelete(post.id) })
   const pinPost = trpc.post.pin.useMutation({ onSuccess: () => onPinToggle?.() })
   const unpinPost = trpc.post.unpin.useMutation({ onSuccess: () => onPinToggle?.() })
 
@@ -170,6 +171,9 @@ export default function PostModal({
     <div className="fixed inset-0 bg-black/90 z-50 flex items-center justify-center p-4" onClick={onClose}>
       <div className="relative w-full max-w-2xl max-h-[90vh] flex flex-col" onClick={(e) => e.stopPropagation()}>
         <button onClick={onClose} className="absolute -top-10 right-0 text-white/70 hover:text-white text-2xl leading-none z-10">✕</button>
+        {confirmingDelete && (
+          <DeletePostDialog postId={post.id} onClose={() => setConfirmingDelete(false)} onDeleted={() => onDelete(post.id)} />
+        )}
 
         <div className="bg-white rounded-2xl overflow-hidden flex flex-col max-h-[90vh]">
           {/* Image */}
@@ -205,9 +209,8 @@ export default function PostModal({
                         : post.pinned ? "Unpin" : "Pin"}
                     </button>
                   )}
-                  <button onClick={() => deletePost.mutate({ id: post.id })} disabled={deletePost.isPending}
-                    className="text-xs text-red-400 hover:text-red-600 font-medium disabled:opacity-50">
-                    {deletePost.isPending ? "Deleting…" : "Delete"}
+                  <button onClick={() => setConfirmingDelete(true)} className="text-xs text-red-400 hover:text-red-600 font-medium">
+                    Delete
                   </button>
                 </div>
               )}
