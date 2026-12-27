@@ -10,7 +10,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useSession } from "next-auth/react"
-import { AtSign, CheckCircle2, LoaderCircle, AlertCircle, Sparkles, Users, Paintbrush, ArrowRight, ArrowLeft, ShieldCheck, Check, Plus, Castle, Moon, UserRound, Mountain, Grid2X2, PenTool, Orbit, Flower2, Rocket, Shapes, BookOpen } from "lucide-react"
+import { AtSign, CheckCircle2, LoaderCircle, AlertCircle, Sparkles, Paintbrush, ArrowRight, ArrowLeft, ShieldCheck, Check, Plus, Castle, Moon, UserRound, Mountain, Grid2X2, PenTool, Orbit, Flower2, Rocket, Shapes, BookOpen } from "lucide-react"
 import { trpc } from "@/components/providers"
 import GalleryLogo from "@/components/redesign/GalleryLogo"
 import GalleryPaintDrips from "@/components/redesign/GalleryPaintDrips"
@@ -78,20 +78,19 @@ export default function OnboardingPage() {
     return <div className="gx gx-onboarding"><main className="onboarding-main"><div className="loading-panel" role="status"><LoaderCircle className="spinner" size={24} />Getting your Gallery ready…</div></main></div>
   }
 
-  const heading = step === 1 ? (hasUsername ? "Welcome to Gallery." : "Choose your Gallery name.") : step === 2 ? "What brings you here?" : step === 3 ? "What kind of art inspires you?" : "Start with artists you’ll love."
-  const sub = step === 1 ? (hasUsername ? "Let’s personalize what you discover first." : "This is how artists and collectors will find you.") : step === 2 ? "You can always change this later." : step === 3 ? "Pick as many as you like." : "Follow a few creators to bring your new feed to life."
-  const reassurance = step === 1 ? (hasUsername ? "A few small choices. A more personal Gallery." : "Your username must be unique.") : step === 2 ? "You can update this later in Settings." : step === 3 ? "A little inspiration, picked by you." : "You can discover and follow more artists anytime."
+  const heading = step === 1 ? (hasUsername ? "Welcome to Gallery." : "Choose your Gallery name.") : step === 2 ? "What brings you here?" : step === 3 ? "What kind of art do you like?" : "Follow some artists"
+  const sub = step === 1 ? (hasUsername ? "A few quick questions to set up your feed." : "This is how artists and collectors will find you.") : step === 2 ? "You can always change this later." : step === 3 ? "Pick as many as you like." : "Their posts will show up in your feed."
+  const reassurance = step === 1 ? (hasUsername ? "You can change all of this later in Settings." : "Your username must be unique.") : step === 2 ? "You can update this later in Settings." : step === 3 ? "You can update this later in Settings." : "You can discover and follow more artists anytime."
 
   return (
     <div className="gx gx-onboarding" data-theme={theme.id} data-decor={christmas ? "christmas" : undefined} style={themeAccentVars(theme)}>
       <header className="onboarding-header">
         <GalleryPaintDrips theme={theme} candyCane={christmas} />
         <Link href="/" className="gallery-brand" aria-label="Gallery"><GalleryLogo theme={theme} santaHat={christmas} /></Link>
-        <span className="header-note">A little setup. A world of possibility.</span>
       </header>
       <main className="onboarding-main">
         <section className="onboarding-panel">
-          <div className="panel-top"><span>SET UP YOUR GALLERY</span><span>STEP {step} OF 4</span></div>
+          <div className="panel-top"><span>Set up your account</span><span>STEP {step} OF 4</span></div>
           <ol className="onboarding-progress" aria-label="Onboarding progress">
             {STAGES.map((name, i) => (
               <li className={i + 1 < step ? "complete" : i + 1 === step ? "current" : ""} key={name} aria-current={i + 1 === step ? "step" : undefined}>
@@ -103,9 +102,7 @@ export default function OnboardingPage() {
             <div className="step-heading"><h1>{heading}</h1><p>{sub}</p></div>
 
             {step === 1 && (hasUsername ? (
-              <div className="welcome-benefits">
-                {[{ icon: Sparkles, text: "A feed shaped around your interests" }, { icon: Users, text: "Artists selected for your taste" }, { icon: Paintbrush, text: "Tools that match how you use Gallery" }].map(({ icon: Icon, text }) => <div key={text}><span><Icon size={19} /></span><p>{text}</p></div>)}
-              </div>
+              null
             ) : (
               <div className="identity-fields">
                 <label htmlFor="username">Username</label>
@@ -140,7 +137,7 @@ export default function OnboardingPage() {
 
             {step === 3 && (
               <>
-                <div className="interest-count" aria-live="polite"><span>{interests.length} selected</span><p>A little inspiration, picked by you</p></div>
+                <div className="interest-count" aria-live="polite"><span>{interests.length} selected</span></div>
                 <div className="interests-grid">
                   {INTERESTS.map(([name, Icon]) => {
                     const on = interests.includes(name)

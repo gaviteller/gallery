@@ -1,5 +1,6 @@
 "use client"
 
+import { Shield } from "lucide-react"
 import { useSession, signOut } from "next-auth/react"
 import { usePathname, useRouter } from "next/navigation"
 import { useEffect, useRef, useState } from "react"
@@ -97,7 +98,7 @@ function NotificationPanel({ onClose }: { onClose: () => void }) {
                       background: "linear-gradient(135deg, #7c3aed 0%, #4c1d95 100%)",
                     }}
                   >
-                    🛡
+                    <Shield size={16} color="white" aria-hidden="true" />
                   </div>
                 ) : (
                   <Avatar src={n.fromUser!.image} name={n.fromUser!.name} username={n.fromUser!.username} size={32} />

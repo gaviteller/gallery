@@ -17,7 +17,7 @@ import CommissionRequestModal from "@/components/CommissionRequestModal"
 import StoryViewer from "@/components/StoryViewer"
 import StoryUpload from "@/components/StoryUpload"
 import ShopListingModal from "@/components/ShopListingModal"
-import RedesignShell, { GallerySidebar, Avatar, useShell } from "@/components/redesign/RedesignShell"
+import RedesignShell, { GallerySidebar, Avatar, useShell, opensOnTop } from "@/components/redesign/RedesignShell"
 import { TIER_LABELS, TIER_COLORS } from "@/server/lib/trustScore"
 
 const TABS = ["Portfolio", "Shop", "Commissions", "About"] as const
@@ -53,7 +53,7 @@ export default function ProfilePage({ params }: { params: Promise<{ username: st
 function ProfileBody({ username }: { username: string }) {
   const { data: session } = useSession()
   const router = useRouter()
-  const { openCreate } = useShell()
+  const { openCreate, openPost } = useShell()
   const utils = trpc.useUtils()
 
   const { data: profileUser, isLoading: userLoading } = trpc.user.getByUsername.useQuery({ username })
@@ -213,7 +213,7 @@ function ProfileBody({ username }: { username: string }) {
                 const caption = post.title || post.description || "Untitled"
                 return (
                   <article className="portfolio-card" key={post.id}>
-                    <Link className="artwork-button" href={removed ? "#" : `/@${username}/${post.id}`} onClick={(e) => { if (removed) e.preventDefault() }} aria-label={`View ${caption}`} style={{ position: "relative" }}>
+                    <Link className="artwork-button" href={removed ? "#" : `/@${username}/${post.id}`} onClick={(e) => { if (removed) e.preventDefault(); else opensOnTop(e, () => openPost({ id: post.id, username, image: post.image, onDeleted: () => utils.post.invalidate() })) }} aria-label={`View ${caption}`} style={{ position: "relative" }}>
                       <img loading="lazy" decoding="async" className="portfolio-image" src={post.image} alt={post.description ?? caption} style={{ aspectRatio: "1" }} />
                       <span className="artwork-open"><ArrowUpRight size={17} /></span>
                       {post.status === "PENDING_REVIEW" && <span className="gx-post-overlay">Under review</span>}

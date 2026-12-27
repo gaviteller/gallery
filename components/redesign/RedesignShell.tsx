@@ -21,6 +21,14 @@ import { NotificationPanel } from "@/components/GalleryDesktopSidebar"
 import StoryUpload from "@/components/StoryUpload"
 import { applyWatermark } from "@/lib/watermark"
 import { uploadImage } from "@/lib/upload"
+import { Avatar } from "./Avatar"
+import PostView, { type PostViewEvents } from "./PostView"
+import "@/app/redesign/motion.css"
+
+export { Avatar }
+
+/** A post to show on top of the current page. */
+type OpenPost = PostViewEvents & { id: string; username: string | null; image?: string; focusComment?: boolean }
 
 type ShellContext = {
   theme: PaintTheme
@@ -28,6 +36,8 @@ type ShellContext = {
   showDecorations: boolean
   openCreate: (mode?: "Image" | "Story") => void
   toast: (message: string) => void
+  /** Opens a post over the current page; Back (or ✕) returns to exactly where you were. */
+  openPost: (post: OpenPost) => void
   drawerOpen: boolean
   setDrawerOpen: (open: boolean) => void
   me: { username: string; name: string; image: string | null } | null
@@ -39,10 +49,11 @@ export function useShell() {
   return value
 }
 
-/** Initials avatar when a user has no photo. */
-export function Avatar({ src, name, className = "avatar" }: { src: string | null | undefined; name: string; className?: string }) {
-  if (src) return <img className={className} src={src} alt={name} />
-  return <span className={`${className} gx-avatar-fallback`} aria-label={name}>{(name || "?")[0].toUpperCase()}</span>
+/** For links to a post: a plain click opens it on top of the page; ctrl/middle click still opens a new tab. */
+export function opensOnTop(event: React.MouseEvent, open: () => void) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
+  event.preventDefault()
+  open()
 }
 
 /** Resizes an image file so its longest side is at most `maxSize`, returning a JPEG data URL. */
@@ -73,6 +84,10 @@ export default function RedesignShell({ wrapperClass, children }: { wrapperClass
   const [drawerOpen, setDrawerOpen] = useState(false)
   const [createMode, setCreateMode] = useState<"Image" | "Story" | null>(null)
   const [toastMessage, setToastMessage] = useState("")
+  const [post, setPost] = useState<OpenPost | null>(null)
+  const pathname = usePathname()
+  // The address decides whether the post is showing, so the browser's Back button closes it.
+  const postIsOpen = !!post && pathname.endsWith(`/${post.id}`)
   const { data: account } = trpc.user.me.useQuery(undefined, { enabled: !!session })
 
   useEffect(() => {
@@ -81,14 +96,19 @@ export default function RedesignShell({ wrapperClass, children }: { wrapperClass
     return () => clearTimeout(timer)
   }, [toastMessage])
 
-  const me = account?.username
-    ? { username: account.username, name: account.name ?? account.username, image: account.image ?? null }
-    : null
+  // Until the account has loaded, use what the sign-in already knows, so your own things show straight away.
+  const known = account?.username ? account : session?.user
+  const me = known?.username ? { username: known.username, name: known.name ?? known.username, image: known.image ?? null } : null
 
   const context: ShellContext = {
     theme, showDecorations, drawerOpen, setDrawerOpen, me,
     openCreate: (mode = "Image") => setCreateMode(mode),
     toast: setToastMessage,
+    openPost: (next) => {
+      setPost(next)
+      // Keep ?q=… so the search page underneath keeps its results.
+      window.history.pushState(null, "", `/@${next.username}/${next.id}${window.location.search}`)
+    },
   }
 
   return (
@@ -104,7 +124,8 @@ export default function RedesignShell({ wrapperClass, children }: { wrapperClass
         {children}
         <MobileBottomNav />
         {createMode === "Image" && <CreatePostDialog onClose={() => setCreateMode(null)} onStory={() => setCreateMode("Story")} />}
-        {toastMessage && <div role="status" className="toast">✦ {toastMessage}</div>}
+        {postIsOpen && <PostOverlay key={post.id} post={post} toast={setToastMessage} onClosed={() => setPost(null)} />}
+        {toastMessage && <div role="status" className="toast">{toastMessage}</div>}
       </div>
       {createMode === "Story" && (
         <StoryUpload onClose={() => setCreateMode(null)} onSuccess={() => { setCreateMode(null); setToastMessage("Your story is live.") }} />
@@ -113,10 +134,59 @@ export default function RedesignShell({ wrapperClass, children }: { wrapperClass
   )
 }
 
+/** The opened post with the page dimmed behind it (full screen on phones). */
+function PostOverlay({ post, toast, onClosed }: { post: OpenPost; toast: (message: string) => void; onClosed: () => void }) {
+  const [closing, setClosing] = useState(false)
+  const backdropRef = useRef<HTMLDivElement>(null)
+  const close = () => {
+    if (closing) return
+    setClosing(true)
+    setTimeout(() => { onClosed(); window.history.back() }, 150) // let it slide away first
+  }
+
+  useEffect(() => {
+    const returnFocusTo = document.activeElement as HTMLElement | null
+    // The page behind must not scroll. Keep the scrollbar's width so nothing shifts sideways.
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth
+    document.body.style.overflow = "hidden"
+    document.body.style.paddingRight = `${scrollbar}px`
+    backdropRef.current?.focus({ preventScroll: true })
+    return () => { document.body.style.overflow = ""; document.body.style.paddingRight = ""; returnFocusTo?.focus?.({ preventScroll: true }) }
+  }, [])
+
+  return (
+    <div ref={backdropRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Post" className={`pv-backdrop ${closing ? "is-closing" : ""}`}
+      onClick={(e) => { if (e.target === e.currentTarget) close() }}
+      onKeyDown={(e) => { if (e.key === "Escape") close() }}>
+      <button className="pv-close" onClick={close} aria-label="Close post"><X size={26} /></button>
+      <PostView postId={post.id} mode="overlay" previewImage={post.image} focusComment={post.focusComment} onClose={close} toast={toast}
+        onLikeChange={post.onLikeChange} onCommentCountChange={post.onCommentCountChange} onDeleted={() => { post.onDeleted?.(); close() }} />
+    </div>
+  )
+}
+
+/** Phones: true while scrolling down, so the header can tuck away; false again when scrolling up. */
+function useTuckedHeader() {
+  const [tucked, setTucked] = useState(false)
+  useEffect(() => {
+    let last = window.scrollY
+    const onScroll = () => {
+      const y = window.scrollY
+      if (Math.abs(y - last) < 8) return
+      setTucked(y > last && y > 120)
+      last = y
+    }
+    window.addEventListener("scroll", onScroll, { passive: true })
+    return () => window.removeEventListener("scroll", onScroll)
+  }, [])
+  return tucked
+}
+
 function GalleryHeader() {
   const { theme, showDecorations, setDrawerOpen, drawerOpen, me } = useShell()
   const router = useRouter()
   const [popover, setPopover] = useState<"" | "notifications" | "profile">("")
+  const tucked = useTuckedHeader()
   const [query, setQuery] = useState("")
   const { data: unread } = trpc.notification.unreadCount.useQuery(undefined, { enabled: !!me, refetchInterval: 30_000 })
 
@@ -133,16 +203,15 @@ function GalleryHeader() {
   }, [])
 
   return (
-    <header className="header">
+    <header className={`header ${tucked && !popover && !drawerOpen ? "is-tucked" : ""}`}>
       <GalleryPaintDrips theme={theme} candyCane={showDecorations && theme.decorations === "christmas"} />
       <Link href="/" className="logo-link" aria-label="Gallery home"><GalleryLogo theme={theme} santaHat={showDecorations && theme.decorations === "christmas"} /></Link>
       <form className="search" role="search" onSubmit={(e) => { e.preventDefault(); router.push(query.trim() ? `/search?q=${encodeURIComponent(query.trim())}` : "/search") }}>
         <Search size={18} />
-        <input id="gallery-search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search art, artists, and inspiration..." />
+        <input id="gallery-search" value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search art and artists" />
         <kbd>⌘ K</kbd>
       </form>
       <div className="header-actions">
-        <span className="live-label"><i /> A space for your imagination</span>
         <Link className="icon-button mobile-search" aria-label="Search" href="/search"><Search size={20} /></Link>
         <button className="icon-button notification" aria-label="Notifications" aria-expanded={popover === "notifications"} onClick={() => setPopover(popover === "notifications" ? "" : "notifications")}>
           <Bell size={21} />{!!unread?.count && <i />}
@@ -180,20 +249,18 @@ const NAV_ITEMS = [
 ]
 
 /** Left navigation. On phones it becomes a slide-in drawer opened from the header's menu button. */
-export function GallerySidebar({ note = "Good things start\nwith a little spark." }: { note?: string }) {
+export function GallerySidebar() {
   const { drawerOpen, setDrawerOpen, openCreate, me } = useShell()
   const pathname = usePathname()
   const { data: dmUnread } = trpc.dm.getUnreadCount.useQuery(undefined, { enabled: !!me, refetchInterval: 30_000 })
   const profileHref = me ? `/@${me.username}` : "/"
   const close = () => setDrawerOpen(false)
-  const [firstLine, secondLine] = note.split("\n")
 
   return (
     <>
       <div className={`drawer-backdrop ${drawerOpen ? "show" : ""}`} onClick={close} />
       <aside className={`sidebar ${drawerOpen ? "is-open" : ""}`}>
         <button className="drawer-close icon-button" onClick={close} aria-label="Close navigation"><X /></button>
-        <div className="eyebrow nav-caption">YOUR CREATIVE CORNER</div>
         <nav aria-label="Main navigation">
           {NAV_ITEMS.map(({ name, href, icon: Icon, isActive }) => {
             const active = isActive(pathname)
@@ -222,7 +289,6 @@ export function GallerySidebar({ note = "Good things start\nwith a little spark.
           )}
         </nav>
         <div className="sidebar-bottom">
-          <div className="make-note">{firstLine}<br />{secondLine} <span>✧</span></div>
           <button className="gradient-button create-post" onClick={() => { close(); openCreate() }}><Plus size={18} /> Create Post</button>
           {me && (
             <Link className="sidebar-user" href={profileHref} onClick={close}>
@@ -244,7 +310,7 @@ function MobileBottomNav() {
   return (
     <nav className="mobile-bottom" aria-label="Mobile navigation">
       {/* Icons only (user, 2026-11-29); aria-label keeps the name for screen readers */}
-      <Link aria-label="Home" className={pathname === "/" ? "selected" : ""} href="/"><House size={24} /></Link>
+      <Link aria-label="Home" className={pathname === "/" ? "selected" : ""} href="/" onClick={() => { if (pathname === "/") window.scrollTo({ top: 0, behavior: "smooth" }) }}><House size={24} /></Link>
       <Link aria-label="Search" className={pathname.startsWith("/search") ? "selected" : ""} href="/search"><Search size={24} /></Link>
       <button className="mobile-create" onClick={() => openCreate()} aria-label="Create post"><Plus size={25} /></button>
       <Link aria-label="Messages" className={pathname.startsWith("/messages") ? "selected" : ""} href="/messages"><MessageCircle size={24} /></Link>
@@ -309,7 +375,6 @@ function CreatePostDialog({ onClose, onStory }: { onClose: () => void; onStory: 
       <div className="dialog-inner">
         <button className="icon-button dialog-close" aria-label="Close dialog" onClick={onClose}><X /></button>
         <form onSubmit={publish}>
-          <span className="eyebrow">MAKE YOUR MARK</span>
           <h2>Create something.</h2>
           <div className="modal-modes">
             <button type="button" className="selected">Image</button>
@@ -318,7 +383,7 @@ function CreatePostDialog({ onClose, onStory }: { onClose: () => void; onStory: 
             <button type="button" className={isCommission ? "selected" : ""} aria-pressed={isCommission} onClick={() => setIsCommission(!isCommission)}>Commission work</button>
           </div>
           <label className="sr-only" htmlFor="post-text">Post caption</label>
-          <textarea id="post-text" autoFocus maxLength={2200} placeholder="What are you creating today? Add #tags to be found." value={caption} onChange={(e) => setCaption(e.target.value)} />
+          <textarea id="post-text" autoFocus maxLength={2200} placeholder="Write a caption. Add #tags to be found." value={caption} onChange={(e) => setCaption(e.target.value)} />
           <label className="upload">
             <ImagePlus size={24} />{image ? "Artwork attached — click to replace" : "Add your artwork"}
             <input type="file" accept="image/*" onChange={(e) => onPickFile(e.target.files?.[0])} />

@@ -1,5 +1,6 @@
 "use client"
 
+import { Paintbrush } from "lucide-react"
 import { useState, useRef, useCallback, useEffect, Suspense } from "react"
 import { useRouter, useSearchParams } from "next/navigation"
 import {
@@ -385,7 +386,7 @@ function ForYouFeed({ onRequest, onLightbox }: {
   if (allArtists.length === 0) {
     return (
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", height: "100%", gap: 10, padding: "0 32px", textAlign: "center" }}>
-        <div style={{ fontSize: 40 }}>🎨</div>
+        <Paintbrush size={34} strokeWidth={1.5} color="var(--muted)" aria-hidden="true" />
         <div style={{ fontFamily: "'Playfair Display',serif", fontSize: 16, fontWeight: 700, color: "var(--text)" }}>No artists open right now</div>
         <div style={{ fontSize: 12, color: "var(--muted)", fontFamily: "Inter,sans-serif" }}>Check back soon — new artists open regularly</div>
       </div>
@@ -497,9 +498,9 @@ function ExploreCard({ artist, onRequest }: {
 // ── Explore tab ───────────────────────────────────────────────────────────────
 
 const SORT_CHIPS: { label: string; value: SortBy }[] = [
-  { label: "🌟 Rising Stars", value: "new" },
-  { label: "🔥 Top Rated",    value: "top" },
-  { label: "💰 Affordable",   value: "affordable" },
+  { label: "Rising Stars", value: "new" },
+  { label: "Top Rated",    value: "top" },
+  { label: "Affordable",   value: "affordable" },
 ]
 
 function ExploreTabInner({ onRequest }: { onRequest: (a: DiscoveryUser) => void }) {

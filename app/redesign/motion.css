@@ -1,0 +1,180 @@
+/*
+ * How the redesigned pages MOVE, plus the opened post (PostView).
+ * Hand-written. Loaded by RedesignShell, so it applies to every redesigned page.
+ * Doubled class names (.gx.gx-feed) are there to win over the generated page files.
+ */
+
+/* ── Scrolling: the whole page scrolls; the side columns stay in place ── */
+@media (min-width: 801px) {
+  .gx:is(.gx-feed, .gx-explore, .gx-shop, .gx-profile, .gx-settings) .desktop-layout.desktop-layout {
+    height: auto; min-height: calc(100dvh - var(--header)); overflow: visible; align-items: start;
+  }
+  .gx:is(.gx-feed, .gx-explore, .gx-shop, .gx-profile, .gx-settings) .desktop-layout > :is(.sidebar, .right-rail) {
+    position: sticky; top: var(--header); height: calc(100dvh - var(--header)); overflow-y: auto; scrollbar-width: none;
+  }
+  .gx:is(.gx-feed, .gx-explore, .gx-shop, .gx-profile, .gx-settings) .desktop-layout > main { overflow: visible; }
+  .gx.gx-feed .post-stream { overflow: visible; padding-right: 0; }
+  .gx.gx-feed .feed { width: 100%; max-width: 640px; margin-inline: auto; padding-bottom: 40px; }
+}
+
+/* ── Feed: readable sizes, pictures shown whole ── */
+.gx.gx-feed .stories-panel { padding: 14px 16px 12px; }
+.gx.gx-feed .stories-track { justify-content: flex-start; gap: 16px; }
+.gx.gx-feed .story { width: 68px; font-size: 12px; gap: 7px; }
+.gx.gx-feed .story > span:last-child { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gx.gx-feed .story-ring { width: 62px; height: 62px; }
+.gx.gx-feed .feed-sort { padding: 6px 2px 12px; font-size: 13px; }
+.gx.gx-feed .post-header { padding: 14px 16px 12px; }
+.gx.gx-feed .post-author strong { font-size: 14px; }
+.gx.gx-feed .post-author > span { font-size: 12px; margin-top: 3px; }
+.gx.gx-feed .follow-text { font-size: 13px; }
+.gx.gx-feed .post-menu :is(a, button) { font-size: 14px; }
+.gx.gx-feed .post-caption { font-size: 14px; line-height: 1.5; margin: 0; padding: 0 16px 14px; }
+.gx.gx-feed .post-actions { padding: 13px 16px 14px; gap: 22px; }
+.gx.gx-feed .post-actions button { font-size: 14px; }
+.gx.gx-feed .post-actions svg { width: 23px; height: 23px; }
+.gx.gx-feed .tags { font-size: 13px; }
+.gx.gx-feed .end-note { font-size: 13px; }
+.gx.gx-feed .artwork-wrap { margin: 0; border-radius: 0; background: #07080f; }
+.gx .gx-art { position: relative; cursor: pointer; touch-action: manipulation; line-height: 0; }
+.gx .gx-art img { width: 100%; height: auto; opacity: 0; transition: opacity .25s ease; }
+.gx .gx-art.is-loaded img { opacity: 1; }
+/* The box has the picture's shape before it loads, so nothing jumps. Very tall pictures stop at 80% of the screen. */
+.gx.gx-feed .artwork-wrap .gx-art { aspect-ratio: var(--shape); max-height: 80vh; width: 100%; }
+.gx.gx-feed .artwork-wrap .gx-art > div { height: 100%; }
+.gx.gx-feed .artwork-wrap .gx-art img { height: 100%; max-height: none; object-fit: contain; }
+@media (max-width: 800px) {
+  .gx.gx-feed .feed { padding-inline: 0; padding-top: 10px; }
+  .gx.gx-feed :is(.stories-panel, .feed-post) { border-inline: 0; border-radius: 0; }
+  .gx.gx-feed .feed-post { margin-bottom: 10px; }
+  .gx.gx-feed .feed-sort { padding-inline: 16px; }
+}
+
+/* ── Phone header: slides away as you scroll down, returns as you scroll up ── */
+@media (max-width: 800px) {
+  .gx .header { transition: transform .25s ease; }
+  .gx .header.is-tucked { transform: translateY(-100%); }
+}
+
+/* ── Movement ── */
+.gx main { animation: gx-fade-in .2s ease-out; }
+.gx :is(.post-actions button, .pv-actions button, .pv-comment-like, .nav-item, .gradient-button, .icon-button, .pv-icon, .story, .mobile-bottom a, .mobile-bottom button, .follow-text, .pv-follow) { transition: transform .12s ease, background-color .15s ease, color .15s ease; }
+.gx :is(.post-actions button, .pv-actions button, .pv-comment-like, .icon-button, .pv-icon, .story, .mobile-bottom a, .mobile-bottom button):active { transform: scale(.88); }
+.gx :is(.nav-item, .gradient-button, .follow-text, .pv-follow):active { transform: scale(.97); }
+.gx .is-liked > svg { animation: gx-pop .3s ease-out; }
+.gx .gx-heart-burst { position: absolute; z-index: 2; inset: 0; margin: auto; color: #fff; filter: drop-shadow(0 4px 18px #0008); pointer-events: none; animation: gx-burst .8s ease-out forwards; }
+@keyframes gx-fade-in { from { opacity: 0 } }
+@keyframes gx-pop { 0% { transform: scale(.7) } 55% { transform: scale(1.2) } }
+@keyframes gx-burst { 0% { opacity: 0; transform: scale(.4) } 22% { opacity: 1; transform: scale(1.12) } 38% { transform: scale(1) } 70% { opacity: 1; transform: scale(1) } 100% { opacity: 0; transform: scale(1) } }
+@keyframes gx-rise { from { opacity: 0; transform: scale(.97) } }
+@keyframes gx-slide-in { from { transform: translateX(100%) } }
+@keyframes gx-shimmer { 50% { opacity: .45 } }
+
+/* ── Suggestions column: one quiet link to hide it, one to bring it back ── */
+.gx .right-rail .gx-hide-rail { color: inherit; font-size: inherit; padding: 0; text-decoration: underline; }
+.gx .gx-show-rail { position: fixed; right: 18px; bottom: 14px; z-index: 20; font-size: 12px; color: var(--muted); text-decoration: underline; }
+@media (max-width: 800px) { .gx .gx-show-rail { display: none; } }
+
+/* ── Opened post ── */
+.gx .pv-backdrop { position: fixed; inset: 0; z-index: 48; display: grid; place-items: center; background: rgba(4, 4, 10, .82); animation: gx-fade-in .16s ease-out; }
+.gx .pv-backdrop.is-closing { opacity: 0; transition: opacity .15s ease; }
+.gx .pv-close { position: absolute; top: 16px; right: 18px; padding: 8px; color: #fff; }
+.gx .pv { --pv-side: 390px; display: grid; background: #111320; color: #f2effa; font-size: 14px; line-height: 1.45; }
+.gx .pv button { cursor: pointer; color: inherit; background: none; border: 0; padding: 0; font: inherit; }
+.gx .pv button:disabled { opacity: .45; cursor: default; }
+.gx .pv a { color: inherit; text-decoration: none; }
+.gx .pv p { margin: 0; }
+.gx .pv-bar { display: none; }
+.gx .pv-head { grid-area: head; display: flex; align-items: center; gap: 11px; padding: 14px 16px; border-bottom: 1px solid #272637; }
+.gx .pv .avatar { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; flex-shrink: 0; display: grid; place-items: center; }
+.gx .pv-author { flex: 1; min-width: 0; }
+.gx .pv-author > * { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gx .pv-author span { font-size: 12px; color: #aaa5bd; }
+.gx .pv .pv-follow { flex-shrink: 0; padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; color: #fff; background: var(--gradient); }
+.gx .pv .pv-follow.is-following { background: #2a2840; }
+.gx .pv .pv-icon { display: grid; place-items: center; width: 36px; height: 36px; }
+.gx .pv-menu-wrap { position: relative; flex-shrink: 0; }
+.gx .pv-menu-dismiss { position: fixed; inset: 0; z-index: 4; cursor: default !important; }
+.gx .pv-menu { position: absolute; right: 0; top: 38px; z-index: 5; min-width: 200px; padding: 6px; border: 1px solid #3a3750; border-radius: 12px; background: #1b1c2c; box-shadow: 0 14px 40px #0009; animation: gx-rise .12s ease-out; }
+.gx .pv .pv-menu button { display: flex; align-items: center; gap: 11px; width: 100%; padding: 11px 12px; border-radius: 8px; text-align: left; }
+.gx .pv .pv-menu button:hover { background: #ffffff0f; }
+.gx .pv .pv-menu .is-danger { color: #ff8585; }
+.gx .pv-art { grid-area: art; display: grid; place-items: center; min-width: 0; background: #07080f; overflow: hidden; }
+.gx .pv-art .gx-art { cursor: default; max-width: 100%; }
+.gx .pv-actions { grid-area: acts; display: flex; flex-wrap: wrap; align-items: center; gap: 18px; padding: 12px 16px; border-top: 1px solid #272637; }
+.gx .pv-actions > button { display: grid; }
+.gx .pv-actions .is-liked, .gx .pv-comment-like.is-liked { color: #ff5b8d !important; }
+.gx .pv-counts { flex-basis: 100%; display: flex; align-items: baseline; gap: 10px; margin-top: -6px; }
+.gx .pv-counts time { font-size: 12px; color: #aaa5bd; }
+.gx .pv-body { grid-area: body; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 16px; scrollbar-width: thin; scrollbar-color: #3a3750 transparent; }
+.gx .pv-caption { margin-bottom: 18px; overflow-wrap: anywhere; }
+.gx .pv-caption h1 { font-size: 16px; font-weight: 600; margin: 0 0 4px; }
+.gx .pv-caption p { white-space: pre-line; }
+.gx .pv-caption small, .gx .pv-none { font-size: 13px; color: #aaa5bd; }
+.gx .pv-comment { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 16px; }
+.gx .pv-comment.is-reply { margin-left: 42px; }
+.gx .pv-comment .avatar { width: 32px; height: 32px; font-size: 13px; }
+.gx .pv-comment.is-reply .avatar { width: 24px; height: 24px; font-size: 11px; }
+.gx .pv-comment-body { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+.gx .pv-comment-meta { display: flex; gap: 14px; margin-top: 4px; font-size: 12px; color: #aaa5bd; }
+.gx .pv .pv-comment-like { padding: 6px; color: #aaa5bd; }
+.gx .pv-form { grid-area: form; padding: 0 16px; border-top: 1px solid #272637; background: #111320; }
+.gx .pv-form > div { display: flex; align-items: center; gap: 12px; }
+.gx .pv-form input { flex: 1; min-width: 0; padding: 16px 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: 16px; }
+.gx .pv-text-button { font-weight: 600 !important; color: hsl(var(--gx-secondary-h, 271) var(--gx-secondary-s, 73.6%) 78%) !important; }
+.gx .pv-error { padding-top: 10px; font-size: 13px; color: #ff8585; }
+.gx .pv-replying { display: flex; justify-content: space-between; padding-top: 10px; font-size: 13px; color: #aaa5bd; }
+.gx .pv.pv-missing { display: grid; place-content: center; justify-items: center; gap: 12px; min-height: 240px; padding: 40px; border-radius: 14px; }
+
+/* While things load: soft blocks in the shape of what's coming. */
+.gx .pv-skeleton { display: block; border-radius: 8px; background: #23243a; animation: gx-shimmer 1.3s ease-in-out infinite; }
+.gx .pv-skeleton-avatar { width: 38px; height: 38px; border-radius: 50%; }
+.gx .pv-skeleton-line { width: 130px; height: 13px; }
+.gx .pv-skeleton-art { width: min(100%, 560px); aspect-ratio: .9; border-radius: 0; }
+
+/* Computer: picture beside comments. */
+@media (min-width: 801px) {
+  .gx .pv { grid-template: "art head" auto "art body" minmax(0, 1fr) "art acts" auto "art form" auto / minmax(0, 1fr) var(--pv-side); }
+  .gx .pv-overlay { grid-template-columns: auto var(--pv-side); height: min(88vh, 860px); max-width: 94vw; border-radius: 6px; overflow: hidden; animation: gx-rise .18s ease-out; }
+  .gx .pv-overlay .pv-art { min-width: 300px; }
+  .gx .pv-overlay .pv-art img { width: auto; height: auto; max-width: calc(94vw - var(--pv-side)); max-height: min(88vh, 860px); min-height: min(50vh, 420px); object-fit: contain; }
+  .gx.gx-feed .post-layout.post-layout { grid-template-columns: var(--left) minmax(0, 1fr); }
+  .gx .post-main { padding: 26px; }
+  .gx .pv-page { max-width: 1120px; height: calc(100dvh - var(--header) - 52px); min-height: 460px; margin: 0 auto; border: 1px solid #272637; border-radius: 12px; overflow: hidden; }
+  .gx .pv-page .pv-art img { width: auto; height: auto; max-width: 100%; max-height: calc(100dvh - var(--header) - 54px); object-fit: contain; }
+}
+@media (min-width: 801px) and (max-width: 1150px) { .gx .pv { --pv-side: 310px; } }
+
+/* Phone: one column, picture edge to edge, comment box always at hand. */
+@media (max-width: 800px) {
+  .gx .pv { grid-template: "bar" auto "head" auto "art" auto "acts" auto "body" 1fr "form" auto / minmax(0, 1fr); background: #0b0d19; }
+  .gx .pv-head { border-bottom: 0; padding: 10px 14px; }
+  .gx .pv-actions { border-top: 0; }
+  .gx .pv-body { overflow: visible; padding-top: 2px; }
+  .gx .pv-form { position: sticky; bottom: 0; z-index: 3; }
+  .gx .pv-art .gx-art { width: 100%; }
+  .gx .pv-art .gx-art:not(.is-loaded) { aspect-ratio: var(--shape); }
+  .gx .pv-close { display: none; }
+  .gx .pv-backdrop { place-items: stretch; overflow-y: auto; overscroll-behavior: contain; background: #0b0d19; animation: gx-slide-in .24s cubic-bezier(.2, .8, .2, 1); }
+  .gx .pv-backdrop.is-closing { opacity: 1; transform: translateX(100%); transition: transform .18s ease-in; }
+  .gx .pv-overlay { min-height: 100%; }
+  .gx .pv-bar { grid-area: bar; position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 8px; padding: calc(8px + env(safe-area-inset-top)) 8px 8px; background: #0b0d19; border-bottom: 1px solid #272637; font-size: 16px; }
+  .gx .pv .pv-bar button { display: grid; place-items: center; width: 40px; height: 40px; }
+  .gx .pv-overlay .pv-form { padding-bottom: env(safe-area-inset-bottom); }
+  .gx .pv-page .pv-bar { position: static; padding-top: 4px; }
+  .gx .pv-page { padding-bottom: 100px; }
+  .gx .pv-page .pv-form { bottom: 84px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gx main, .gx .pv, .gx .pv *, .gx .pv-backdrop, .gx .is-liked > svg, .gx .gx-heart-burst { animation-duration: .01ms !important; transition: none !important; }
+}
+/* @names and #tags inside captions and comments. */
+.gx .gx-tag { color: hsl(var(--gx-secondary-h, 271) var(--gx-secondary-s, 73.6%) 78%); font-weight: 500; }
+.gx.gx-feed .stories-panel h2 { margin: 0 0 11px; font-size: 14px; font-weight: 600; }
+/* Phones: keep scrolled-to comments clear of the top bar and the comment box. */
+@media (max-width: 800px) {
+  .gx .pv-body { min-height: 45vh; scroll-margin-top: 64px; }
+  .gx .pv-comment { scroll-margin-block: 80px; }
+  .gx .pv-page .pv-body { scroll-margin-top: 120px; }
+}

@@ -1,5 +1,6 @@
 "use client"
 
+import { Shield } from "lucide-react"
 import { useState, useEffect, useRef } from "react"
 import { useSession, signOut } from "next-auth/react"
 import { usePathname, useRouter } from "next/navigation"
@@ -92,7 +93,7 @@ function DesktopNotifPanel({ onClose }: { onClose: () => void }) {
               onMouseLeave={e => (e.currentTarget.style.background = !n.read ? "rgba(120,75,160,0.1)" : "transparent")}
             >
               {isSystem ? (
-                <div style={{ width: 32, height: 32, borderRadius: "50%", background: "linear-gradient(135deg,#7c3aed,#4c1d95)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, flexShrink: 0 }}>🛡</div>
+                <div style={{ width: 32, height: 32, borderRadius: "50%", background: "linear-gradient(135deg,#7c3aed,#4c1d95)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, flexShrink: 0 }}><Shield size={16} color="white" aria-hidden="true" /></div>
               ) : (
                 <Avatar src={n.fromUser!.image} name={n.fromUser!.name} username={n.fromUser!.username} size={32} />
               )}
