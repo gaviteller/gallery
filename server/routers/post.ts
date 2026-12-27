@@ -250,20 +250,6 @@ export const postRouter = router({
       })
     }),
 
-  /** Posts the user marked as commission work, newest first (same visibility rules as the grid). */
-  getCommissionsByUsername: publicProcedure
-    .input(z.object({ username: z.string() }))
-    .query(async ({ ctx, input }) => {
-      const profileUserId = await getUserIdByUsername(ctx.prisma, input.username)
-      return ctx.prisma.post.findMany({
-        where: {
-          ...visiblePostsFilter(profileUserId, ctx.session?.user?.id === profileUserId),
-          isCommission: true,
-        },
-        orderBy: { createdAt: "desc" },
-      })
-    }),
-
   /**
    * One post with its author and hashtags (post detail page).
    * Hidden posts (under review / removed) look "not found" to everyone except
@@ -297,7 +283,22 @@ export const postRouter = router({
     .mutation(async ({ ctx, input }) => {
       await checkNotBanned(ctx.prisma, ctx.session.user.id)
       await assertPostOwner(ctx.prisma, input.id, ctx.session.user.id)
-      return ctx.prisma.post.delete({ where: { id: input.id } })
+
+      // A post reported for child safety is evidence, so its owner can't erase it. It disappears for
+      // everyone, them included (no removedAt = not in their "recently removed"), but the team keeps it.
+      const childSafetyReports = await ctx.prisma.report.count({
+        where: { postId: input.id, reason: "CSAM", status: { not: "REVIEWED_KEPT" } },
+      })
+      if (childSafetyReports > 0) {
+        await ctx.prisma.post.update({
+          where: { id: input.id },
+          data: { status: "REMOVED", removedAt: null, pinned: false, removalReason: "Deleted by its owner. Kept because of a child safety report." },
+        })
+        return { id: input.id }
+      }
+
+      await ctx.prisma.post.delete({ where: { id: input.id } })
+      return { id: input.id }
     }),
 
   /** Pins one of the viewer's posts to the top of their profile (max 3). */
@@ -415,46 +416,4 @@ export const postRouter = router({
 
       return { success: true }
     }),
-
-  /** Stats for the artist dashboard: totals, average likes, top post, and every post's counts. */
-  getMyPostStats: protectedProcedure.query(async ({ ctx }) => {
-    const posts = await ctx.prisma.post.findMany({
-      where: { userId: ctx.session.user.id },
-      orderBy: { createdAt: "desc" },
-      select: {
-        id: true,
-        image: true,
-        description: true,
-        createdAt: true,
-        isAiGenerated: true,
-        isCommission: true,
-        _count: { select: { likes: true, comments: true } },
-      },
-    })
-
-    const totalLikes = posts.reduce((sum, post) => sum + post._count.likes, 0)
-    const totalComments = posts.reduce((sum, post) => sum + post._count.comments, 0)
-    const topPost = posts.reduce<typeof posts[0] | null>(
-      (best, post) => (!best || post._count.likes > best._count.likes ? post : best),
-      null
-    )
-
-    return {
-      totalPosts: posts.length,
-      totalLikes,
-      totalComments,
-      avgLikes: posts.length > 0 ? Math.round((totalLikes / posts.length) * 10) / 10 : 0,
-      topPostId: topPost?.id ?? null,
-      posts: posts.map((post) => ({
-        id: post.id,
-        image: post.image,
-        description: post.description,
-        createdAt: post.createdAt,
-        likes: post._count.likes,
-        comments: post._count.comments,
-        isAiGenerated: post.isAiGenerated,
-        isCommission: post.isCommission,
-      })),
-    }
-  }),
 })

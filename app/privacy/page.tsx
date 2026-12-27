@@ -63,7 +63,7 @@ export default function PrivacyPage() {
             Version 1.0 · Gallery, operated by Shomron Industries · Atlanta, Georgia, USA
           </p>
           <p style={{ fontSize: 12, color: "var(--muted)", fontFamily: "Inter,sans-serif", marginTop: 4 }}>
-            Questions? Contact <span style={{ color: "var(--text)" }}>hello@gallery.app</span>
+            Questions? Contact <span style={{ color: "var(--text)" }}>gavrielteller@gmail.com</span>
           </p>
         </div>
 
@@ -171,13 +171,13 @@ export default function PrivacyPage() {
             <li><strong>Right to opt out of sale</strong> — Gallery does not sell your personal data, so this right is already satisfied</li>
             <li><strong>Right to non-discrimination</strong> — exercising your CCPA rights will never affect your ability to use Gallery</li>
           </ul>
-          <p style={{ ...bodyStyle, marginTop: 8 }}>To exercise any of these rights, contact us at <strong style={{ color: "var(--text)" }}>hello@gallery.app</strong>. We will respond within 45 days. If we need more time, we may extend this by an additional 45 days and will notify you of the extension.</p>
+          <p style={{ ...bodyStyle, marginTop: 8 }}>To exercise any of these rights, contact us at <strong style={{ color: "var(--text)" }}>gavrielteller@gmail.com</strong>. We will respond within 45 days. If we need more time, we may extend this by an additional 45 days and will notify you of the extension.</p>
         </div>
 
         {/* 9. Children&apos;s privacy */}
         <div style={sectionStyle}>
           <p style={headingStyle}>9. Children&apos;s privacy</p>
-          <p style={bodyStyle}>Gallery is not intended for users under the age of 13. If we discover an account belongs to someone under 13, we will delete that account and all associated data. If you believe a child under 13 has created a Gallery account, contact us at <strong style={{ color: "var(--text)" }}>hello@gallery.app</strong>.</p>
+          <p style={bodyStyle}>Gallery is not intended for users under the age of 13. If we discover an account belongs to someone under 13, we will delete that account and all associated data. If you believe a child under 13 has created a Gallery account, contact us at <strong style={{ color: "var(--text)" }}>gavrielteller@gmail.com</strong>.</p>
         </div>
 
         {/* 10. Data security */}
@@ -198,7 +198,7 @@ export default function PrivacyPage() {
           <p style={headingStyle}>12. Contact us</p>
           <p style={bodyStyle}>For privacy questions, data requests, or to exercise your rights:</p>
           <div style={{ marginTop: 10, padding: "12px 14px", background: "var(--surface)", borderRadius: 9, border: "1px solid var(--border)" }}>
-            <p style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", fontFamily: "Inter,sans-serif" }}>hello@gallery.app</p>
+            <p style={{ fontSize: 13, fontWeight: 600, color: "var(--text)", fontFamily: "Inter,sans-serif" }}>gavrielteller@gmail.com</p>
             <p style={{ fontSize: 12, color: "var(--muted)", fontFamily: "Inter,sans-serif", marginTop: 2 }}>Gallery, operated by Shomron Industries · Atlanta, Georgia, USA</p>
           </div>
         </div>

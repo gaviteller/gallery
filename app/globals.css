@@ -206,8 +206,9 @@ textarea::placeholder {
 /* Long words or links people type wrap instead of pushing the page wider than the screen. */
 h1, h2, h3, p, .artwork-label { overflow-wrap: anywhere; }
 
-/* ── Sheet (components/Sheet.tsx): bottom pop-up on phones, centered on bigger screens ── */
-.sheet {
+/* ── Sheet (components/Sheet.tsx): bottom pop-up on phones, centered on bigger screens.
+   ".sheet" is doubled so these win over the redesigned pages' own button reset. ── */
+dialog.sheet {
   width: 100%;
   max-width: 100%;
   max-height: 90dvh;
@@ -219,16 +220,16 @@ h1, h2, h3, p, .artwork-label { overflow-wrap: anywhere; }
   border: 1px solid var(--border);
   border-radius: 22px 22px 0 0;
 }
-.sheet::backdrop { background: rgba(4, 4, 10, 0.79); }
+dialog.sheet::backdrop { background: rgba(4, 4, 10, 0.79); }
 .sheet-content {
   display: grid;
   gap: 12px;
   padding: 20px 16px calc(20px + env(safe-area-inset-bottom));
   font-size: 15px;
 }
-.sheet h2 { font: 700 19px Georgia, serif; }
-.sheet p { color: #a99fc4; font-size: 14px; }
-.sheet button {
+dialog.sheet.sheet h2 { font: 700 19px Georgia, serif; }
+dialog.sheet.sheet p { color: #a99fc4; font-size: 14px; }
+dialog.sheet.sheet button {
   min-height: 46px;
   padding: 0 16px;
   background: #17162a;
@@ -236,12 +237,12 @@ h1, h2, h3, p, .artwork-label { overflow-wrap: anywhere; }
   border-radius: 12px;
   cursor: pointer;
 }
-.sheet button:disabled { opacity: 0.6; cursor: default; }
-.sheet .sheet-primary { background: var(--accent-gradient); border: 0; font-weight: 600; }
-.sheet .sheet-danger { background: #c93a4b; border-color: #c93a4b; font-weight: 600; }
-.sheet .sheet-error { color: #ff8f8f; }
-.sheet label { display: grid; gap: 6px; font-size: 14px; }
-.sheet textarea {
+dialog.sheet.sheet button:disabled { opacity: 0.6; cursor: default; }
+dialog.sheet.sheet .sheet-primary { background: var(--accent-gradient); border: 0; font-weight: 600; }
+dialog.sheet.sheet .sheet-danger { background: #c93a4b; border-color: #c93a4b; font-weight: 600; }
+dialog.sheet.sheet .sheet-error { color: #ff8f8f; }
+dialog.sheet.sheet label { display: grid; gap: 6px; font-size: 14px; }
+dialog.sheet.sheet textarea {
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 11px;
@@ -249,9 +250,9 @@ h1, h2, h3, p, .artwork-label { overflow-wrap: anywhere; }
   resize: none;
 }
 .sheet-options { display: flex; flex-wrap: wrap; gap: 8px; }
-.sheet .sheet-options button { min-height: 40px; padding: 0 12px; border-radius: 99px; font-size: 13px; }
-.sheet .sheet-options [aria-checked="true"] { background: color-mix(in srgb, var(--accent-2) 45%, #17162a); border-color: var(--accent-1); }
+dialog.sheet.sheet .sheet-options button { min-height: 40px; padding: 0 12px; border-radius: 99px; font-size: 13px; }
+dialog.sheet.sheet .sheet-options [aria-checked="true"] { background: color-mix(in srgb, var(--accent-2) 45%, #17162a); border-color: var(--accent-1); }
 
 @media (min-width: 640px) {
-  .sheet { width: 420px; margin: auto; border-radius: 22px; }
+  dialog.sheet { width: 420px; margin: auto; border-radius: 22px; }
 }

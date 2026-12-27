@@ -6,6 +6,7 @@
  */
 import { z } from "zod"
 import { router, protectedProcedure } from "@/lib/trpc"
+import { isFromMember } from "@/lib/notification-text"
 
 const READ_NOTIFICATION_LIFETIME_MS = 24 * 60 * 60 * 1000
 
@@ -25,7 +26,7 @@ export const notificationRouter = router({
       },
     })
 
-    return ctx.prisma.notification.findMany({
+    const newest = await ctx.prisma.notification.findMany({
       where: { userId: viewerId },
       orderBy: { createdAt: "desc" },
       take: 50,
@@ -33,6 +34,8 @@ export const notificationRouter = router({
         fromUser: { select: { username: true, name: true, image: true } },
       },
     })
+    // Moderation notices come from "Gallery": never tell someone which moderator acted.
+    return newest.map((n) => (isFromMember(n.type) ? n : { ...n, fromUserId: null, fromUser: null }))
   }),
 
   /** Number for the red badge on the bell. Polled every 30s by the nav bars. */

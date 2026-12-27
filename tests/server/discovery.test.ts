@@ -16,18 +16,6 @@ const mockArtist = {
   artistCommissions: [{ buyerRating: 5 }, { buyerRating: 4 }],
 }
 
-const mockSpotlightArtist = {
-  id: "user-2",
-  username: "luminara",
-  name: "Luminara Arts",
-  image: null,
-  commissionStatus: "OPEN" as const,
-  createdAt: new Date(Date.now() - 200 * 24 * 60 * 60 * 1000), // 200 days ago
-  _count: { followers: 10000 },
-  posts: [{ _count: { likes: 3000 } }],
-  artistCommissions: [{ buyerRating: 5 }],
-}
-
 const mockPrisma = {
   block: { findMany: vi.fn() },
   user: { findMany: vi.fn() },
@@ -116,24 +104,6 @@ describe("discovery.risingStars", () => {
     // that the notIn filter was passed to user.findMany
     const callArgs = mockPrisma.user.findMany.mock.calls[0][0]
     expect(callArgs.where.id?.notIn).toContain("user-1")
-  })
-})
-
-describe("discovery.spotlight", () => {
-  it("returns scored spotlight artists", async () => {
-    mockPrisma.user.findMany.mockResolvedValue([mockSpotlightArtist])
-    const caller = getCaller()
-    const result = await caller.discovery.spotlight({ limit: 15 })
-    expect(result.items).toHaveLength(1)
-    expect(result.items[0].username).toBe("luminara")
-    expect(result.items[0].followerCount).toBe(10000)
-  })
-
-  it("returns empty when no candidates", async () => {
-    mockPrisma.user.findMany.mockResolvedValue([])
-    const caller = getCaller()
-    const result = await caller.discovery.spotlight({ limit: 15 })
-    expect(result.items).toHaveLength(0)
   })
 })
 

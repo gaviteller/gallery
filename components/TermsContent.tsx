@@ -49,7 +49,7 @@ export default function TermsContent() {
         </Sub>
         <Sub title="2.5 Account Termination — Buyer">
           <p className="mb-3">If a buyer&apos;s account is terminated by Gallery, the following rules apply to any active commissions:</p>
-          <table className="w-full border-collapse text-xs rounded-xl overflow-hidden">
+          <div className="overflow-x-auto"><table className="w-full border-collapse text-xs rounded-xl overflow-hidden">
             <thead>
               <tr className="bg-gray-800 text-white">
                 <th className="px-3 py-2 text-left font-medium">Commission Stage</th>
@@ -69,7 +69,7 @@ export default function TermsContent() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </Sub>
         <Sub title="2.6 Ban Evasion">
           Creating a new account to evade a ban or suspension is a Zero Tolerance violation. Strike history is permanently tied to your email address. If you create a new account using the same email, all prior strikes carry over automatically.
@@ -205,7 +205,7 @@ export default function TermsContent() {
           An artist may adjust the commission price at any point before payment is made. The buyer is notified of any price change and may cancel the commission for free if they do not agree to the new price.
         </Sub>
         <Sub title="4.3 Cancellation Rules">
-          <table className="w-full border-collapse text-xs rounded-xl overflow-hidden mt-2 mb-3">
+          <div className="overflow-x-auto"><table className="w-full border-collapse text-xs rounded-xl overflow-hidden mt-2 mb-3">
             <thead>
               <tr className="bg-gray-800 text-white">
                 <th className="px-3 py-2 text-left font-medium">Stage</th>
@@ -228,7 +228,7 @@ export default function TermsContent() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
           <p>A buyer who accumulates 3 or more total cancellations will have this displayed on their profile so artists can make informed decisions before accepting their requests.</p>
         </Sub>
         <Sub title="4.4 Commission Violations">
@@ -320,7 +320,7 @@ export default function TermsContent() {
           <p className="mt-2">Removed content is kept for review rather than deleted straight away, so if a decision is overturned on appeal, it can be restored exactly as it was. Files sent in messages are not checked automatically; they are only reviewed if someone reports them.</p>
         </Sub>
         <Sub title="7.3 Strike Levels & Consequences">
-          <table className="w-full border-collapse text-xs rounded-xl overflow-hidden mt-2">
+          <div className="overflow-x-auto"><table className="w-full border-collapse text-xs rounded-xl overflow-hidden mt-2">
             <thead>
               <tr className="bg-gray-800 text-white">
                 <th className="px-3 py-2 text-left font-medium">Level</th>
@@ -344,7 +344,7 @@ export default function TermsContent() {
                 </tr>
               ))}
             </tbody>
-          </table>
+          </table></div>
         </Sub>
         <Sub title="7.4 Content Involving Minors">
           Any violation involving minors is automatically elevated one full severity level. Any sexual or gore content involving minors, whether fictional or real, is a Zero Tolerance violation resulting in immediate permanent ban and reporting to relevant authorities (see Section 3.8).
@@ -654,7 +654,7 @@ export default function TermsContent() {
           <p className="mb-2">For legal notices, DMCA takedown requests, formal correspondence, and data privacy enquiries, contact:</p>
           <BulletList items={[
             "Legal: legal@shomronindustries.com",
-            "General enquiries: hello@gallery.app",
+            "General enquiries: gavrielteller@gmail.com",
           ]} />
         </Sub>
       </section>
