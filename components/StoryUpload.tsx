@@ -117,7 +117,7 @@ export default function StoryUpload({ onClose, onSuccess }: { onClose: () => voi
                 }}
                 disabled={createStory.isPending || uploading}
                 className="flex-1 py-3 rounded-xl text-sm font-semibold text-white transition-opacity hover:opacity-80 disabled:opacity-50"
-                style={{ background: "linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5)" }}
+                style={{ background: "var(--accent-gradient)" }}
               >
                 {createStory.isPending || uploading ? "Sharing…" : "Share story"}
               </button>

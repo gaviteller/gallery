@@ -68,7 +68,7 @@ export default function CookieConsent() {
         <p style={{ color: "rgba(255,255,255,0.85)", fontSize: 13, lineHeight: 1.5, margin: 0 }}>
           We use essential cookies to keep you signed in and make the platform work. We don&rsquo;t
           use tracking or advertising cookies.{" "}
-          <Link href="/terms" style={{ color: "#784BA0", textDecoration: "underline" }}>
+          <Link href="/terms" style={{ color: "var(--accent-2)", textDecoration: "underline" }}>
             Learn more
           </Link>
         </p>
@@ -91,7 +91,7 @@ export default function CookieConsent() {
           <button
             onClick={accept}
             style={{
-              background: "linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5)",
+              background: "var(--accent-gradient)",
               color: "white",
               border: "none",
               borderRadius: 8,

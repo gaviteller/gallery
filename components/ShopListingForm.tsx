@@ -7,7 +7,7 @@ const MIN_PRICE = 0.99
 const MAX_TAGS = 10
 
 const inputClass =
-  "w-full px-3 py-2.5 rounded-xl text-sm text-white placeholder-white/30 outline-none focus:ring-1 focus:ring-purple-500"
+  "w-full px-3 py-2.5 rounded-xl text-sm text-white placeholder-white/30 outline-none focus:ring-1 focus:ring-(--accent-2)"
 const inputStyle = {
   background: "var(--surface)",
   border: "1px solid rgba(255,255,255,0.08)",
@@ -201,7 +201,7 @@ export default function ShopListingForm({ initial, submitLabel, savingLabel, onS
           type="submit"
           disabled={saving}
           className="flex-1 py-3 rounded-xl text-sm font-semibold text-white transition-opacity disabled:opacity-50"
-          style={{ background: "linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5)" }}
+          style={{ background: "var(--accent-gradient)" }}
         >
           {saving ? savingLabel : submitLabel}
         </button>

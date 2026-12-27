@@ -38,7 +38,7 @@ function ConnectReturn() {
             <Link
               href={shopHref}
               className="inline-block py-3 px-6 rounded-xl text-sm font-semibold text-white"
-              style={{ background: "linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5)" }}
+              style={{ background: "var(--accent-gradient)" }}
             >
               Back to your shop
             </Link>
@@ -58,7 +58,7 @@ function ConnectReturn() {
             <Link
               href={shopHref}
               className="inline-block py-3 px-6 rounded-xl text-sm font-semibold text-white"
-              style={{ background: "linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5)" }}
+              style={{ background: "var(--accent-gradient)" }}
             >
               Back to your shop
             </Link>
@@ -72,7 +72,7 @@ function ConnectReturn() {
             <Link
               href={shopHref}
               className="inline-block py-3 px-6 rounded-xl text-sm font-semibold text-white"
-              style={{ background: "linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5)" }}
+              style={{ background: "var(--accent-gradient)" }}
             >
               Back to your shop
             </Link>

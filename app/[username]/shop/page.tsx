@@ -38,7 +38,7 @@ function ConnectBanner() {
           onClick={() => createLink.mutate()}
           disabled={createLink.isPending}
           className="text-xs font-semibold py-2 px-4 rounded-xl text-white disabled:opacity-50"
-          style={{ background: "linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5)" }}
+          style={{ background: "var(--accent-gradient)" }}
         >
           {createLink.isPending ? "Loading…" : "Set up payouts →"}
         </button>
@@ -119,7 +119,7 @@ export default function ArtistShopPage({
               href={`/@${displayUsername}/shop/new`}
               className="px-4 py-2 rounded-xl text-sm font-semibold text-white"
               style={{
-                background: "linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5)",
+                background: "var(--accent-gradient)",
               }}
             >
               + Add listing
@@ -136,7 +136,7 @@ export default function ArtistShopPage({
                 <path d="M1 1h4l2.68 13.39a2 2 0 001.98 1.61H19a2 2 0 001.98-1.7L22 8H6"/>
               </svg>
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-4 h-4 bg-purple-500 text-white text-[9px] font-bold rounded-full flex items-center justify-center">
+                <span className="absolute -top-1 -right-1 w-4 h-4 bg-(--accent-2) text-white text-[9px] font-bold rounded-full flex items-center justify-center">
                   {cartCount > 9 ? "9+" : cartCount}
                 </span>
               )}
@@ -158,7 +158,7 @@ export default function ArtistShopPage({
                   href={`/@${displayUsername}/shop/new`}
                   className="inline-block mt-4 px-6 py-2 rounded-xl text-sm font-semibold text-white"
                   style={{
-                    background: "linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5)",
+                    background: "var(--accent-gradient)",
                   }}
                 >
                   Add listing
@@ -249,7 +249,7 @@ export default function ArtistShopPage({
                           style={{
                             background: inCart
                               ? "rgba(255,255,255,0.08)"
-                              : "linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5)",
+                              : "var(--accent-gradient)",
                             color: "white",
                           }}
                         >

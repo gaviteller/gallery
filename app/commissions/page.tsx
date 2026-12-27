@@ -152,7 +152,7 @@ function Lightbox({ images, startIndex, artist, onClose, onRequest }: {
         )}
         <button
           onClick={e => { e.stopPropagation(); if (!session) { onClose(); router.push("/signin"); return } onRequest(artist) }}
-          style={{ width: "100%", padding: "11px 0", borderRadius: 12, border: "none", cursor: "pointer", background: "linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5)", color: "white", fontWeight: 700, fontSize: 13, fontFamily: "Inter,sans-serif" }}
+          style={{ width: "100%", padding: "11px 0", borderRadius: 12, border: "none", cursor: "pointer", background: "var(--accent-gradient)", color: "white", fontWeight: 700, fontSize: 13, fontFamily: "Inter,sans-serif" }}
         >
           Request commission
         </button>
@@ -243,7 +243,7 @@ function ForYouCard({ artist, onRequest, onLightbox }: {
       {/* Top: artist */}
       <div style={{ position: "absolute", top: 0, left: 0, right: 0, padding: "14px 16px 0", display: "flex", alignItems: "center", gap: 10, zIndex: 10 }}>
         <button onClick={e => { e.stopPropagation(); router.push(`/@${artist.username}?tab=Commissions`) }} style={{ display: "flex", alignItems: "center", gap: 9, background: "none", border: "none", cursor: "pointer", padding: 0 }}>
-          <div style={{ width: 40, height: 40, borderRadius: "50%", background: "linear-gradient(135deg,#FF3CAC,#784BA0,#2B86C5)", padding: 2, flexShrink: 0 }}>
+          <div style={{ width: 40, height: 40, borderRadius: "50%", background: "var(--accent-gradient-135)", padding: 2, flexShrink: 0 }}>
             <div style={{ width: "100%", height: "100%", borderRadius: "50%", overflow: "hidden" }}>
               <Avatar src={artist.image} name={artist.name} username={artist.username} size={36} />
             </div>
@@ -262,7 +262,7 @@ function ForYouCard({ artist, onRequest, onLightbox }: {
       <div style={{ position: "absolute", right: 12, top: "50%", transform: "translateY(-50%)", display: "flex", flexDirection: "column", alignItems: "center", gap: 18, zIndex: 10 }}>
         {/* Follow */}
         <button onClick={handleFollow} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 3, background: "none", border: "none", cursor: "pointer", padding: 0 }}>
-          <div style={{ width: 44, height: 44, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: followed ? "#2B86C5" : "rgba(255,255,255,0.18)", backdropFilter: "blur(8px)", transition: "background 0.2s" }}>
+          <div style={{ width: 44, height: 44, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: followed ? "var(--accent-3)" : "rgba(255,255,255,0.18)", backdropFilter: "blur(8px)", transition: "background 0.2s" }}>
             {followed
               ? <svg width="20" height="20" fill="white" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z" /></svg>
               : <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="white" strokeWidth={2}><path strokeLinecap="round" strokeLinejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" /></svg>
@@ -273,7 +273,7 @@ function ForYouCard({ artist, onRequest, onLightbox }: {
 
         {/* Save */}
         <button onClick={handleFav} style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 3, background: "none", border: "none", cursor: "pointer", padding: 0 }}>
-          <div style={{ width: 44, height: 44, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: favorited ? "#FF3CAC" : "rgba(255,255,255,0.18)", backdropFilter: "blur(8px)", transition: "background 0.2s" }}>
+          <div style={{ width: 44, height: 44, borderRadius: "50%", display: "flex", alignItems: "center", justifyContent: "center", background: favorited ? "var(--accent-1)" : "rgba(255,255,255,0.18)", backdropFilter: "blur(8px)", transition: "background 0.2s" }}>
             <svg width="22" height="22" fill={favorited ? "white" : "none"} viewBox="0 0 24 24" stroke="white" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
             </svg>
@@ -295,7 +295,7 @@ function ForYouCard({ artist, onRequest, onLightbox }: {
       {images.length > 1 && (
         <div style={{ position: "absolute", bottom: 10, left: 0, right: 0, display: "flex", justifyContent: "center", gap: 5, zIndex: 10, pointerEvents: "none" }}>
           {images.map((_, i) => (
-            <span key={i} style={{ display: "block", borderRadius: 99, transition: "all 0.2s", width: i === imgIdx ? 16 : 6, height: 6, background: i === imgIdx ? "#FF3CAC" : "rgba(255,255,255,0.3)" }} />
+            <span key={i} style={{ display: "block", borderRadius: 99, transition: "all 0.2s", width: i === imgIdx ? 16 : 6, height: 6, background: i === imgIdx ? "var(--accent-1)" : "rgba(255,255,255,0.3)" }} />
           ))}
         </div>
       )}
@@ -321,7 +321,7 @@ function ForYouCard({ artist, onRequest, onLightbox }: {
           </div>
           <button
             onClick={handleRequest}
-            style={{ marginLeft: "auto", padding: "10px 24px", borderRadius: 99, border: "none", cursor: "pointer", background: "linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5)", color: "white", fontWeight: 700, fontSize: 14, fontFamily: "Inter,sans-serif" }}
+            style={{ marginLeft: "auto", padding: "10px 24px", borderRadius: 99, border: "none", cursor: "pointer", background: "var(--accent-gradient)", color: "white", fontWeight: 700, fontSize: 14, fontFamily: "Inter,sans-serif" }}
           >
             Request
           </button>
@@ -436,7 +436,7 @@ function ExploreCard({ artist, onRequest }: {
       <div style={{ height: 108, overflow: "hidden", position: "relative", cursor: "pointer" }} onClick={() => router.push(`/@${artist.username}?tab=Commissions`)}>
         {cover
           ? <img loading="lazy" decoding="async" src={cover} alt="" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover" }} draggable={false} onContextMenu={(e) => e.preventDefault()} />
-          : <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 60% 40%, rgba(120,75,160,0.5), transparent 65%), linear-gradient(135deg,#2A1838,#1E1430)" }} />
+          : <div style={{ position: "absolute", inset: 0, background: "radial-gradient(ellipse at 60% 40%, color-mix(in srgb, var(--accent-2) 50%, transparent), transparent 65%), linear-gradient(135deg,#2A1838,#1E1430)" }} />
         }
         <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 65, background: "linear-gradient(transparent,rgba(8,6,15,0.96))", pointerEvents: "none" }} />
         <div style={{ position: "absolute", bottom: 0, left: 0, right: 0, display: "flex", alignItems: "flex-end", gap: 8, padding: "0 12px 9px" }}>
@@ -483,7 +483,7 @@ function ExploreCard({ artist, onRequest }: {
           style={{
             width: "100%", padding: "9px 0", borderRadius: 8, border: artist.commissionStatus === "CLOSED" ? "1px solid var(--border)" : "none",
             cursor: artist.commissionStatus === "CLOSED" ? "default" : "pointer",
-            background: artist.commissionStatus === "CLOSED" ? "var(--bg)" : "linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5)",
+            background: artist.commissionStatus === "CLOSED" ? "var(--bg)" : "var(--accent-gradient)",
             color: artist.commissionStatus === "CLOSED" ? "var(--muted)" : "white",
             fontWeight: 700, fontSize: 10, fontFamily: "Inter,sans-serif",
           }}
@@ -563,7 +563,7 @@ function ExploreTabInner({ onRequest }: { onRequest: (a: DiscoveryUser) => void 
   const activeFilterCount = selectedStyles.length + (selectedPrice ? 1 : 0)
 
   const chipActive: React.CSSProperties = {
-    background: "linear-gradient(var(--bg),var(--bg)) padding-box, linear-gradient(90deg,#FF3CAC,#2B86C5) border-box",
+    background: "linear-gradient(var(--bg),var(--bg)) padding-box, linear-gradient(90deg,var(--accent-1),var(--accent-3)) border-box",
     borderColor: "transparent", color: "var(--text)",
   }
   const chipIdle: React.CSSProperties = {
@@ -703,7 +703,7 @@ export default function CommissionsPage() {
                 <button key={t} onClick={() => setTab(t)}
                   style={{ background: "none", border: "none", cursor: "pointer", padding: "0 0 4px", display: "flex", flexDirection: "column", alignItems: "center", gap: 3 }}>
                   <span style={{ fontFamily: "Inter,sans-serif", fontWeight: 700, fontSize: 13, color: active ? "var(--text)" : "var(--muted)", transition: "color 0.15s" }}>{label}</span>
-                  <div style={{ height: 2, width: active ? "100%" : 0, borderRadius: 99, background: "linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5)", transition: "width 0.2s" }} />
+                  <div style={{ height: 2, width: active ? "100%" : 0, borderRadius: 99, background: "var(--accent-gradient)", transition: "width 0.2s" }} />
                 </button>
               )
             })}

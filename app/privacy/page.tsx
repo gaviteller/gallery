@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation"
 
-const GRADIENT = "linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5)"
+const GRADIENT = "var(--accent-gradient)"
 
 const sectionStyle: React.CSSProperties = { marginBottom: 28 }
 const headingStyle: React.CSSProperties = {
@@ -26,8 +26,8 @@ const listStyle: React.CSSProperties = {
   margin: "6px 0",
 }
 const highlightStyle: React.CSSProperties = {
-  borderLeft: "3px solid #784BA0",
-  background: "rgba(120,75,160,0.08)",
+  borderLeft: "3px solid var(--accent-2)",
+  background: "color-mix(in srgb, var(--accent-2) 8%, transparent)",
   borderRadius: "0 8px 8px 0",
   padding: "10px 14px",
   margin: "10px 0",

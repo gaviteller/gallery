@@ -7,11 +7,20 @@
   --text: #f8f7fb;
   --muted: #968ab5;
   --nav: #0b0c16;
-  --grad: linear-gradient(90deg, #ff28b7, #b646ff 39%, #6c57ff 65%, #21b8ff);
-  --grad-135: linear-gradient(135deg, #ff28b7, #b646ff 50%, #21b8ff);
-  --pink: #ff28b7;
-  --purple: #a34dff;
-  --blue: #21b8ff;
+  --grad: linear-gradient(90deg, hsl(var(--gx-primary-h, 320.1) var(--gx-primary-s, 100%) 57.8%), hsl(var(--gx-secondary-h, 276.3) var(--gx-secondary-s, 100%) 63.7%) 39%, hsl(var(--gx-secondary-h, 247.5) var(--gx-secondary-s, 100%) 67.1%) 65%, hsl(var(--gx-highlight-h, 199.2) var(--gx-highlight-s, 100%) 56.5%));
+  --grad-135: linear-gradient(135deg, hsl(var(--gx-primary-h, 320.1) var(--gx-primary-s, 100%) 57.8%), hsl(var(--gx-secondary-h, 276.3) var(--gx-secondary-s, 100%) 63.7%) 50%, hsl(var(--gx-highlight-h, 199.2) var(--gx-highlight-s, 100%) 56.5%));
+  --pink: hsl(var(--gx-primary-h, 320.1) var(--gx-primary-s, 100%) 57.8%);
+  --purple: hsl(var(--gx-secondary-h, 269) var(--gx-secondary-s, 100%) 65.1%);
+  --blue: hsl(var(--gx-highlight-h, 199.2) var(--gx-highlight-s, 100%) 56.5%);
+
+  /* Theme colours: use these for buttons and accents so they follow Settings → Appearance.
+     Each falls back to the normal Gallery colour (see components/redesign/SiteTheme.tsx). */
+  --accent-1: hsl(var(--gx-primary-h, 325.5) var(--gx-primary-s, 100%) 61.8%);
+  --accent-2: hsl(var(--gx-secondary-h, 271.8) var(--gx-secondary-s, 36.2%) 46.1%);
+  --accent-3: hsl(var(--gx-highlight-h, 204.5) var(--gx-highlight-s, 64.2%) 47.1%);
+  --accent-2-light: hsl(var(--gx-secondary-h, 266.7) var(--gx-secondary-s, 48%) 70.6%); /* text on dark */
+  --accent-gradient: var(--gradient, linear-gradient(90deg, var(--accent-1), var(--accent-2), var(--accent-3)));
+  --accent-gradient-135: var(--gradient, linear-gradient(135deg, var(--accent-1), var(--accent-2), var(--accent-3)));
 }
 
 /* .main-layout is a flex column (see app/layout.tsx) so pages can fill the space
@@ -38,7 +47,7 @@
   --color-gray-500: #8B7FA8;
   --color-gray-600: #A89EC8;
   --color-gray-700: #C8C0E0;
-  --color-gray-800: #DDD8EE;
+  --color-gray-800:  #DDD8EE; /* theme-keep */
   --color-gray-900: #F0EBF8;
 }
 
@@ -105,7 +114,7 @@ body {
 
 /* Gradient toggle (on state) */
 .toggle-on {
-  background: linear-gradient(90deg, #ff28b7, #a34dff);
+  background: linear-gradient(90deg, hsl(var(--gx-primary-h, 320.1) var(--gx-primary-s, 100%) 57.8%), hsl(var(--gx-secondary-h, 269) var(--gx-secondary-s, 100%) 65.1%));
 }
 
 /* White input → dark surface input */
@@ -156,7 +165,7 @@ textarea::placeholder {
     margin-left: 8px !important;
   }
   .sidenav-item.sidenav-item-active {
-    background: linear-gradient(90deg,rgba(255,35,184,.30),rgba(103,70,171,.16)) !important;
+    background: linear-gradient(90deg,hsl(var(--gx-primary-h, 319.4) var(--gx-primary-s, 100%) 56.9% / .30),hsl(var(--gx-secondary-h, 259.6) var(--gx-secondary-s, 41.9%) 47.3% / .16)) !important;
     border: 1px solid #49305d !important;
     color: white !important;
   }
@@ -228,7 +237,7 @@ h1, h2, h3, p, .artwork-label { overflow-wrap: anywhere; }
   cursor: pointer;
 }
 .sheet button:disabled { opacity: 0.6; cursor: default; }
-.sheet .sheet-primary { background: var(--grad); border: 0; font-weight: 600; }
+.sheet .sheet-primary { background: var(--accent-gradient); border: 0; font-weight: 600; }
 .sheet .sheet-danger { background: #c93a4b; border-color: #c93a4b; font-weight: 600; }
 .sheet .sheet-error { color: #ff8f8f; }
 .sheet label { display: grid; gap: 6px; font-size: 14px; }
@@ -241,7 +250,7 @@ h1, h2, h3, p, .artwork-label { overflow-wrap: anywhere; }
 }
 .sheet-options { display: flex; flex-wrap: wrap; gap: 8px; }
 .sheet .sheet-options button { min-height: 40px; padding: 0 12px; border-radius: 99px; font-size: 13px; }
-.sheet .sheet-options [aria-checked="true"] { background: #3a2358; border-color: #d9a5ff; }
+.sheet .sheet-options [aria-checked="true"] { background: color-mix(in srgb, var(--accent-2) 45%, #17162a); border-color: var(--accent-1); }
 
 @media (min-width: 640px) {
   .sheet { width: 420px; margin: auto; border-radius: 22px; }

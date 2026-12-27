@@ -2,7 +2,7 @@
  * THEME ACCENTS FOR THE REDESIGN CSS
  *
  * Seasonal themes (components/redesign/galleryThemes.ts) recolour every accent on the
- * page, not just the logo. The design CSS in app/redesign/*.css hard-codes its accent
+ * page, not just the logo. The CSS in app/redesign/*.css and app/*.css hard-codes its accent
  * colours, so this script rewrites each accent colour into an HSL colour whose hue and
  * saturation come from CSS variables, while keeping its own lightness and transparency:
  *
@@ -21,18 +21,22 @@
  * Running it twice is safe: already-converted colours are no longer hex/rgb.
  */
 import { readFileSync, writeFileSync, readdirSync } from "node:fs"
-import { join } from "node:path"
+import { basename, join } from "node:path"
+import { fileURLToPath } from "node:url"
 
-const CSS_DIR = new URL("../app/redesign/", import.meta.url)
+const CSS_DIRS = ["../app/", "../app/redesign/"].map((dir) => fileURLToPath(new URL(dir, import.meta.url)))
 const dryRun = process.argv.includes("--dry-run")
 
 /** Colours below this saturation, or outside this lightness range, are greys/panels/text — not accents. */
 const MIN_SATURATION = 0.35
 const LIGHTNESS_RANGE = [0.18, 0.93]
+/** Lines with this comment are left exactly as written. */
+const KEEP = "/* theme-keep */"
 
 /** Which accent family a hue (0–360) belongs to, or null if it isn't one we theme. */
 function familyOf(hue) {
-  if (hue >= 290 || hue < 10) return "primary" // pink / magenta / hot pink
+  if (hue >= 350) return null // warning reds must stay red in every theme
+  if (hue >= 290) return "primary" // pink / magenta / hot pink
   if (hue >= 245) return "secondary" // purple / violet
   if (hue >= 170) return "highlight" // blue / cyan
   return null // reds, oranges, greens, yellows: status colours, leave them
@@ -67,25 +71,31 @@ const RGB = /rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(?:,\s*([\d.]+)\s*)?\)/g
 function convert(css) {
   let changes = 0
   const out = css
-    .replace(HEX, (match, hex) => {
-      const full = hex.length === 3 ? [...hex].map((c) => c + c).join("") : hex
-      const [r, g, b] = [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16))
-      const alpha = full.length === 8 ? round(parseInt(full.slice(6, 8), 16) / 255 * 100) / 100 : undefined
-      const themed = themedColour(r, g, b, alpha)
-      if (themed) changes++
-      return themed ?? match
-    })
-    .replace(RGB, (match, r, g, b, a) => {
-      const themed = themedColour(+r, +g, +b, a)
-      if (themed) changes++
-      return themed ?? match
-    })
+    .split("\n").map((line) => (line.includes(KEEP) ? line : convertLine(line))).join("\n")
   return { out, changes }
+
+  function convertLine(line) {
+    return line
+      .replace(HEX, (match, hex) => {
+        const full = hex.length === 3 ? [...hex].map((c) => c + c).join("") : hex
+        const [r, g, b] = [0, 2, 4].map((i) => parseInt(full.slice(i, i + 2), 16))
+        const alpha = full.length === 8 ? round(parseInt(full.slice(6, 8), 16) / 255 * 100) / 100 : undefined
+        const themed = themedColour(r, g, b, alpha)
+        if (themed) changes++
+        return themed ?? match
+      })
+      .replace(RGB, (match, r, g, b, a) => {
+        const themed = themedColour(+r, +g, +b, a)
+        if (themed) changes++
+        return themed ?? match
+      })
+  }
 }
 
-for (const file of readdirSync(CSS_DIR).filter((f) => f.endsWith(".css"))) {
-  const path = join(CSS_DIR.pathname.replace(/^\/(\w:)/, "$1"), file)
+const cssFiles = CSS_DIRS.flatMap((dir) => readdirSync(dir).filter((f) => f.endsWith(".css")).map((f) => join(dir, f)))
+
+for (const path of cssFiles) {
   const { out, changes } = convert(readFileSync(path, "utf8"))
-  console.log(`${file.padEnd(28)} ${changes} accent colour(s)`)
+  console.log(`${basename(path).padEnd(28)} ${changes} accent colour(s)`)
   if (!dryRun && changes) writeFileSync(path, out)
 }

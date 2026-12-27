@@ -77,7 +77,7 @@ export default function ShopListingModal({ onClose, onSuccess }: Props) {
   }
 
   const inputStyle = { background: "var(--surface)", border: "1px solid rgba(255,255,255,0.08)" }
-  const inputClass = "w-full px-3 py-2.5 rounded-xl text-sm text-white placeholder-white/30 outline-none focus:ring-1 focus:ring-purple-500"
+  const inputClass = "w-full px-3 py-2.5 rounded-xl text-sm text-white placeholder-white/30 outline-none focus:ring-1 focus:ring-(--accent-2)"
 
   return (
     <div
@@ -149,7 +149,7 @@ export default function ShopListingModal({ onClose, onSuccess }: Props) {
             <button type="button" onClick={onClose} className="flex-1 py-2.5 rounded-xl text-sm font-medium text-white/60 hover:text-white transition-colors" style={{ border: "1px solid rgba(255,255,255,0.1)" }}>
               Cancel
             </button>
-            <button type="submit" disabled={uploading || createMutation.isPending} className="flex-1 py-2.5 rounded-xl text-sm font-semibold text-white transition-opacity disabled:opacity-50" style={{ background: "linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5)" }}>
+            <button type="submit" disabled={uploading || createMutation.isPending} className="flex-1 py-2.5 rounded-xl text-sm font-semibold text-white transition-opacity disabled:opacity-50" style={{ background: "var(--accent-gradient)" }}>
               {uploading || createMutation.isPending ? "Publishing…" : "Publish listing"}
             </button>
           </div>

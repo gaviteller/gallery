@@ -61,7 +61,7 @@ function CommissionRow({ commission, otherParty, role }: {
           <p style={{ fontFamily: "'Playfair Display',serif", fontWeight: 700, fontSize: 13.5, color: "var(--text)", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
             {otherParty?.name ?? `@${otherParty?.username ?? "unknown"}`}
           </p>
-          <span style={{ flexShrink: 0, fontSize: 8, fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", padding: "2px 7px", borderRadius: 99, fontFamily: "Inter,sans-serif", background: role === "artist" ? "rgba(120,75,160,0.2)" : "rgba(255,255,255,0.08)", color: role === "artist" ? "#B090D8" : "rgba(255,255,255,0.4)" }}>
+          <span style={{ flexShrink: 0, fontSize: 8, fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", padding: "2px 7px", borderRadius: 99, fontFamily: "Inter,sans-serif", background: role === "artist" ? "color-mix(in srgb, var(--accent-2) 20%, transparent)" : "rgba(255,255,255,0.08)", color: role === "artist" ? "var(--accent-2-light)" : "rgba(255,255,255,0.4)" }}>
             {role === "artist" ? "client" : "commissioned"}
           </span>
         </div>

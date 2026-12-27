@@ -8,6 +8,7 @@ import BottomNav from "@/components/BottomNav"
 import PushInit from "@/components/PushInit"
 import BanBanner from "@/components/BanBanner"
 import CookieConsent from "@/components/CookieConsent"
+import SiteTheme from "@/components/redesign/SiteTheme"
 import PageViewTracker from "@/components/PageViewTracker"
 import { Suspense } from "react"
 import Link from "next/link"
@@ -40,6 +41,7 @@ export default function RootLayout({
       </head>
       <body style={{ fontFamily: "Inter, system-ui, -apple-system, 'Segoe UI', sans-serif" }}>
         <Providers>
+          <SiteTheme />
           <BanBanner />
           <CookieConsent />
           <Suspense fallback={null}><PageViewTracker /></Suspense>

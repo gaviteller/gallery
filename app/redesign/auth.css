@@ -17,7 +17,7 @@
 .gx-auth .auth-header .brand{mix-blend-mode:screen}
 
 /* Terms box: "Skip to end", and a full-screen layout on phones. */
-.gx-auth .terms-skip{display:block;margin:4px auto 0;min-height:44px;padding:0 16px;font-size:13px;color:#d9a5ff;text-decoration:underline;text-underline-offset:3px}
+.gx-auth .terms-skip{display:block;margin:4px auto 0;min-height:44px;padding:0 16px;font-size:13px;color:hsl(var(--gx-secondary-h, 274.7) var(--gx-secondary-s, 100%) 82.4%);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){
   .gx-auth .terms-dialog{width:100vw;max-width:none;height:100dvh;max-height:none;margin:0;border:0;border-radius:0}
   .gx-auth .terms-dialog[open]{display:flex;flex-direction:column}

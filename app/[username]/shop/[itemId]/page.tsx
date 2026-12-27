@@ -145,7 +145,7 @@ export default function ShopItemPage({
           </p>
 
           {checkoutError && (
-            <p className="text-sm text-center py-2 px-3 rounded-lg" style={{ background: "rgba(255,60,172,0.1)", color: "#FF3CAC" }}>
+            <p className="text-sm text-center py-2 px-3 rounded-lg" style={{ background: "color-mix(in srgb, var(--accent-1) 10%, transparent)", color: "var(--accent-1)" }}>
               {checkoutError}
             </p>
           )}
@@ -176,7 +176,7 @@ export default function ShopItemPage({
                 onClick={() => checkout.mutate({ itemId: item.id })}
                 disabled={!PAYMENTS_LIVE || checkout.isPending}
                 className="flex-1 py-3 rounded-xl text-sm font-semibold text-white disabled:opacity-50"
-                style={{ background: "linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5)" }}
+                style={{ background: "var(--accent-gradient)" }}
               >
                 {!PAYMENTS_LIVE ? PAYMENTS_SOON : checkout.isPending ? "Loading…" : "Buy Now"}
               </button>

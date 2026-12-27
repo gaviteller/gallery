@@ -84,7 +84,7 @@ export default function OrdersPage() {
                 <a
                   href={`/api/shop/download/${order.downloadToken}`}
                   className="flex-shrink-0 py-2 px-4 rounded-xl text-xs font-semibold text-white"
-                  style={{ background: "linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5)" }}
+                  style={{ background: "var(--accent-gradient)" }}
                 >
                   Download
                 </a>

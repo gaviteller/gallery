@@ -98,7 +98,7 @@ export default function DmcaPage() {
             onClick={() => submit.mutate({ claimantName, claimantEmail, postUrl, description })}
             disabled={submit.isPending}
             style={{
-              background: "#7c3aed", color: "white", border: "none", borderRadius: 10,
+              background: "var(--accent-gradient)", color: "white", border: "none", borderRadius: 10,
               padding: "12px 24px", fontSize: 14, fontWeight: 600, cursor: "pointer",
               opacity: submit.isPending ? 0.6 : 1,
             }}

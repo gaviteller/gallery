@@ -9,7 +9,7 @@ import { uploadImage } from "@/lib/upload"
 
 type PriceRange = { label: string; price: number }
 
-const GRADIENT = "linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5)"
+const GRADIENT = "var(--accent-gradient)"
 
 function processImage(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -275,7 +275,7 @@ function ProfessionalProfileInner({ username }: { username: string }) {
         {/* 2×2 metrics */}
         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8, marginBottom: 18 }}>
           {/* Total earned — gradient accent */}
-          <div style={{ background: "var(--surface)", borderRadius: 10, padding: "13px 14px", backgroundImage: "linear-gradient(var(--surface),var(--surface))", backgroundClip: "padding-box", border: "1px solid rgba(120,75,160,0.35)", position: "relative" }}>
+          <div style={{ background: "var(--surface)", borderRadius: 10, padding: "13px 14px", backgroundImage: "linear-gradient(var(--surface),var(--surface))", backgroundClip: "padding-box", border: "1px solid color-mix(in srgb, var(--accent-2) 35%, transparent)", position: "relative" }}>
             <p style={{ fontSize: 8.5, color: "var(--muted)", marginBottom: 5, fontFamily: "Inter,sans-serif" }}>Total earned</p>
             <p style={{ fontFamily: "'Playfair Display',serif", fontSize: 20, fontWeight: 700, background: GRADIENT, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>${(stats?.totalEarned ?? 0).toFixed(0)}</p>
             <p style={{ fontSize: 8, color: "var(--muted)", marginTop: 3, fontFamily: "Inter,sans-serif" }}>all time</p>
@@ -337,7 +337,7 @@ function ProfessionalProfileInner({ username }: { username: string }) {
                       </span>
                     )}
                     {isDelivered && (
-                      <span style={{ fontSize: 8, fontWeight: 700, padding: "2px 7px", borderRadius: 4, flexShrink: 0, background: "rgba(120,75,160,0.15)", color: "#B090D8", border: "1px solid rgba(120,75,160,0.3)", fontFamily: "Inter,sans-serif" }}>
+                      <span style={{ fontSize: 8, fontWeight: 700, padding: "2px 7px", borderRadius: 4, flexShrink: 0, background: "color-mix(in srgb, var(--accent-2) 15%, transparent)", color: "var(--accent-2-light)", border: "1px solid color-mix(in srgb, var(--accent-2) 30%, transparent)", fontFamily: "Inter,sans-serif" }}>
                         Delivered
                       </span>
                     )}
@@ -357,7 +357,7 @@ function ProfessionalProfileInner({ username }: { username: string }) {
                 const pct = (d.total / maxDay) * 100
                 const isHi = pct >= 70
                 return (
-                  <div key={i} style={{ flex: 1, borderRadius: "2px 2px 0 0", height: `${Math.max(pct, 6)}%`, background: isHi ? GRADIENT : "rgba(120,75,160,0.25)" }} />
+                  <div key={i} style={{ flex: 1, borderRadius: "2px 2px 0 0", height: `${Math.max(pct, 6)}%`, background: isHi ? GRADIENT : "color-mix(in srgb, var(--accent-2) 25%, transparent)" }} />
                 )
               })}
             </div>
@@ -469,7 +469,7 @@ function ProfessionalProfileInner({ username }: { username: string }) {
             {artStyles.length > 0 && (
               <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginBottom: 8 }}>
                 {artStyles.map(s => (
-                  <span key={s} style={{ display: "flex", alignItems: "center", gap: 3, fontSize: 10, padding: "2px 8px", borderRadius: 99, background: "rgba(120,75,160,0.14)", color: "#B090D8", border: "1px solid rgba(120,75,160,0.28)", fontFamily: "Inter,sans-serif" }}>
+                  <span key={s} style={{ display: "flex", alignItems: "center", gap: 3, fontSize: 10, padding: "2px 8px", borderRadius: 99, background: "color-mix(in srgb, var(--accent-2) 14%, transparent)", color: "var(--accent-2-light)", border: "1px solid color-mix(in srgb, var(--accent-2) 28%, transparent)", fontFamily: "Inter,sans-serif" }}>
                     {s}
                     <button type="button" onClick={() => setArtStyles(prev => prev.filter(x => x !== s))} style={{ background: "none", border: "none", color: "inherit", cursor: "pointer", padding: 0 }}>×</button>
                   </span>
@@ -526,7 +526,7 @@ function ProfessionalProfileInner({ username }: { username: string }) {
                     {editCatOptionsList.length > 0 && (
                       <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
                         {editCatOptionsList.map(opt => (
-                          <span key={opt} style={{ display: "flex", alignItems: "center", gap: 3, fontSize: 10, padding: "2px 8px", borderRadius: 99, background: "rgba(120,75,160,0.14)", color: "#B090D8", border: "1px solid rgba(120,75,160,0.28)", fontFamily: "Inter,sans-serif" }}>
+                          <span key={opt} style={{ display: "flex", alignItems: "center", gap: 3, fontSize: 10, padding: "2px 8px", borderRadius: 99, background: "color-mix(in srgb, var(--accent-2) 14%, transparent)", color: "var(--accent-2-light)", border: "1px solid color-mix(in srgb, var(--accent-2) 28%, transparent)", fontFamily: "Inter,sans-serif" }}>
                             {opt}
                             <button type="button" onClick={() => setEditCatOptionsList(prev => prev.filter(o => o !== opt))} style={{ background: "none", border: "none", color: "inherit", cursor: "pointer", padding: 0 }}>×</button>
                           </span>
@@ -568,7 +568,7 @@ function ProfessionalProfileInner({ username }: { username: string }) {
           {newCatOptionsList.length > 0 && (
             <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginBottom: 8 }}>
               {newCatOptionsList.map(opt => (
-                <span key={opt} style={{ display: "flex", alignItems: "center", gap: 3, fontSize: 10, padding: "2px 8px", borderRadius: 99, background: "rgba(120,75,160,0.14)", color: "#B090D8", border: "1px solid rgba(120,75,160,0.28)", fontFamily: "Inter,sans-serif" }}>
+                <span key={opt} style={{ display: "flex", alignItems: "center", gap: 3, fontSize: 10, padding: "2px 8px", borderRadius: 99, background: "color-mix(in srgb, var(--accent-2) 14%, transparent)", color: "var(--accent-2-light)", border: "1px solid color-mix(in srgb, var(--accent-2) 28%, transparent)", fontFamily: "Inter,sans-serif" }}>
                   {opt}
                   <button type="button" onClick={() => setNewCatOptionsList(prev => prev.filter(o => o !== opt))} style={{ background: "none", border: "none", color: "inherit", cursor: "pointer", padding: 0 }}>×</button>
                 </span>

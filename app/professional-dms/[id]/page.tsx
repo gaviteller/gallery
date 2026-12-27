@@ -62,10 +62,10 @@ const statusLabel: Record<string, string> = {
 }
 
 const CLOSED = ["COMPLETE", "DECLINED", "CANCELLED", "DISPUTED"]
-const GRADIENT = "linear-gradient(90deg,#FF3CAC,#784BA0,#2B86C5)"
+const GRADIENT = "var(--accent-gradient)"
 
 const MOOD_GRADIENTS = [
-  "radial-gradient(ellipse at 65% 35%, rgba(140,60,200,0.6), transparent 60%), radial-gradient(ellipse at 20% 80%, rgba(255,60,172,0.25), transparent 50%), linear-gradient(160deg,#1E0D30,#120820)",
+  "radial-gradient(ellipse at 65% 35%, rgba(140,60,200,0.6), transparent 60%), radial-gradient(ellipse at 20% 80%, color-mix(in srgb, var(--accent-1) 25%, transparent), transparent 50%), linear-gradient(160deg,#1E0D30,#120820)",
   "radial-gradient(ellipse at 70% 30%, rgba(220,130,40,0.5), transparent 55%), radial-gradient(ellipse at 10% 70%, rgba(30,160,140,0.3), transparent 55%), linear-gradient(160deg,#1A1208,#081818)",
   "radial-gradient(ellipse at 30% 30%, rgba(60,140,220,0.5), transparent 55%), radial-gradient(ellipse at 80% 75%, rgba(120,60,200,0.3), transparent 55%), linear-gradient(160deg,#0C1830,#100A20)",
   "radial-gradient(ellipse at 60% 25%, rgba(220,60,90,0.5), transparent 55%), radial-gradient(ellipse at 15% 75%, rgba(200,140,40,0.25), transparent 55%), linear-gradient(160deg,#20100C,#180A14)",
@@ -313,7 +313,7 @@ function CommissionThread({ id, userId }: { id: string; userId: string }) {
                   <div style={{
                     padding: "9px 14px", borderRadius: 18, fontSize: 13, fontFamily: "Inter,sans-serif", lineHeight: 1.4,
                     ...(isMe
-                      ? { background: "linear-gradient(135deg,#784BA0,#2B86C5)", color: "white", borderBottomRightRadius: 5 }
+                      ? { background: "linear-gradient(135deg,var(--accent-2),var(--accent-3))", color: "white", borderBottomRightRadius: 5 }
                       : { background: "var(--surface)", color: "var(--text)", border: "1px solid var(--border)", borderBottomLeftRadius: 5 }),
                   }}>
                     {msg.text}

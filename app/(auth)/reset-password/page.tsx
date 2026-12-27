@@ -54,7 +54,7 @@ function ResetPasswordForm() {
               onChange={(e) => setPassword(e.target.value)}
               required
               minLength={8}
-              className="w-full px-4 py-3 rounded-xl text-sm text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-purple-500 transition"
+              className="w-full px-4 py-3 rounded-xl text-sm text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-(--accent-2) transition"
               style={{ background: "rgba(240,235,248,0.07)", border: "1px solid var(--border)" }}
             />
             <input
@@ -63,7 +63,7 @@ function ResetPasswordForm() {
               value={confirm}
               onChange={(e) => setConfirm(e.target.value)}
               required
-              className="w-full px-4 py-3 rounded-xl text-sm text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-purple-500 transition"
+              className="w-full px-4 py-3 rounded-xl text-sm text-white placeholder-white/30 outline-none focus:ring-2 focus:ring-(--accent-2) transition"
               style={{ background: "rgba(240,235,248,0.07)", border: "1px solid var(--border)" }}
             />
 
@@ -78,7 +78,7 @@ function ResetPasswordForm() {
               type="submit"
               disabled={mutation.isPending || !password || !confirm}
               className="w-full py-3 rounded-xl text-sm font-semibold text-white transition disabled:opacity-50 disabled:cursor-not-allowed"
-              style={{ background: "linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5)" }}
+              style={{ background: "var(--accent-gradient)" }}
             >
               {mutation.isPending ? "Saving…" : "Set new password"}
             </button>
@@ -87,7 +87,7 @@ function ResetPasswordForm() {
 
         {mutation.isError && (
           <p className="mt-4 text-center text-sm text-white/50">
-            <Link href="/forgot-password" className="text-purple-400 hover:underline">
+            <Link href="/forgot-password" className="text-(--accent-1) hover:underline">
               Request a new reset link
             </Link>
           </p>

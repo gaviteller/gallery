@@ -31,7 +31,7 @@ export default function OrderSuccessPage() {
           <Link
             href="/shop/orders"
             className="py-3 px-6 rounded-xl text-sm font-semibold text-white"
-            style={{ background: "linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5)" }}
+            style={{ background: "var(--accent-gradient)" }}
           >
             View orders
           </Link>

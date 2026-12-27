@@ -53,7 +53,7 @@ export default function CartDrawer({ onClose }: { onClose: () => void }) {
                 href="/shop"
                 onClick={onClose}
                 className="inline-block mt-3 text-sm"
-                style={{ color: "#a78bfa" }}
+                style={{ color: "var(--accent-2-light)" }}
               >
                 Browse the shop →
               </Link>
@@ -126,7 +126,7 @@ export default function CartDrawer({ onClose }: { onClose: () => void }) {
               }
               disabled={!PAYMENTS_LIVE || checkout.isPending || items.length === 0}
               className="w-full py-3 rounded-xl text-sm font-semibold text-white disabled:opacity-50"
-              style={{ background: "linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5)" }}
+              style={{ background: "var(--accent-gradient)" }}
             >
               {!PAYMENTS_LIVE ? PAYMENTS_SOON : checkout.isPending ? "Loading…" : `Checkout · $${total.toFixed(2)}`}
             </button>

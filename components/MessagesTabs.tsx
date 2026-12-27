@@ -22,7 +22,7 @@ export default function MessagesTabs() {
       >
         Messages
         {isMessages && (
-          <span style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 2, borderRadius: 99, background: "linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5)" }} />
+          <span style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 2, borderRadius: 99, background: "var(--accent-gradient)" }} />
         )}
       </Link>
       <Link
@@ -33,7 +33,7 @@ export default function MessagesTabs() {
       >
         Commissions
         {isCommissions && (
-          <span style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 2, borderRadius: 99, background: "linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5)" }} />
+          <span style={{ position: "absolute", bottom: 0, left: 0, right: 0, height: 2, borderRadius: 99, background: "var(--accent-gradient)" }} />
         )}
       </Link>
     </div>
