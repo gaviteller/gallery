@@ -221,7 +221,7 @@ function ForYouCard({ artist, onRequest, onLightbox }: {
   }
 
   return (
-    <div style={{ position: "relative", flexShrink: 0, width: "100%", height: "100svh", scrollSnapAlign: "start" }}>
+    <div style={{ position: "relative", flexShrink: 0, width: "100%", height: "100%", scrollSnapAlign: "start" }}>
       {/* Background art */}
       {images.length > 0 ? (
         <div ref={imgScrollRef} onScroll={handleImgScroll} style={{ position: "absolute", inset: 0, display: "flex", overflowX: "scroll", scrollSnapType: "x mandatory", scrollbarWidth: "none" } as React.CSSProperties}>
@@ -691,7 +691,7 @@ export default function CommissionsPage() {
       })()}
 
       {/* Full-viewport container */}
-      <div style={{ position: "fixed", top: 56, left: 0, right: 0, bottom: 0, zIndex: 10, display: "flex", flexDirection: "column" }}>
+      <div style={{ position: "fixed", top: "var(--site-top)", left: "var(--site-left)", right: 0, bottom: "var(--site-bottom)", zIndex: 10, display: "flex", flexDirection: "column" }}>
         <div style={{ display: "flex", flexDirection: "column", height: "100%", width: "100%", maxWidth: 512, margin: "0 auto" }}>
 
           {/* Tab bar */}

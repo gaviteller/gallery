@@ -226,7 +226,7 @@ function CommissionThread({ id, userId }: { id: string; userId: string }) {
     : moodFor(otherParty?.id ?? id)
 
   return (
-    <div style={{ maxWidth: 512, margin: "0 auto", display: "flex", flexDirection: "column", height: "100vh", paddingBottom: 64, background: "var(--bg)" }}>
+    <div style={{ maxWidth: 512, margin: "0 auto", display: "flex", flexDirection: "column", height: "calc(100dvh - var(--site-top))", paddingBottom: 64, background: "var(--bg)" }}>
 
       {/* Immersive backdrop header */}
       <div style={{ position: "relative", flexShrink: 0, height: 80, overflow: "hidden", background: heroBg, backgroundSize: "cover", backgroundPosition: "center" }}>

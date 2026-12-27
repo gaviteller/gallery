@@ -239,7 +239,7 @@ function ProfessionalProfileInner({ username }: { username: string }) {
   return (
     <div style={S.page}>
       {/* Nav */}
-      <div style={{ position: "sticky", top: 0, zIndex: 20, background: "var(--nav)", borderBottom: "1px solid var(--border)", padding: "11px 16px" }}>
+      <div style={{ position: "sticky", top: "var(--site-top)", zIndex: 10, background: "var(--nav)", borderBottom: "1px solid var(--border)", padding: "11px 16px" }}>
         <div style={{ fontFamily: "'Playfair Display',serif", fontSize: 22, fontWeight: 700, background: GRADIENT, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>Artist Dashboard</div>
         <div style={{ fontSize: 13, color: "var(--muted)", marginTop: 2, fontFamily: "Inter,sans-serif" }}>Manage commissions and track your business.</div>
       </div>

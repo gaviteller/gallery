@@ -87,10 +87,28 @@ html body:has(.gx) .auth-route-frame, html body:has(.gx) .auth-route-frame-inner
 .gx-profile .profile-hero { overflow: visible; }
 .gx-profile .profile-cover { width: 100%; }
 
-/* Sidebar: spread the nav items down the full height; no duplicate profile card. */
-.gx .sidebar { display: flex; flex-direction: column; }
-.gx .sidebar nav { flex: 1 1 auto; justify-content: space-evenly; gap: 4px !important; max-height: 720px; }
+/* Sidebar: identical on every page. The per-page files each have their own sizes, so the doubled .gx here
+   makes these win. Nav items spread down the full height; no duplicate profile card. */
+.gx.gx { --left: 228px; }
+@media (min-width: 1600px) { .gx.gx { --left: 245px; } }
+.gx.gx .sidebar { display: flex; flex-direction: column; min-height: 0; padding: 22px 18px 18px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: #3a3048 transparent; }
+.gx.gx .sidebar nav { display: flex; flex: 1 0 auto; flex-direction: column; justify-content: space-evenly; gap: 4px !important; max-height: 720px; }
+.gx.gx .sidebar nav .nav-item { gap: 14px; margin: 0; padding: 11px 14px; font-size: 14px; }
+.gx.gx .sidebar .sidebar-bottom { flex-shrink: 0; margin-top: auto; padding: 18px 6px 0; }
 .gx .sidebar .sidebar-user { display: none !important; }
+@media (max-width: 800px) { .gx.gx .sidebar .sidebar-bottom { padding-bottom: 80px; } }
+
+/* Pages in the shared frame (components/redesign/SiteFrame.tsx): the page starts under the top bar and beside the sidebar. */
+body:has(.gx-frame) { --site-top: 150px; --site-left: 228px; --site-bottom: 0px; }
+@media (min-width: 1600px) { body:has(.gx-frame) { --site-left: 245px; } }
+@media (max-width: 800px) { body:has(.gx-frame) { --site-top: 110px; --site-left: 0px; --site-bottom: 86px; } }
+.gx.gx-frame { min-height: 0; }
+html body:has(.gx.gx-frame) .main-layout {
+  display: flex !important; width: auto !important; max-width: 895px !important; margin: 0 0 0 var(--site-left) !important; padding: var(--site-top) 0 24px !important;
+}
+html body:has(.gx.gx-frame) .main-layout > footer { display: block !important; }
+@media (min-width: 801px) { .gx.gx-frame .sidebar { position: fixed; top: var(--header); bottom: 0; left: 0; width: var(--left); z-index: 20; border-right: 1px solid var(--line); } }
+@media (max-width: 800px) { html body:has(.gx.gx-frame) .main-layout { max-width: none !important; padding-bottom: 96px !important; } }
 
 /* Right rail: promo + footer pinned to the bottom; shrink / remove controls. */
 .gx .right-rail { display: flex; flex-direction: column; }

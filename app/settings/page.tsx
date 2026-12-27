@@ -17,7 +17,7 @@ import React, { Suspense, useEffect, useState } from "react"
 import Link from "next/link"
 import { useRouter, useSearchParams } from "next/navigation"
 import { useSession, signOut } from "next-auth/react"
-import { Bell, Check, CircleUserRound, ImagePlus, KeyRound, LockKeyhole, Palette } from "lucide-react"
+import { Bell, Check, CircleUserRound, ImagePlus, KeyRound, LockKeyhole, LogOut, Palette } from "lucide-react"
 import { galleryThemes, getSeasonalTheme, type ThemeId } from "@/components/redesign/galleryThemes"
 import { useThemePreference } from "@/components/redesign/useGalleryTheme"
 import { trpc } from "@/components/providers"
@@ -176,6 +176,7 @@ function SettingsView() {
               {SECTIONS.map(({ label, icon: Icon }) => (
                 <button key={label} aria-pressed={section === label} onClick={() => { setSection(label); setNotice(""); setError("") }}><Icon size={17} />{label}</button>
               ))}
+              <button type="button" onClick={() => signOut({ callbackUrl: "/signin" })}><LogOut size={17} />Sign out</button>
             </nav>
             <aside className="settings-preview" aria-label="Profile preview">
               <Avatar src={draft.image} name={draft.name || "You"} />

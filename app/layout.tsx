@@ -3,8 +3,6 @@ import "./globals.css"
 import "./gallery-feed.css"
 import "./gallery-final.css"
 import { Providers } from "@/components/providers"
-import Navbar from "@/components/Navbar"
-import BottomNav from "@/components/BottomNav"
 import PushInit from "@/components/PushInit"
 import BanBanner from "@/components/BanBanner"
 import CookieConsent from "@/components/CookieConsent"
@@ -44,7 +42,6 @@ export default function RootLayout({
           <CookieConsent />
           <Suspense fallback={null}><PageViewTracker /></Suspense>
           <PushInit />
-          <Navbar />
           {/* Fills the height left under the header (see body/.main-layout in globals.css).
               Column layout so a page's root can use `flex: "1 0 auto"` to fill the space
               between the header and bottom nav (instead of 100vh, which overflows). */}
@@ -56,7 +53,6 @@ export default function RootLayout({
               </Link>
             </footer>
           </div>
-          <BottomNav />
         </Providers>
       </body>
     </html>

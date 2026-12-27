@@ -17,7 +17,7 @@ import GalleryPaintDrips from "./GalleryPaintDrips"
 import { themeAccentVars, type PaintTheme } from "./galleryThemes"
 import { useGalleryTheme } from "./useGalleryTheme"
 import { HolidayLights, Snowfall } from "./SeasonalDecorations"
-import { NotificationPanel } from "@/components/GalleryDesktopSidebar"
+import { NotificationPanel } from "@/components/NotificationPanel"
 import StoryUpload from "@/components/StoryUpload"
 import { applyWatermark } from "@/lib/watermark"
 import { uploadImage } from "@/lib/upload"
@@ -54,6 +54,11 @@ export function opensOnTop(event: React.MouseEvent, open: () => void) {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.button !== 0) return
   event.preventDefault()
   open()
+}
+
+/** Like opensOnTop, but on phones the post opens on its own page instead. Used by Explore and profiles. */
+export function opensOnTopExceptPhones(event: React.MouseEvent, open: () => void) {
+  if (!window.matchMedia("(max-width: 800px)").matches) opensOnTop(event, open)
 }
 
 /** Resizes an image file so its longest side is at most `maxSize`, returning a JPEG data URL. */
@@ -138,7 +143,7 @@ export default function RedesignShell({ wrapperClass, children }: { wrapperClass
   )
 }
 
-/** The opened post with the page dimmed behind it (full screen on phones). */
+/** The opened post with the page dimmed behind it (on phones, a window between the top and bottom bars). */
 function PostOverlay({ post, toast, onClosed }: { post: OpenPost; toast: (message: string) => void; onClosed: () => void }) {
   const [closing, setClosing] = useState(false)
   const backdropRef = useRef<HTMLDivElement>(null)
@@ -169,28 +174,10 @@ function PostOverlay({ post, toast, onClosed }: { post: OpenPost; toast: (messag
   )
 }
 
-/** Phones: true while scrolling down, so the header can tuck away; false again when scrolling up. */
-function useTuckedHeader() {
-  const [tucked, setTucked] = useState(false)
-  useEffect(() => {
-    let last = window.scrollY
-    const onScroll = () => {
-      const y = window.scrollY
-      if (Math.abs(y - last) < 8) return
-      setTucked(y > last && y > 120)
-      last = y
-    }
-    window.addEventListener("scroll", onScroll, { passive: true })
-    return () => window.removeEventListener("scroll", onScroll)
-  }, [])
-  return tucked
-}
-
 function GalleryHeader() {
   const { theme, showDecorations, setDrawerOpen, drawerOpen, me } = useShell()
   const router = useRouter()
   const [popover, setPopover] = useState<"" | "notifications" | "profile">("")
-  const tucked = useTuckedHeader()
   const [query, setQuery] = useState("")
   const { data: unread } = trpc.notification.unreadCount.useQuery(undefined, { enabled: !!me, refetchInterval: 30_000 })
 
@@ -207,7 +194,7 @@ function GalleryHeader() {
   }, [])
 
   return (
-    <header className={`header ${tucked && !popover && !drawerOpen ? "is-tucked" : ""}`}>
+    <header className="header">
       <GalleryPaintDrips theme={theme} candyCane={showDecorations && theme.decorations === "christmas"} />
       <Link href="/" className="logo-link" aria-label="Gallery home"><GalleryLogo theme={theme} santaHat={showDecorations && theme.decorations === "christmas"} /></Link>
       <form className="search" role="search" onSubmit={(e) => { e.preventDefault(); router.push(query.trim() ? `/search?q=${encodeURIComponent(query.trim())}` : "/search") }}>

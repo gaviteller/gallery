@@ -16,7 +16,7 @@ import { SlidersHorizontal, X, ArrowDownWideNarrow, ArrowRight, Heart, Sparkles 
 import { trpc } from "@/components/providers"
 import ProtectedArtwork from "@/components/ProtectedArtwork"
 import { useReturnToScroll } from "@/lib/use-return-to-scroll"
-import RedesignShell, { GallerySidebar, Avatar, opensOnTop, useShell } from "@/components/redesign/RedesignShell"
+import RedesignShell, { GallerySidebar, Avatar, opensOnTopExceptPhones, useShell } from "@/components/redesign/RedesignShell"
 import AdCard, { useAds } from "@/components/redesign/AdCard"
 import { FeedRightRail } from "@/components/redesign/FeedParts"
 
@@ -178,7 +178,7 @@ function ArtworkGrid({ title, subtitle, artworks, loading }: { title: string; su
         <div className="art-grid">
           {artworks.map((artwork) => {
             const href = `/@${artwork.user.username}/${artwork.id}`
-            const open = (e: React.MouseEvent) => opensOnTop(e, () => openPost({ id: artwork.id, username: artwork.user.username, image: artwork.image, onDeleted: () => { utils.discovery.forYou.invalidate(); utils.search.posts.invalidate() } }))
+            const open = (e: React.MouseEvent) => opensOnTopExceptPhones(e, () => openPost({ id: artwork.id, username: artwork.user.username, image: artwork.image, onDeleted: () => { utils.discovery.forYou.invalidate(); utils.search.posts.invalidate() } }))
             const caption = artwork.description?.split("\n")[0] || "Untitled"
             return (
               <article className="art-card" key={artwork.id}>
