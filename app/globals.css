@@ -234,7 +234,9 @@ dialog.sheet.sheet .sheet-danger { background: #c93a4b; border-color: #c93a4b; f
 dialog.sheet.sheet .sheet-error { color: #ff8f8f; }
 dialog.sheet.sheet label { display: grid; gap: 6px; font-size: 14px; }
 dialog.sheet.sheet input,
+dialog.sheet.sheet select,
 dialog.sheet.sheet textarea {
+  min-width: 0;
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 11px;
@@ -253,9 +255,6 @@ dialog.sheet.sheet form { display: grid; gap: 12px; }
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.sheet-options { display: flex; flex-wrap: wrap; gap: 8px; }
-dialog.sheet.sheet .sheet-options button { min-height: 40px; padding: 0 12px; border-radius: 99px; font-size: 13px; }
-dialog.sheet.sheet .sheet-options [aria-checked="true"] { background: #3a2358; border-color: #d9a5ff; }
 
 @media (min-width: 640px) {
   dialog.sheet { width: 420px; margin: auto; border-radius: 22px; }

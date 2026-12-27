@@ -91,6 +91,8 @@ export async function eraseAccount(prisma: PrismaClient, userId: string): Promis
     await tx.contentReport.updateMany({ where: { reporterId: userId }, data: { reporterId: null } })
     await tx.notification.deleteMany({ where: { OR: [{ userId }, { fromUserId: userId }] } })
     await tx.errorLog.updateMany({ where: { userId }, data: { userId: null } })
+    // Moderation tickets stay for the team's reasons, without anything this person wrote.
+    await tx.moderationTicket.updateMany({ where: { ownerId: userId }, data: { ownerId: null, contentText: null, appealText: null } })
 
     if (!keepEmptyAccount) {
       await tx.user.delete({ where: { id: userId } }) // everything else of theirs goes with it

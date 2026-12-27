@@ -14,16 +14,29 @@ const resend = process.env.RESEND_API_KEY ? new Resend(process.env.RESEND_API_KE
 const FROM = process.env.EMAIL_FROM ?? "Gallery <noreply@yourdomain.com>"
 const GALLERY_URL = process.env.NEXTAUTH_URL ?? "http://localhost:3000"
 
-/** Sends one email. Never throws — failures are logged so they can't break the action that triggered them. */
-async function sendEmail(to: string, subject: string, html: string) {
+/** Where members can write to the team. Also shown on the Terms and Privacy pages. */
+const CONTACT_EMAIL = "gavrielteller@gmail.com"
+/** False until an email service is set up. Jobs that must not lose emails wait for it. */
+export const EMAIL_IS_ON = resend !== null
+
+/** Makes words people typed safe to put in an email. */
+function escapeHtml(text: string) {
+  return text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+}
+
+/** Sends one email and says whether it went. Never throws — failures are logged so they can't break the action that triggered them. */
+async function sendEmail(to: string, subject: string, html: string): Promise<boolean> {
   if (!resend) {
     console.log(`[email] skipped (no RESEND_API_KEY) → ${to} | ${subject}`)
-    return
+    return false
   }
   try {
-    await resend.emails.send({ from: FROM, to, subject, html })
+    const { error } = await resend.emails.send({ from: FROM, to, subject, html })
+    if (error) console.error("[email] send failed:", error)
+    return !error
   } catch (err) {
     console.error("[email] send failed:", err)
+    return false
   }
 }
 
@@ -59,6 +72,25 @@ export async function sendPostAutoRemovedEmail(to: string, opts: { username: str
      <p style="margin:0 0 8px;font-size:15px;line-height:1.65;color:rgba(255,255,255,0.7);">Hi @${opts.username}, a post on your account that was flagged for review was not resolved within 14 days and has been automatically removed.</p>
      <p style="margin:0 0 8px;font-size:15px;line-height:1.65;color:rgba(255,255,255,0.7);">If you believe this was removed in error, you can submit an appeal.</p>
      <a href="${GALLERY_URL}/appeal" style="display:inline-block;margin-top:24px;padding:12px 24px;background:rgba(176,68,248,0.15);border:1px solid rgba(176,68,248,0.4);border-radius:6px;color:#b044f8;font-size:14px;font-weight:600;text-decoration:none;">Appeal this removal</a>`
+  ))
+}
+
+/** The nightly email about everything the team removed from one person that day: the reason, why, and how to appeal. */
+export async function sendRemovedEmail(to: string, opts: { username: string; removed: { what: string; reason: string; why: string | null }[]; canAppeal: boolean }) {
+  const text = "margin:0 0 8px;font-size:15px;line-height:1.65;color:rgba(255,255,255,0.7);"
+  const title = opts.removed.length === 1 ? `Your ${opts.removed[0].what} has been removed` : `${opts.removed.length} things have been removed from your account`
+  const items = opts.removed.map((item) => `<div style="margin:16px 0;padding:14px;background:rgba(0,0,0,0.3);border-radius:6px;">
+       ${opts.removed.length > 1 ? `<p style="${text}"><strong style="color:#fff;">${escapeHtml(item.what[0].toUpperCase() + item.what.slice(1))}</strong></p>` : ""}
+       <p style="${text}"><strong style="color:#fff;">Reason:</strong> ${escapeHtml(item.reason)}</p>
+       ${item.why ? `<p style="${text}white-space:pre-wrap;"><strong style="color:#fff;">Why:</strong> ${escapeHtml(item.why)}</p>` : ""}
+     </div>`).join("")
+  return sendEmail(to, title, wrapInEmailTemplate(
+    title,
+    `<h1 style="margin:0 0 12px;font-size:22px;font-weight:700;color:#fff;">${title}</h1>
+     <p style="${text}">Hi @${escapeHtml(opts.username)}, a moderator removed this from Gallery.</p>
+     ${items}
+     <p style="${text}">For more information, contact <a href="mailto:${CONTACT_EMAIL}" style="color:#b044f8;">${CONTACT_EMAIL}</a>${opts.canAppeal ? ", or send an appeal." : "."}</p>
+     ${opts.canAppeal ? `<a href="${GALLERY_URL}/appeal" style="display:inline-block;margin-top:24px;padding:12px 24px;background:rgba(176,68,248,0.15);border:1px solid rgba(176,68,248,0.4);border-radius:6px;color:#b044f8;font-size:14px;font-weight:600;text-decoration:none;">Appeal</a>` : ""}`
   ))
 }
 

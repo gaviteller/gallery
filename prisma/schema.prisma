@@ -542,6 +542,7 @@ enum ReportReason {
   COPYRIGHT
   UNLABELLED_AI
   OTHER
+  NUDITY
 }
 
 enum ReportStatus {
@@ -751,4 +752,37 @@ model ContentReport {
   @@unique([targetType, targetId, reporterId])
   @@index([status])
   @@index([reportedUserId])
+}
+
+/// One moderation case with its whole story: what was reported, what the team decided and why, and the appeal.
+/// Only the team's reasons are meant to teach the AI later. Plain ids, so a ticket outlives what it is about.
+model ModerationTicket {
+  id             String         @id @default(cuid())
+  number         Int            @unique @default(autoincrement())
+  targetType     String // POST | COMMENT | DIRECT_MESSAGE | COMMISSION_MESSAGE | PROFILE | LISTING | STORY | STRIKE
+  targetId       String
+  ownerId        String? // whose it is; cleared when their account is erased
+  contentText    String? // title, caption or comment; never private messages
+  aiView         String? // what the AI saw, when it looked
+  openedBy       String // MEMBER | AI | TEAM
+  reportReasons  ReportReason[] // one per report
+  decision       String // REMOVED | KEPT | STRIKE
+  decisionReason ReportReason
+  decisionNote   String
+  decidedById    String?
+  decidedAt      DateTime       @default(now())
+  appealId       String?        @unique
+  appealText     String?
+  answer         String? // APPROVED | DENIED
+  answerReason   String? // see ANSWER_REASONS in the admin panel's lib/tickets.ts
+  answerNote     String?
+  answeredById   String?
+  answeredAt     DateTime?
+  teaches        Boolean        @default(true) // false for child safety, which must never become an example
+  ownerEmailedAt DateTime? // set by the nightly removal email
+
+  @@index([targetType, targetId])
+  @@index([decisionReason])
+  @@index([ownerId])
+  @@index([decidedAt])
 }

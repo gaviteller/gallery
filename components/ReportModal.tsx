@@ -5,15 +5,17 @@ import { trpc } from "@/components/providers"
 import Sheet from "@/components/Sheet"
 import type { ReportReason } from "@prisma/client"
 
+/** The list people choose from, in this order. The admin panel has the same one in lib/tickets.ts. */
 const REASON_LABELS: Record<ReportReason, string> = {
   SPAM: "Spam",
   HARASSMENT: "Harassment",
   HATE_SPEECH: "Hate Speech",
+  NUDITY: "Nudity / Sexual Content",
   GORE: "Gore / Graphic Violence",
   CSAM: "Child Safety",
   COPYRIGHT: "Copyright Violation",
   UNLABELLED_AI: "Unlabelled AI-Generated Content",
-  OTHER: "Other",
+  OTHER: "Something else is wrong with this",
 }
 
 /** Words for each thing that can be reported. */
@@ -37,8 +39,7 @@ interface ReportModalProps {
 }
 
 export default function ReportModal({ target, onClose, onReported }: ReportModalProps) {
-  const [reason, setReason] = useState<ReportReason>("SPAM")
-  const [notes, setNotes] = useState("")
+  const [reason, setReason] = useState<ReportReason | "">("")
   const [error, setError] = useState<string | null>(null)
   const [sent, setSent] = useState(false)
   const name = TARGET_NAMES[target.type]
@@ -61,9 +62,9 @@ export default function ReportModal({ target, onClose, onReported }: ReportModal
   const sending = reportPost.isPending || reportOther.isPending
 
   function send() {
-    const details = { reason, notes: notes.trim() || undefined }
-    if (target.type === "POST") reportPost.mutate({ postId: target.id, ...details })
-    else reportOther.mutate({ type: target.type, id: target.id, ...details })
+    if (!reason) return
+    if (target.type === "POST") reportPost.mutate({ postId: target.id, reason })
+    else reportOther.mutate({ type: target.type, id: target.id, reason })
   }
 
   if (sent) {
@@ -78,28 +79,17 @@ export default function ReportModal({ target, onClose, onReported }: ReportModal
   return (
     <Sheet title={`Report ${name}`} onClose={onClose}>
       {target.preview && <blockquote className="sheet-quote">{target.preview}</blockquote>}
-      <div className="sheet-options" role="radiogroup" aria-label="Reason">
-        {Object.entries(REASON_LABELS).map(([value, label]) => (
-          <button key={value} role="radio" aria-checked={reason === value} onClick={() => setReason(value as ReportReason)}>
-            {label}
-          </button>
-        ))}
-      </div>
-
       <label>
-        Notes (optional)
-        <textarea
-          value={notes}
-          onChange={(e) => setNotes(e.target.value)}
-          maxLength={500}
-          rows={3}
-          placeholder="Describe the issue…"
-        />
+        Reason
+        <select value={reason} onChange={(e) => setReason(e.target.value as ReportReason)}>
+          <option value="" disabled>Choose a reason</option>
+          {Object.entries(REASON_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+        </select>
       </label>
 
       {error && <p role="alert" className="sheet-error">{error}</p>}
 
-      <button className="sheet-primary" disabled={sending} onClick={send}>
+      <button className="sheet-primary" disabled={sending || !reason} onClick={send}>
         {sending ? "Sending…" : "Send report"}
       </button>
       <button onClick={onClose}>Cancel</button>

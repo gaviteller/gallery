@@ -129,7 +129,6 @@ export const reportRouter = router({
       type: z.enum(REPORT_TARGETS),
       id: z.string(),
       reason: z.nativeEnum(ReportReason),
-      notes: z.string().trim().max(500).optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const reporterId = ctx.session.user.id
@@ -147,7 +146,6 @@ export const reportRouter = router({
             reportedUserId: reported.userId,
             reporterId,
             reason: input.reason,
-            notes: input.notes || null,
             snapshot: reported.snapshot as unknown as Prisma.InputJsonValue,
           },
         })

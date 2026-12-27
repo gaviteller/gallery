@@ -336,7 +336,6 @@ export const postRouter = router({
     .input(z.object({
       postId: z.string(),
       reason: z.nativeEnum(ReportReason),
-      notes: z.string().max(500).optional(),
     }))
     .mutation(async ({ ctx, input }) => {
       const reporterId = ctx.session.user.id
@@ -365,7 +364,6 @@ export const postRouter = router({
             postId: input.postId,
             reporterId,
             reason: input.reason,
-            notes: input.notes ?? null,
           },
         })
       } catch (error: unknown) {
