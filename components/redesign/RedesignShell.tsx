@@ -90,6 +90,10 @@ export default function RedesignShell({ wrapperClass, children }: { wrapperClass
   const postIsOpen = !!post && pathname.endsWith(`/${post.id}`)
   const { data: account } = trpc.user.me.useQuery(undefined, { enabled: !!session })
 
+  // Deleted on another device: sign this one out too, so nobody keeps using an account that is about to be erased.
+  const accountDeleted = !!account?.deletionRequestedAt
+  useEffect(() => { if (accountDeleted) void signOut({ callbackUrl: "/signin" }) }, [accountDeleted])
+
   useEffect(() => {
     if (!toastMessage) return
     const timer = setTimeout(() => setToastMessage(""), 3500)

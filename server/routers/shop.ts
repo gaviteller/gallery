@@ -18,6 +18,7 @@ import { z } from "zod"
 import { after } from "next/server"
 import { router, protectedProcedure, publicProcedure } from "@/lib/trpc"
 import { TRPCError } from "@trpc/server"
+import { NOT_LEAVING } from "@/server/lib/account-deletion"
 import type { PrismaClient } from "@prisma/client"
 import { checkNotBanned } from "@/server/lib/ban"
 import { getBlockedUserIds, excludeIds } from "@/server/lib/blocks"
@@ -75,7 +76,7 @@ export const shopRouter = router({
 
       // Fetch one extra row to know whether there's another page.
       const listings = await ctx.prisma.shopItem.findMany({
-        where: { status: "ACTIVE", ...excludeIds("userId", blockedIds) },
+        where: { status: "ACTIVE", user: NOT_LEAVING, ...excludeIds("userId", blockedIds) },
         select: {
           ...LISTING_FIELDS,
           user: { select: { username: true, image: true, name: true, bannerImage: true } },
@@ -96,7 +97,7 @@ export const shopRouter = router({
     .input(z.object({ username: z.string() }))
     .query(async ({ ctx, input }) => {
       const seller = await ctx.prisma.user.findFirst({
-        where: { username: { equals: input.username, mode: "insensitive" } },
+        where: { username: { equals: input.username, mode: "insensitive" }, ...NOT_LEAVING },
         select: { id: true },
       })
       if (!seller) throw new TRPCError({ code: "NOT_FOUND" })
@@ -113,8 +114,8 @@ export const shopRouter = router({
   getById: publicProcedure
     .input(z.object({ id: z.string() }))
     .query(async ({ ctx, input }) => {
-      const listing = await ctx.prisma.shopItem.findUnique({
-        where: { id: input.id },
+      const listing = await ctx.prisma.shopItem.findFirst({
+        where: { id: input.id, user: NOT_LEAVING },
         select: { ...LISTING_FIELDS, user: { select: { username: true, image: true, name: true } } },
       })
       if (!listing) throw new TRPCError({ code: "NOT_FOUND" })
@@ -266,6 +267,11 @@ export const shopRouter = router({
     .mutation(async ({ ctx, input }) => {
       await checkNotBanned(ctx.prisma, ctx.session.user.id)
       await getOwnedListingStatus(ctx.prisma, input.id, ctx.session.user.id)
+      // Reported for child safety: hidden from everyone but kept as evidence, like posts (post.delete).
+      const childSafetyReports = await ctx.prisma.contentReport.count({
+        where: { targetType: "LISTING", targetId: input.id, reason: "CSAM", status: { not: "REVIEWED_KEPT" } },
+      })
+      if (childSafetyReports > 0) return ctx.prisma.shopItem.update({ where: { id: input.id }, data: { status: "REMOVED" } })
       return ctx.prisma.shopItem.delete({ where: { id: input.id } })
     }),
 
@@ -336,8 +342,8 @@ export const shopRouter = router({
       const buyerId = ctx.session.user.id
       await checkNotBanned(ctx.prisma, buyerId)
 
-      const listing = await ctx.prisma.shopItem.findUnique({
-        where: { id: input.itemId },
+      const listing = await ctx.prisma.shopItem.findFirst({
+        where: { id: input.itemId, user: NOT_LEAVING },
         select: {
           id: true, userId: true, title: true, image: true, price: true, status: true,
           user: { select: { stripeConnectId: true, username: true } },
@@ -379,7 +385,7 @@ export const shopRouter = router({
 
       const listingIds = input.items.map((cartItem) => cartItem.id)
       const listings = await ctx.prisma.shopItem.findMany({
-        where: { id: { in: listingIds }, status: "ACTIVE" },
+        where: { id: { in: listingIds }, status: "ACTIVE", user: NOT_LEAVING },
         select: { id: true, userId: true, title: true, image: true, price: true, user: { select: { stripeConnectId: true } } },
       })
 

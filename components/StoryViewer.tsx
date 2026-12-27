@@ -1,6 +1,8 @@
 "use client"
 import { useEffect, useRef, useState } from "react"
+import { Trash2 } from "lucide-react"
 import { trpc } from "@/components/providers"
+import Sheet from "@/components/Sheet"
 
 const STORY_DURATION_MS = 10_000
 
@@ -20,7 +22,13 @@ function timeAgo(date: Date): string {
   return `${Math.floor(seconds / 3600)}h ago`
 }
 
-export default function StoryViewer({ user, onClose }: { user: StoryUser; onClose: () => void }) {
+/** `own` adds the bin that deletes the story being shown. `onDeleted` lets the page refresh its list. */
+export default function StoryViewer({ user, own = false, onDeleted, onClose }: { user: StoryUser; own?: boolean; onDeleted?: () => void; onClose: () => void }) {
+  const [confirmingDelete, setConfirmingDelete] = useState(false)
+  const utils = trpc.useUtils()
+  const deleteStory = trpc.story.delete.useMutation({
+    onSuccess: () => { void utils.story.getFeed.invalidate(); onDeleted?.(); onClose() },
+  })
   const [index, setIndex] = useState(0)
   const [progress, setProgress] = useState(0) // 0–100
   const rafRef = useRef<number | null>(null)
@@ -37,6 +45,7 @@ export default function StoryViewer({ user, onClose }: { user: StoryUser; onClos
 
   // Auto-advance timer — resets on index change
   useEffect(() => {
+    if (confirmingDelete) return // wait while the pop-up is open
     setProgress(0)
     startRef.current = null
 
@@ -61,7 +70,7 @@ export default function StoryViewer({ user, onClose }: { user: StoryUser; onClos
     return () => { if (rafRef.current !== null) cancelAnimationFrame(rafRef.current) }
     // The timer restarts per story; onClose identity changing must not restart it.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [index, user.stories.length])
+  }, [index, user.stories.length, confirmingDelete])
 
   function prev(e: React.MouseEvent) {
     e.stopPropagation()
@@ -98,7 +107,7 @@ export default function StoryViewer({ user, onClose }: { user: StoryUser; onClos
         </div>
 
         {/* Header */}
-        <div className="absolute top-8 left-0 right-0 flex items-center gap-3 px-4">
+        <div className="absolute top-8 left-0 right-0 z-10 flex items-center gap-3 px-4">
           {user.image
             ? <img src={user.image} className="w-9 h-9 rounded-full object-cover" alt="" />
             : <div className="w-9 h-9 rounded-full flex items-center justify-center text-white font-bold text-sm" style={{ background: "linear-gradient(90deg, #FF3CAC, #784BA0, #2B86C5)" }}>
@@ -109,7 +118,12 @@ export default function StoryViewer({ user, onClose }: { user: StoryUser; onClos
             <p className="text-sm font-semibold text-white">@{user.username}</p>
             <p className="text-xs text-white/60">{timeAgo(story.createdAt)}</p>
           </div>
-          <button onClick={onClose} className="text-white/70 hover:text-white p-1">
+          {own && (
+            <button onClick={() => { deleteStory.reset(); setConfirmingDelete(true) }} className="text-white/70 hover:text-white p-2" aria-label="Delete story">
+              <Trash2 size={21} />
+            </button>
+          )}
+          <button onClick={onClose} className="text-white/70 hover:text-white p-2" aria-label="Close">
             <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
             </svg>
@@ -120,6 +134,16 @@ export default function StoryViewer({ user, onClose }: { user: StoryUser; onClos
         <button className="absolute left-0 top-0 w-1/3 h-full opacity-0" onClick={prev} aria-label="Previous" />
         <button className="absolute right-0 top-0 w-2/3 h-full opacity-0" onClick={next} aria-label="Next" />
       </div>
+      {confirmingDelete && (
+        <Sheet title="Delete this story?" onClose={() => setConfirmingDelete(false)}>
+          <p>You can’t undo this.</p>
+          {deleteStory.error && <p role="alert" className="sheet-error">{deleteStory.error.message}</p>}
+          <button className="sheet-danger" disabled={deleteStory.isPending} onClick={() => deleteStory.mutate({ id: story.id })}>
+            {deleteStory.isPending ? "Deleting…" : "Delete story"}
+          </button>
+          <button onClick={() => setConfirmingDelete(false)}>Keep it</button>
+        </Sheet>
+      )}
     </div>
   )
 }

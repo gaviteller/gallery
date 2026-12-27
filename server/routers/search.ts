@@ -8,6 +8,7 @@
 import { z } from "zod"
 import { router, publicProcedure } from "@/lib/trpc"
 import { getBlockedUserIds, excludeIds } from "@/server/lib/blocks"
+import { NOT_LEAVING } from "@/server/lib/account-deletion"
 
 export const searchRouter = router({
   /** Artists whose username or display name contains the text, A→Z by username. */
@@ -27,6 +28,7 @@ export const searchRouter = router({
           { name: { contains: input.query, mode: "insensitive" as const } },
         ],
         username: { not: null },
+        ...NOT_LEAVING,
         ...excludeIds("id", blockedIds),
       }
 
@@ -69,7 +71,7 @@ export const searchRouter = router({
 
       const where = {
         status: "PUBLISHED" as const,
-        user: { username: { not: null } },
+        user: { username: { not: null }, ...NOT_LEAVING },
         ...excludeIds("userId", blockedIds),
         OR: [
           { description: { contains: input.query, mode: "insensitive" as const } },
@@ -140,7 +142,7 @@ export const searchRouter = router({
       const where = {
         // Only live listings — never paused, removed, or held for moderation review.
         status: "ACTIVE",
-        user: { username: { not: null } },
+        user: { username: { not: null }, ...NOT_LEAVING },
         ...excludeIds("userId", blockedIds),
         OR: [
           { title: { contains: input.query, mode: "insensitive" as const } },

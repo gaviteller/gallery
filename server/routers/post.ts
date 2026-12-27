@@ -10,6 +10,7 @@
 import { z } from "zod"
 import { router, protectedProcedure, publicProcedure } from "@/lib/trpc"
 import { TRPCError } from "@trpc/server"
+import { NOT_LEAVING } from "@/server/lib/account-deletion"
 import { checkNotBanned } from "@/server/lib/ban"
 import { ReportReason, type PrismaClient } from "@prisma/client"
 import { sendPostFlaggedEmail } from "@/lib/email"
@@ -52,7 +53,7 @@ function visiblePostsFilter(profileUserId: string, viewerIsOwner: boolean) {
 /** Finds a user's id by username (case-insensitive), or throws NOT_FOUND. */
 async function getUserIdByUsername(prisma: PrismaClient, username: string): Promise<string> {
   const user = await prisma.user.findFirst({
-    where: { username: { equals: username, mode: "insensitive" } },
+    where: { username: { equals: username, mode: "insensitive" }, ...NOT_LEAVING },
     select: { id: true },
   })
   if (!user) throw new TRPCError({ code: "NOT_FOUND" })
@@ -122,7 +123,7 @@ export const postRouter = router({
       const posts = await ctx.prisma.post.findMany({
         where: {
           ...beforeSnapshot,
-          user: { username: { not: null } },
+          user: { username: { not: null }, ...NOT_LEAVING },
           OR: [
             { status: "PUBLISHED" },
             ...(viewerId ? [{ status: "PENDING_REVIEW" as const, userId: viewerId }] : []),
@@ -261,11 +262,11 @@ export const postRouter = router({
       const post = await ctx.prisma.post.findUnique({
         where: { id: input.id },
         include: {
-          user: { select: { id: true, username: true, name: true, image: true } },
+          user: { select: { id: true, username: true, name: true, image: true, deletionRequestedAt: true } },
           hashtags: { select: { tag: true } },
         },
       })
-      if (!post) throw new TRPCError({ code: "NOT_FOUND" })
+      if (!post || post.user.deletionRequestedAt) throw new TRPCError({ code: "NOT_FOUND" })
 
       const viewerIsOwner = ctx.session?.user?.id === post.userId
       const ownerCanStillSee =

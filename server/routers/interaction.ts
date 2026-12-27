@@ -8,6 +8,7 @@
 import { z } from "zod"
 import { after } from "next/server"
 import { TRPCError } from "@trpc/server"
+import { NOT_LEAVING } from "@/server/lib/account-deletion"
 import { router, protectedProcedure, publicProcedure } from "@/lib/trpc"
 import { checkNotBanned } from "@/server/lib/ban"
 import { refuseIfBlocked } from "@/server/lib/blocks"
@@ -112,12 +113,12 @@ export const interactionRouter = router({
             })
           : null,
         ctx.prisma.comment.findMany({
-          where: { postId: input.postId, parentId: null, hidden: false },
+          where: { postId: input.postId, parentId: null, hidden: false, user: NOT_LEAVING },
           orderBy: { createdAt: "asc" },
           select: {
             ...commentSelect,
             replies: {
-              where: { hidden: false },
+              where: { hidden: false, user: NOT_LEAVING },
               orderBy: { createdAt: "asc" },
               select: commentSelect,
             },

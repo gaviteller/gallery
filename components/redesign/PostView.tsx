@@ -45,6 +45,7 @@ export default function PostView({ postId, mode, previewImage, focusComment, onC
   const [text, setText] = useState("")
   const [replyTo, setReplyTo] = useState<{ id: string; username: string } | null>(null)
   const [menuOpen, setMenuOpen] = useState(false)
+  const [reportingComment, setReportingComment] = useState<{ id: string; preview: string } | null>(null)
   const [reporting, setReporting] = useState(false)
   const [confirmingDelete, setConfirmingDelete] = useState(false)
 
@@ -156,6 +157,7 @@ export default function PostView({ postId, mode, previewImage, focusComment, onC
           {comment._count.likes > 0 && <span>{comment._count.likes} {comment._count.likes === 1 ? "like" : "likes"}</span>}
           {session && <button onClick={() => { setReplyTo({ id: parentId, username: comment.user.username ?? "" }); inputRef.current?.focus() }}>Reply</button>}
           {session?.user?.username === comment.user.username && <button onClick={() => deleteComment.mutate({ id: comment.id })}>Delete</button>}
+          {session && session.user?.username !== comment.user.username && <button onClick={() => setReportingComment({ id: comment.id, preview: comment.text })}>Report</button>}
         </div>
       </div>
       <button className={`pv-comment-like ${comment.likedByMe ? "is-liked" : ""}`} aria-label={comment.likedByMe ? "Unlike comment" : "Like comment"} aria-pressed={comment.likedByMe} onClick={whenSignedIn(() => toggleCommentLike.mutate({ commentId: comment.id }))}>
@@ -245,7 +247,8 @@ export default function PostView({ postId, mode, previewImage, focusComment, onC
       </form>
 
       {confirmingDelete && <DeletePostDialog postId={postId} onClose={() => setConfirmingDelete(false)} onDeleted={afterDelete} />}
-      {reporting && <ReportModal postId={postId} onClose={() => setReporting(false)} onReported={() => { setReporting(false); toast("Thanks. Our team will take a look.") }} />}
+      {reportingComment && <ReportModal target={{ type: "COMMENT", ...reportingComment }} onClose={() => setReportingComment(null)} onReported={() => toast("Thanks. A moderator will look at it.")} />}
+      {reporting && <ReportModal target={{ type: "POST", id: postId }} onClose={() => setReporting(false)} onReported={() => { setReporting(false); toast("Thanks. Our team will take a look.") }} />}
     </article>
   )
 }

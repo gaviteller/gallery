@@ -12,6 +12,7 @@ import { useRouter } from "next/navigation"
 import { useSession } from "next-auth/react"
 import { ArrowLeft, MessageCircle, Plus, Search, Send, X } from "lucide-react"
 import { trpc } from "@/components/providers"
+import ReportModal from "@/components/ReportModal"
 import RedesignShell, { GallerySidebar, Avatar } from "./RedesignShell"
 
 function timeShort(date: Date | string): string {
@@ -88,6 +89,7 @@ function Thread({ id, userId }: { id: string; userId: string }) {
   const utils = trpc.useUtils()
   const endRef = useRef<HTMLDivElement>(null)
   const [text, setText] = useState("")
+  const [reporting, setReporting] = useState<{ id: string; preview: string } | null>(null)
   const { data: convo } = trpc.dm.getConversation.useQuery({ conversationId: id }, { retry: 0 })
   const { data: messages, isLoading, isError } = trpc.dm.getMessages.useQuery({ conversationId: id }, { refetchInterval: 8000, refetchIntervalInBackground: false, retry: 0 })
   const sendMessage = trpc.dm.send.useMutation({
@@ -116,7 +118,7 @@ function Thread({ id, userId }: { id: string; userId: string }) {
         {isLoading && <div className="thread-empty"><p>Loading…</p></div>}
         {messages && messages.length === 0 && <div className="thread-empty"><MessageCircle size={24} /><p>Send a message to start the conversation.</p></div>}
         {messages?.map((m) => (
-          <div className={`message ${m.senderId === userId ? "message-own" : ""}`} key={m.id}><p>{m.text}</p><span>{timeShort(m.createdAt)}{m.hidden && " · Not delivered"}</span></div>
+          <div className={`message ${m.senderId === userId ? "message-own" : ""}`} key={m.id}><p>{m.text}</p><span>{timeShort(m.createdAt)}{m.hidden && " · Not delivered"}{m.senderId !== userId && <button onClick={() => setReporting({ id: m.id, preview: m.text })}>Report</button>}</span></div>
         ))}
         <div ref={endRef} />
       </div>
@@ -127,6 +129,7 @@ function Thread({ id, userId }: { id: string; userId: string }) {
         </div>
         <p role="status">{sendMessage.error ? sendMessage.error.message : "Enter to send · Shift + Enter for a new line"}</p>
       </form>
+      {reporting && <ReportModal target={{ type: "DIRECT_MESSAGE", ...reporting }} onClose={() => setReporting(null)} />}
     </>
   )
 }

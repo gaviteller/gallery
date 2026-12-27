@@ -7,6 +7,7 @@
 import { z } from "zod"
 import { router, protectedProcedure, publicProcedure } from "@/lib/trpc"
 import { TRPCError } from "@trpc/server"
+import { NOT_LEAVING } from "@/server/lib/account-deletion"
 import type { PrismaClient } from "@prisma/client"
 import { sendPushToUser } from "@/lib/sendPush"
 import { refuseIfBlocked } from "@/server/lib/blocks"
@@ -108,7 +109,7 @@ export const followRouter = router({
       const mutualFollows = await ctx.prisma.follow.findMany({
         where: {
           followingId: target.id,
-          follower: { followers: { some: { followerId: viewerId } } },
+          follower: { ...NOT_LEAVING, followers: { some: { followerId: viewerId } } },
         },
         select: {
           follower: { select: { id: true, username: true, name: true, image: true } },

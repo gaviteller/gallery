@@ -12,6 +12,7 @@ import { z } from "zod"
 import { router, publicProcedure } from "@/lib/trpc"
 import type { CommissionStatus } from "@prisma/client"
 import { getBlockedUserIds } from "@/server/lib/blocks"
+import { NOT_LEAVING } from "@/server/lib/account-deletion"
 
 // ── Constants ─────────────────────────────────────────────────────────────────
 
@@ -104,7 +105,7 @@ export const discoveryRouter = router({
                 posts: {
                   where: {
                     status: "PUBLISHED",
-                    user: { bannedUntil: null },
+                    user: { bannedUntil: null, ...NOT_LEAVING },
                     ...(since ? { createdAt: { gte: since } } : {}),
                   },
                 },
@@ -153,6 +154,7 @@ export const discoveryRouter = router({
           username: { not: null },
           posts: { some: { status: "PUBLISHED" } },
           bannedUntil: null,
+          ...NOT_LEAVING,
           ...(hiddenUserIds.size > 0 ? { id: { notIn: [...hiddenUserIds] } } : {}),
         },
         select: CANDIDATE_SELECT,
@@ -175,6 +177,7 @@ export const discoveryRouter = router({
             username: { not: null },
             posts: { some: { status: "PUBLISHED" } },
             bannedUntil: null,
+          ...NOT_LEAVING,
             ...(hiddenUserIds.size > 0 ? { id: { notIn: [...hiddenUserIds] } } : {}),
           },
           select: CANDIDATE_SELECT,
@@ -215,7 +218,7 @@ export const discoveryRouter = router({
       const candidates = await ctx.prisma.post.findMany({
         where: {
           status: "PUBLISHED",
-          user: { username: { not: null }, bannedUntil: null },
+          user: { username: { not: null }, bannedUntil: null, ...NOT_LEAVING },
           ...(excludedAuthorIds.length > 0 ? { userId: { notIn: excludedAuthorIds } } : {}),
         },
         select: {

@@ -5,6 +5,7 @@ import { trpc } from "@/components/providers"
 import { useSession } from "next-auth/react"
 import Link from "next/link"
 import { useCart } from "@/lib/cart"
+import ReportModal from "@/components/ReportModal"
 import { PAYMENTS_LIVE, PAYMENTS_SOON } from "@/lib/payments"
 
 export default function ShopItemPage({
@@ -16,6 +17,7 @@ export default function ShopItemPage({
   const displayUsername = decodeURIComponent(username).replace(/^@/, "")
   const { data: session } = useSession()
   const { items: cartItems, dispatch } = useCart()
+  const [reporting, setReporting] = useState(false)
   const [checkoutError, setCheckoutError] = useState<string | null>(null)
 
   const { data: item, isLoading } = trpc.shop.getById.useQuery({ id: itemId })
@@ -182,6 +184,13 @@ export default function ShopItemPage({
               </button>
             </div>
           )}
+
+          {!isOwner && session && (
+            <button onClick={() => setReporting(true)} className="self-start text-sm py-2" style={{ color: "rgba(255,255,255,0.6)" }}>
+              Report listing
+            </button>
+          )}
+          {reporting && <ReportModal target={{ type: "LISTING", id: item.id, preview: item.title }} onClose={() => setReporting(false)} />}
 
           {/* Owner shortcut */}
           {isOwner && (

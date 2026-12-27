@@ -157,7 +157,9 @@ export default function PrivacyPage() {
           <ul style={listStyle}>
             <li><strong>Transaction records</strong> — kept for 7 years for legal and tax compliance</li>
             <li><strong>Moderation and strike history</strong> — kept indefinitely for platform safety</li>
-            <li><strong>Everything else</strong> — deleted when you delete your account</li>
+            <li><strong>Anything reported for child safety</strong> — kept as the law requires</li>
+            <li><strong>Finished commissions</strong> — kept for the other person, without your name, email or pictures</li>
+            <li><strong>Everything else</strong> — hidden when you delete your account in Settings, then erased 30 days later. Signing in before then brings it back</li>
           </ul>
         </div>
 

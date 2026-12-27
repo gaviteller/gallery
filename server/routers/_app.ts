@@ -26,6 +26,7 @@ import { blockRouter } from "./block"
 import { searchRouter } from "./search"
 import { discoveryRouter } from "./discovery"
 import { adRouter } from "./ad"
+import { reportRouter } from "./report"
 
 export const appRouter = router({
   ad: adRouter,                               // in-site ads (made in the admin Ads page)
@@ -33,7 +34,7 @@ export const appRouter = router({
   post: postRouter,                           // creating posts, home feed, profile posts
   follow: followRouter,                       // follow / unfollow, follower lists
   notification: notificationRouter,           // in-app notification bell
-  interaction: interactionRouter,             // likes, comments, reports
+  interaction: interactionRouter,             // likes, comments
   shop: shopRouter,                           // shop listings, cart checkout, orders
   commission: commissionRouter,               // commission requests and their full lifecycle
   commissionMessage: commissionMessageRouter, // messages inside a commission thread
@@ -44,6 +45,7 @@ export const appRouter = router({
   auth: authRouter,                           // signup, password reset
   block: blockRouter,                         // blocking users
   search: searchRouter,                       // the /search page results
+  report: reportRouter,                       // reporting comments, messages, profiles and listings
   discovery: discoveryRouter,                 // Rising Stars, For You, trending tags
 })
 

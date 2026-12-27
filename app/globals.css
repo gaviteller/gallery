@@ -233,12 +233,25 @@ dialog.sheet.sheet .sheet-primary { background: var(--grad); border: 0; font-wei
 dialog.sheet.sheet .sheet-danger { background: #c93a4b; border-color: #c93a4b; font-weight: 600; }
 dialog.sheet.sheet .sheet-error { color: #ff8f8f; }
 dialog.sheet.sheet label { display: grid; gap: 6px; font-size: 14px; }
+dialog.sheet.sheet input,
 dialog.sheet.sheet textarea {
   padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 11px;
   font-size: 16px; /* smaller text makes iPhones zoom in */
   resize: none;
+}
+dialog.sheet.sheet form { display: grid; gap: 12px; }
+/* The words being reported. */
+.sheet-quote {
+  max-height: 7.5em;
+  overflow-y: auto;
+  padding: 10px 12px;
+  background: #17162a;
+  border-radius: 11px;
+  font-size: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 .sheet-options { display: flex; flex-wrap: wrap; gap: 8px; }
 dialog.sheet.sheet .sheet-options button { min-height: 40px; padding: 0 12px; border-radius: 99px; font-size: 13px; }
@@ -247,3 +260,13 @@ dialog.sheet.sheet .sheet-options [aria-checked="true"] { background: #3a2358; b
 @media (min-width: 640px) {
   dialog.sheet { width: 420px; margin: auto; border-radius: 22px; }
 }
+
+/* ── Rows above the message box in a commission chat (components/CommissionTools.tsx) ── */
+.commission-tools { flex-shrink: 0; display: grid; gap: 8px; padding: 10px 14px; border-top: 1px solid var(--border); background: var(--nav); font-size: 13px; }
+.commission-tool { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.commission-tool > :first-child { flex: 1 1 150px; min-width: 0; }
+.commission-tool label { display: flex; align-items: center; gap: 8px; }
+.commission-tool input { flex: 1; min-width: 0; min-height: 40px; padding: 0 10px; background: var(--surface); color: var(--text); border: 1px solid var(--border); border-radius: 9px; font-size: 16px; color-scheme: dark; }
+.commission-tool button { min-height: 40px; padding: 0 14px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); color: var(--text); font-weight: 600; cursor: pointer; }
+.commission-tool button:disabled { opacity: 0.5; cursor: default; }
+.commission-tools [role="alert"] { color: #ff8f8f; }

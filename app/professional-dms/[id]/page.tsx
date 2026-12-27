@@ -6,6 +6,9 @@ import { useRouter } from "next/navigation"
 import { trpc } from "@/components/providers"
 import { uploadImage } from "@/lib/upload"
 import Avatar from "@/components/Avatar"
+import { dollars } from "@/lib/money"
+import CommissionTools, { dayToDeadline, tomorrow } from "@/components/CommissionTools"
+import ReportModal from "@/components/ReportModal"
 import { PAYMENTS_LIVE, PAYMENTS_SOON } from "@/lib/payments"
 
 function processImage(file: File): Promise<string> {
@@ -116,6 +119,7 @@ function CommissionThread({ id, userId }: { id: string; userId: string }) {
   const router = useRouter()
   const messagesEndRef = useRef<HTMLDivElement>(null)
   const [briefOpen, setBriefOpen] = useState(true)
+  const [reporting, setReporting] = useState<{ id: string; preview?: string } | null>(null)
 
   const { data: commission, isLoading } = trpc.commission.getById.useQuery({ id }, {
     refetchInterval: 8000,
@@ -214,7 +218,7 @@ function CommissionThread({ id, userId }: { id: string; userId: string }) {
   const otherParty = isArtist ? commission.buyer : commission.artist
   const isClosed = CLOSED.includes(commission.status)
   // A finished commission is closed for chat, but the buyer can still leave their one rating.
-  const canRate = isBuyer && commission.status === "COMPLETE" && commission.buyerRating === null
+  const canRate = isBuyer && commission.status === "COMPLETE" && commission.buyerRating === null && !commission.ratingReviewedAt
   const refPhotos = commission.referencePhotos as string[]
   const dropdownSelections = commission.dropdownSelections as Record<string, string>
   const heroBg = otherParty?.bannerImage
@@ -232,7 +236,7 @@ function CommissionThread({ id, userId }: { id: string; userId: string }) {
         </button>
         <div style={{ position: "absolute", top: 10, right: 12, display: "flex", alignItems: "center", gap: 8 }}>
           {commission.agreedPrice !== null && commission.agreedPrice !== undefined && (
-            <span style={{ fontSize: 13, fontWeight: 700, color: "white", fontFamily: "'Playfair Display',serif" }}>${commission.agreedPrice}</span>
+            <span style={{ fontSize: 13, fontWeight: 700, color: "white", fontFamily: "'Playfair Display',serif" }}>{dollars(commission.agreedPrice)}</span>
           )}
           <span style={{ fontSize: 9, fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase", padding: "3px 9px", borderRadius: 99, fontFamily: "Inter,sans-serif", ...(STATUS_STYLE[commission.status] ?? {}) }}>
             {statusLabel[commission.status] ?? commission.status}
@@ -240,6 +244,7 @@ function CommissionThread({ id, userId }: { id: string; userId: string }) {
         </div>
         <button
           onClick={() => router.push(`/@${otherParty?.username}`)}
+          disabled={!otherParty?.username}
           style={{ position: "absolute", bottom: 0, left: 0, right: 0, padding: "0 14px 9px", display: "flex", alignItems: "flex-end", gap: 9, background: "none", border: "none", cursor: "pointer", textAlign: "left" }}
         >
           <Avatar src={otherParty?.image} name={otherParty?.name} username={otherParty?.username} size={32} />
@@ -319,13 +324,18 @@ function CommissionThread({ id, userId }: { id: string; userId: string }) {
                     {msg.text}
                   </div>
                 )}
-                <p style={{ fontSize: 9, color: "rgba(107,95,136,0.6)", padding: "0 3px", fontFamily: "Inter,sans-serif" }}>{timeAgo(msg.createdAt)}</p>
+                <p style={{ fontSize: 9, color: "rgba(107,95,136,0.6)", padding: "0 3px", fontFamily: "Inter,sans-serif" }}>
+                  {timeAgo(msg.createdAt)}
+                  {!isMe && <button onClick={() => setReporting({ id: msg.id, preview: msg.text ?? undefined })} style={{ marginLeft: 8, padding: "4px 2px", fontSize: 11, color: "var(--muted)", background: "none", border: "none", cursor: "pointer" }}>Report</button>}
+                </p>
               </div>
             </div>
           )
         })}
         <div ref={messagesEndRef} />
       </div>
+
+      <CommissionTools commission={commission} isArtist={isArtist} />
 
       {/* Action bar — compact, status-specific */}
       {(!isClosed || canRate) && (
@@ -337,14 +347,14 @@ function CommissionThread({ id, userId }: { id: string; userId: string }) {
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
                 <div style={{ display: "flex", gap: 8 }}>
                   <input type="number" value={acceptPrice} onChange={e => setAcceptPrice(e.target.value)} placeholder="Price ($)" min="0" step="0.01" style={{ ...fieldStyle, flex: 1 }} />
-                  <input type="date" value={acceptDeadline} onChange={e => setAcceptDeadline(e.target.value)} min={new Date().toISOString().split("T")[0]} style={{ ...fieldStyle, flex: 1 }} />
+                  <input type="date" value={acceptDeadline} onChange={e => setAcceptDeadline(e.target.value)} min={tomorrow()} style={{ ...fieldStyle, flex: 1 }} />
                 </div>
                 {acceptError && <p style={{ fontSize: 11, color: "#f87171", fontFamily: "Inter,sans-serif" }}>{acceptError}</p>}
                 <div style={{ display: "flex", gap: 8 }}>
                   <button
                     onClick={() => {
                       const price = parseFloat(acceptPrice)
-                      if (!isNaN(price) && price > 0 && acceptDeadline) acceptMutation.mutate({ id, price, deadline: new Date(acceptDeadline).toISOString() })
+                      if (!isNaN(price) && price > 0 && acceptDeadline) acceptMutation.mutate({ id, price, deadline: dayToDeadline(acceptDeadline) })
                     }}
                     disabled={acceptMutation.isPending || !acceptPrice || parseFloat(acceptPrice) <= 0 || !acceptDeadline}
                     style={{ ...actionBtn, flex: 1, opacity: (!acceptPrice || parseFloat(acceptPrice) <= 0 || !acceptDeadline) ? 0.5 : 1 }}
@@ -369,11 +379,11 @@ function CommissionThread({ id, userId }: { id: string; userId: string }) {
             <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
               {PAYMENTS_LIVE ? (
                 <button onClick={() => confirmPaymentMutation.mutate({ id })} disabled={confirmPaymentMutation.isPending} style={{ ...actionBtn, flex: 1 }}>
-                  {confirmPaymentMutation.isPending ? "Processing…" : `Confirm payment · $${commission.agreedPrice}`}
+                  {confirmPaymentMutation.isPending ? "Processing…" : `Confirm payment · ${dollars(commission.agreedPrice ?? 0)}`}
                 </button>
               ) : (
                 <p style={{ flex: 1, fontSize: 11, color: "var(--muted)", fontFamily: "Inter,sans-serif" }}>
-                  <span style={{ color: "var(--text)", fontWeight: 600 }}>{PAYMENTS_SOON}.</span> Your request is accepted at ${commission.agreedPrice}. You can keep chatting here until then.
+                  <span style={{ color: "var(--text)", fontWeight: 600 }}>{PAYMENTS_SOON}.</span> Your request is accepted at {dollars(commission.agreedPrice ?? 0)}. You can keep chatting here until then.
                 </p>
               )}
               <button onClick={() => { if (confirm("Cancel this commission?")) cancelMutation.mutate({ id }) }} disabled={cancelMutation.isPending} style={dangerBtn}>Cancel</button>
@@ -382,7 +392,7 @@ function CommissionThread({ id, userId }: { id: string; userId: string }) {
           {isArtist && commission.status === "ACCEPTED" && (
             <p style={{ fontSize: 11, color: "var(--muted)", fontFamily: "Inter,sans-serif" }}>
               {PAYMENTS_LIVE
-                ? <>Waiting on buyer to confirm payment of <span style={{ color: "var(--text)", fontWeight: 600 }}>${commission.agreedPrice}</span>.</>
+                ? <>Waiting on buyer to confirm payment of <span style={{ color: "var(--text)", fontWeight: 600 }}>{dollars(commission.agreedPrice ?? 0)}</span>.</>
                 : <><span style={{ color: "var(--text)", fontWeight: 600 }}>{PAYMENTS_SOON}.</span> The buyer hasn’t paid yet, so don’t start the work.</>}
             </p>
           )}
@@ -489,6 +499,8 @@ function CommissionThread({ id, userId }: { id: string; userId: string }) {
           </button>
         </div>
       )}
+
+      {reporting && <ReportModal target={{ type: "COMMISSION_MESSAGE", ...reporting }} onClose={() => setReporting(null)} />}
 
       {/* Dispute modal */}
       {showDisputeModal && (

@@ -20,6 +20,9 @@ export function notificationText(n: NotificationLike): string {
     commission_disputed: "opened a dispute on your commission",
     commission_deadline_set: "set a deadline for your commission",
     commission_deadline_updated: "updated the commission deadline",
+    commission_price_changed: "changed the price of your commission",
+    commission_dispute_decided: "A moderator decided a dispute on your commission.",
+    commission_rating_reviewed: "A moderator reviewed a rating.",
     commission_deadline_approaching: "A commission deadline is coming up.",
     ban: "Your account has been suspended.",
     lift_ban: "Your account suspension has been lifted.",
@@ -42,17 +45,20 @@ export function notificationText(n: NotificationLike): string {
 /** Removals the person can appeal. */
 const REMOVED_POST = ["post_removed_tos", "post_removed_moderator", "post_auto_removed"]
 
+/** About a commission, but sent by Gallery and not by the other person. */
+const COMMISSION_NOTICES = ["commission_deadline_approaching", "commission_dispute_decided", "commission_rating_reviewed"]
+
 /** True when the notification is from another member. Everything else is from Gallery itself. */
 export function isFromMember(type: string): boolean {
   const prefix = type.split(":")[0]
-  return ["follow", "like", "comment", "dm"].includes(prefix) || (prefix.startsWith("commission_") && prefix !== "commission_deadline_approaching")
+  return ["follow", "like", "comment", "dm"].includes(prefix) || (prefix.startsWith("commission_") && !COMMISSION_NOTICES.includes(prefix))
 }
 
 /** Where tapping a notification goes. Likes and comments open the viewer's own post, so they need the viewer's username. */
 export function notificationLink(n: NotificationLike, viewerUsername?: string | null): string | null {
   const [prefix, id] = n.type.split(":")
   if (REMOVED_POST.includes(prefix)) return "/appeal"
-  if (prefix === "commission_deadline_approaching" && id) return `/professional-dms/${id}`
+  if (COMMISSION_NOTICES.includes(prefix) && id) return `/professional-dms/${id}`
   if (!n.fromUser) return null
   if (prefix === "follow") return `/@${n.fromUser.username}`
   if (prefix === "like" || prefix === "comment") return viewerUsername && id ? `/@${viewerUsername}/${id}` : null

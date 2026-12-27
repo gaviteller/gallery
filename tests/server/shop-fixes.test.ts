@@ -15,7 +15,7 @@ import { scanShopItem } from "@/lib/ai-scan"
 const createCaller = createCallerFactory(appRouter)
 const db = {
   user: { findUnique: vi.fn().mockResolvedValue({ bannedUntil: null }) },
-  shopItem: { findUnique: vi.fn(), findMany: vi.fn(), update: vi.fn().mockResolvedValue({ id: "i1" }) },
+  shopItem: { findUnique: vi.fn(), findFirst: vi.fn(), findMany: vi.fn(), update: vi.fn().mockResolvedValue({ id: "i1" }) },
 }
 const asViewer = (id: string | null) => createCaller({ session: id ? ({ user: { id } } as never) : null, prisma: db as never })
 
@@ -24,12 +24,12 @@ beforeEach(() => vi.clearAllMocks())
 describe("shop.getById visibility", () => {
   it("hides removed / under-review / paused listings from other people", async () => {
     for (const status of ["REMOVED", "PENDING_REVIEW", "PAUSED"]) {
-      db.shopItem.findUnique.mockResolvedValueOnce({ id: "i1", userId: "seller", status })
+      db.shopItem.findFirst.mockResolvedValueOnce({ id: "i1", userId: "seller", status })
       await expect(asViewer("buyer").shop.getById({ id: "i1" })).rejects.toThrow()
     }
   })
   it("the seller can still open their own hidden listing", async () => {
-    db.shopItem.findUnique.mockResolvedValueOnce({ id: "i1", userId: "seller", status: "PENDING_REVIEW" })
+    db.shopItem.findFirst.mockResolvedValueOnce({ id: "i1", userId: "seller", status: "PENDING_REVIEW" })
     await expect(asViewer("seller").shop.getById({ id: "i1" })).resolves.toBeTruthy()
   })
 })
@@ -64,7 +64,7 @@ describe("shop.togglePause", () => {
 
 describe("checkout product images", () => {
   it("only sends Stripe web-link images, not inline base64 data", async () => {
-    db.shopItem.findUnique.mockResolvedValueOnce({
+    db.shopItem.findFirst.mockResolvedValueOnce({
       id: "i1", userId: "seller", title: "Print", image: "data:image/png;base64,AAAA", price: 10, status: "ACTIVE",
       user: { stripeConnectId: "acct_1", username: "seller" },
     })

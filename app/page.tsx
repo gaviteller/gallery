@@ -162,7 +162,7 @@ function FeedColumn() {
 
       {reportingPostId && (
         <ReportModal
-          postId={reportingPostId}
+          target={{ type: "POST", id: reportingPostId }}
           onClose={() => setReportingPostId(null)}
           onReported={() => { setReportingPostId(null); utils.post.getFeed.invalidate() }}
         />

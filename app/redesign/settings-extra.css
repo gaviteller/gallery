@@ -39,3 +39,6 @@
 }
 .gx-settings .appearance-swatches button[aria-checked="true"] { border-color: var(--pink); color: #fff; }
 .gx-settings .appearance-swatches i { width: 14px; height: 14px; border-radius: 50%; }
+
+.gx-settings .settings-delete-account { color: #ff9a9a; }
+.gx-settings .settings-note + .settings-fields { margin-top: 10px; }

@@ -65,7 +65,7 @@ function CommissionRow({ commission, otherParty, role }: {
             {role === "artist" ? "client" : "commissioned"}
           </span>
         </div>
-        {otherParty?.name && (
+        {otherParty?.name && otherParty.username && (
           <p style={{ fontSize: 11, color: "var(--muted)", fontFamily: "Inter,sans-serif" }}>@{otherParty.username}</p>
         )}
         <p style={{ fontSize: 10, color: "rgba(107,95,136,0.6)", marginTop: 1, fontFamily: "Inter,sans-serif" }}>{timeAgo(commission.updatedAt)}</p>

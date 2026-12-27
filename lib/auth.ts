@@ -164,8 +164,12 @@ export const authOptions: NextAuthOptions = {
         // Fetch ban status at sign-in time
         const dbUser = await prisma.user.findUnique({
           where: { id: token.sub! },
-          select: { bannedUntil: true },
+          select: { bannedUntil: true, deletionRequestedAt: true },
         })
+        // Signing in within 30 days of deleting the account brings everything back.
+        if (dbUser?.deletionRequestedAt) {
+          await prisma.user.update({ where: { id: token.sub! }, data: { deletionRequestedAt: null } })
+        }
         token.bannedUntil = dbUser?.bannedUntil?.toISOString() ?? null
       }
       // Strip fields NextAuth adds by default that we don't need in the cookie

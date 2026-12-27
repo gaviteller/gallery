@@ -22,6 +22,7 @@ import { galleryThemes, getSeasonalTheme, type ThemeId } from "@/components/rede
 import { useThemePreference } from "@/components/redesign/useGalleryTheme"
 import { trpc } from "@/components/providers"
 import { uploadImage } from "@/lib/upload"
+import DeleteAccountDialog from "@/components/DeleteAccountDialog"
 import RedesignShell, { GallerySidebar, Avatar } from "@/components/redesign/RedesignShell"
 
 const SECTIONS = [
@@ -390,6 +391,10 @@ function AccountSettings({ email, sellingEnabled }: { email: string | null; sell
   const [confirm, setConfirm] = useState("")
   const changePassword = trpc.user.changePassword.useMutation({ onSuccess: () => { setCurrent(""); setNext(""); setConfirm("") } })
   const mismatch = !!confirm && next !== confirm
+  const [newEmail, setNewEmail] = useState("")
+  const [emailPassword, setEmailPassword] = useState("")
+  const [deletingAccount, setDeletingAccount] = useState(false)
+  const changeEmail = trpc.user.changeEmail.useMutation({ onSuccess: () => { setNewEmail(""); setEmailPassword(""); void utils.user.me.invalidate() } })
 
   return (
     <div className="settings-toggles">
@@ -397,6 +402,13 @@ function AccountSettings({ email, sellingEnabled }: { email: string | null; sell
         checked={sellingEnabled} disabled={setSelling.isPending} onChange={(on) => setSelling.mutate({ enabled: on })} />
       <h3 className="settings-subheading">Email</h3>
       <p className="settings-note">{email ?? "No email on this account."}</p>
+      <form className="settings-fields" onSubmit={(e) => { e.preventDefault(); if (newEmail && emailPassword) changeEmail.mutate({ email: newEmail, password: emailPassword }) }}>
+        <label>New email<input type="email" autoComplete="email" value={newEmail} onChange={(e) => setNewEmail(e.target.value)} /></label>
+        <label>Your password<input type="password" autoComplete="current-password" value={emailPassword} onChange={(e) => setEmailPassword(e.target.value)} /></label>
+        {changeEmail.error && <p className="settings-error wide-field" role="alert">{changeEmail.error.message.startsWith("[") ? "Enter a valid email address." : changeEmail.error.message}</p>}
+        {changeEmail.isSuccess && <p className="settings-note wide-field" role="status"><Check size={14} /> Email changed.</p>}
+        <div className="wide-field"><button className="settings-primary" disabled={!newEmail.trim() || !emailPassword || changeEmail.isPending}>{changeEmail.isPending ? "Changing…" : "Change email"}</button></div>
+      </form>
       <h3 className="settings-subheading">Change password</h3>
       <form className="settings-fields" onSubmit={(e) => { e.preventDefault(); if (!mismatch && next.length >= 8) changePassword.mutate({ currentPassword: current, newPassword: next }) }}>
         <label className="wide-field">Current password<input type="password" autoComplete="current-password" value={current} onChange={(e) => setCurrent(e.target.value)} /></label>
@@ -410,6 +422,8 @@ function AccountSettings({ email, sellingEnabled }: { email: string | null; sell
       <h3 className="settings-subheading">Legal</h3>
       <p className="settings-note"><Link href="/terms">Terms of Service</Link> · <Link href="/privacy">Privacy Policy</Link> · <Link href="/dmca">DMCA / Copyright</Link></p>
       <div><button type="button" className="settings-secondary" onClick={() => signOut({ callbackUrl: "/signin" })}>Sign out</button></div>
+      <div><button type="button" className="settings-text-button settings-delete-account" onClick={() => setDeletingAccount(true)}>Delete your account</button></div>
+      {deletingAccount && <DeleteAccountDialog onClose={() => setDeletingAccount(false)} />}
     </div>
   )
 }

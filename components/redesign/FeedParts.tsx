@@ -85,7 +85,7 @@ export function StoriesPanel() {
           )
         })}
       </div>
-      {viewing && <StoryViewer user={viewing} onClose={() => { setViewing(null); utils.story.getFeed.invalidate() }} />}
+      {viewing && <StoryViewer user={viewing} own={!!me && viewing.username === me.username} onClose={() => { setViewing(null); utils.story.getFeed.invalidate() }} />}
     </section>
   )
 }

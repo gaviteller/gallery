@@ -34,7 +34,8 @@ function parseDataUrl(value: string): { mime: string; base64: string } | null {
   return { mime, base64: value.slice(comma + 1) }
 }
 
-const hashOf = (value: string) => createHash("sha1").update(value).digest("hex").slice(0, 32)
+/** The name a base64 picture is saved under in ImageBlob. */
+export const imageHash = (value: string) => createHash("sha1").update(value).digest("hex").slice(0, 32)
 
 /** Swaps every base64 picture inside `data` (deeply) for its /api/img link. */
 export async function linkImages<T>(prisma: PrismaClient, data: T): Promise<T> {
@@ -42,7 +43,7 @@ export async function linkImages<T>(prisma: PrismaClient, data: T): Promise<T> {
   const seen = new WeakSet<object>()
   const collect = (v: unknown) => {
     if (typeof v === "string") {
-      if (v.startsWith("data:image/") && !found.has(v) && parseDataUrl(v)) found.set(v, hashOf(v))
+      if (v.startsWith("data:image/") && !found.has(v) && parseDataUrl(v)) found.set(v, imageHash(v))
       return
     }
     if (!v || typeof v !== "object" || v instanceof Date || seen.has(v)) return

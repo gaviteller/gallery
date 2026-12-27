@@ -393,7 +393,8 @@ export default function TermsContent() {
           <BulletList items={[
             "Financial and transaction records: retained for 7 years for legal and tax compliance",
             "Strike history: retained indefinitely, tied to your email address, for platform safety and abuse prevention purposes",
-            "Deleted content: retained for 12 months after deletion for legal purposes, then permanently purged",
+            "Deleted accounts: hidden right away and permanently erased after 30 days, unless you sign in again before then. Finished commissions are kept for the other person without your name, email or pictures",
+            "Anything reported for child safety: retained as the law requires",
             "Inactive accounts: retained indefinitely unless you request deletion",
           ]} />
         </Sub>
@@ -401,7 +402,7 @@ export default function TermsContent() {
           <p className="mb-2">You may at any time:</p>
           <BulletList items={[
             "Request a download of all personal data Gallery holds about you",
-            "Request deletion of your account and personal data. Financial records, strike history, and any data required for legal compliance will be retained as outlined above.",
+            "Delete your account and personal data in Settings. Financial records, strike history, and any data required for legal compliance will be retained as outlined above.",
           ]} />
           <p className="mt-2">EU users have additional rights under GDPR including the right to access, correct, restrict, and object to processing of their data. Users in California, Israel, and Japan have equivalent rights under applicable local law.</p>
         </Sub>

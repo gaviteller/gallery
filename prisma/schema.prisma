@@ -86,6 +86,8 @@ model User {
   banEvasionFlag            Boolean                      @default(false)
   adTargetingOptOut         Boolean                      @default(false)
   dateOfBirth               DateTime?
+  // Set when the person deletes their account: hidden at once, erased after 30 days, cleared if they sign in again.
+  deletionRequestedAt       DateTime?
   accounts                  Account[]
   reviewedAppeals           Appeal[]                     @relation("ReviewedAppeals")
   submittedAppeals          Appeal[]                     @relation("SubmittedAppeals")
@@ -122,6 +124,7 @@ model User {
   receivedStrikes           Strike[]                     @relation("ReceivedStrikes")
 
   @@index([normalizedEmail])
+  @@index([deletionRequestedAt])
 }
 
 model Follow {
@@ -396,6 +399,7 @@ model Commission {
   cancelledBy               String?
   disputedAt                DateTime?
   ratingFlagged             Boolean                 @default(false)
+  ratingReviewedAt          DateTime? // set once a moderator decides on a flagged rating
   artist                    User                    @relation("ArtistCommissions", fields: [artistId], references: [id], onDelete: Cascade)
   buyer                     User                    @relation("BuyerCommissions", fields: [buyerId], references: [id], onDelete: Cascade)
   messages                  ProfessionalMessage[]
@@ -715,16 +719,36 @@ model ImageBlob {
 /// Our own simple stand-in for an error-tracking service (no outside account needed).
 /// Repeats of the same error on the same page within a day bump `count` instead of adding rows.
 model ErrorLog {
-  id        String    @id @default(cuid())
-  createdAt DateTime  @default(now())
-  lastSeen  DateTime  @default(now())
-  count     Int       @default(1)
-  source    String    // "server" | "browser"
+  id        String   @id @default(cuid())
+  createdAt DateTime @default(now())
+  lastSeen  DateTime @default(now())
+  count     Int      @default(1)
+  source    String // "server" | "browser"
   message   String
   stack     String?
-  path      String?   // page or API path where it happened
-  userId    String?   // signed-in person, if any
-  resolved  Boolean   @default(false)
+  path      String? // page or API path where it happened
+  userId    String? // signed-in person, if any
+  resolved  Boolean  @default(false)
 
   @@index([lastSeen])
+}
+
+/// A report on anything that isn't a post (posts use Report). The people are plain ids, not links,
+/// and `snapshot` is a copy of what was reported, so the evidence outlives the content and the accounts.
+model ContentReport {
+  id             String       @id @default(cuid())
+  targetType     String // COMMENT | DIRECT_MESSAGE | COMMISSION_MESSAGE | PROFILE | LISTING
+  targetId       String
+  reportedUserId String
+  reporterId     String?
+  reason         ReportReason
+  notes          String?
+  snapshot       Json // see ReportSnapshot in server/routers/report.ts
+  status         ReportStatus @default(PENDING)
+  createdAt      DateTime     @default(now())
+  reviewedAt     DateTime?
+
+  @@unique([targetType, targetId, reporterId])
+  @@index([status])
+  @@index([reportedUserId])
 }

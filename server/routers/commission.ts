@@ -23,6 +23,8 @@ import { z } from "zod"
 import { after } from "next/server"
 import { router, protectedProcedure, publicProcedure } from "@/lib/trpc"
 import { TRPCError } from "@trpc/server"
+import { dollars } from "@/lib/money"
+import { NOT_LEAVING } from "@/server/lib/account-deletion"
 import { Prisma, type PrismaClient } from "@prisma/client"
 import { computeTier } from "@/server/lib/trustScore"
 import { sendPushToUser } from "@/lib/sendPush"
@@ -65,6 +67,7 @@ const COMMISSION_CORE_FIELDS = {
   disputedAt: true,
   buyerRating: true,
   ratingFlagged: true,
+  ratingReviewedAt: true,
   displayAsExample: true,
   displayPermissionAnswered: true,
   artistFeedShareOffered: true,
@@ -85,6 +88,7 @@ function availableArtistFilter() {
     sellingEnabled: true,
     commissionFeatureDisabled: false,
     username: { not: null },
+    ...NOT_LEAVING,
     OR: [{ bannedUntil: null }, { bannedUntil: { lt: new Date() } }],
   }
 }
@@ -119,7 +123,7 @@ export const commissionRouter = router({
     .input(z.object({ username: z.string() }))
     .query(async ({ ctx, input }) => {
       const user = await ctx.prisma.user.findFirst({
-        where: { username: { equals: input.username, mode: "insensitive" } },
+        where: { username: { equals: input.username, mode: "insensitive" }, ...NOT_LEAVING },
         select: {
           id: true,
           username: true,
@@ -214,7 +218,7 @@ export const commissionRouter = router({
     .input(z.object({ username: z.string() }))
     .query(async ({ ctx, input }) => {
       const artist = await ctx.prisma.user.findFirst({
-        where: { username: { equals: input.username, mode: "insensitive" } },
+        where: { username: { equals: input.username, mode: "insensitive" }, ...NOT_LEAVING },
         select: { id: true },
       })
       if (!artist) throw new TRPCError({ code: "NOT_FOUND" })
@@ -294,10 +298,10 @@ export const commissionRouter = router({
         where: { id: input.artistId },
         select: {
           email: true, username: true, name: true, commissionStatus: true,
-          sellingEnabled: true, commissionFeatureDisabled: true, bannedUntil: true,
+          sellingEnabled: true, commissionFeatureDisabled: true, bannedUntil: true, deletionRequestedAt: true,
         },
       })
-      if (!artist) throw new TRPCError({ code: "NOT_FOUND", message: "Artist not found" })
+      if (!artist || artist.deletionRequestedAt) throw new TRPCError({ code: "NOT_FOUND", message: "Artist not found" })
       const block = await ctx.prisma.block.findFirst({
         where: {
           OR: [
@@ -515,16 +519,30 @@ export const commissionRouter = router({
 
   /** Artist changes the agreed price before the buyer has paid. */
   updatePrice: protectedProcedure
-    .input(z.object({ id: z.string(), price: z.number().positive() }))
+    .input(z.object({ id: z.string(), price: z.number().positive().max(1_000_000).multipleOf(0.01) }))
     .mutation(async ({ ctx, input }) => {
       const commission = await findCommission(ctx.prisma, input.id)
       if (!commission) throw new TRPCError({ code: "NOT_FOUND" })
       if (commission.artistId !== ctx.session.user.id) throw new TRPCError({ code: "FORBIDDEN" })
       if (commission.status !== "ACCEPTED") throw new TRPCError({ code: "BAD_REQUEST", message: "Can only update price on accepted commissions" })
-      return ctx.prisma.commission.update({
-        where: { id: input.id },
+      if (commission.agreedPrice === input.price) return { price: input.price }
+
+      // "status" is checked again here so the price can't change in the moment the buyer pays.
+      const changed = await ctx.prisma.commission.updateMany({
+        where: { id: input.id, status: "ACCEPTED" },
         data: { agreedPrice: input.price },
       })
+      if (changed.count === 0) throw new TRPCError({ code: "BAD_REQUEST", message: "The buyer has already paid." })
+      const was = commission.agreedPrice === null ? "" : ` from ${dollars(commission.agreedPrice)}`
+      await ctx.prisma.$transaction([
+        ctx.prisma.professionalMessage.create({
+          data: { commissionId: input.id, senderId: ctx.session.user.id, text: `Price changed${was} to ${dollars(input.price)}.`, isSystem: true },
+        }),
+        ctx.prisma.notification.create({
+          data: { userId: commission.buyerId, fromUserId: ctx.session.user.id, type: `commission_price_changed:${input.id}` },
+        }),
+      ])
+      return { price: input.price }
     }),
 
   /** Artist sets or changes the deadline on an open commission; resets the 48h reminder. */
@@ -544,6 +562,7 @@ export const commissionRouter = router({
       if (CLOSED.includes(commission.status)) throw new TRPCError({ code: "BAD_REQUEST", message: "Commission is closed" })
 
       const newDeadline = new Date(input.deadline)
+      if (newDeadline <= new Date()) throw new TRPCError({ code: "BAD_REQUEST", message: "Deadline must be in the future" })
       const isUpdate = commission.deadline !== null
       const formatted = newDeadline.toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric" })
 
@@ -849,7 +868,8 @@ export const commissionRouter = router({
       if (!commission) throw new TRPCError({ code: "NOT_FOUND" })
       if (commission.buyerId !== ctx.session.user.id) throw new TRPCError({ code: "FORBIDDEN" })
       if (commission.status !== "COMPLETE") throw new TRPCError({ code: "BAD_REQUEST", message: "Commission is not complete" })
-      if (commission.buyerRating !== null) throw new TRPCError({ code: "BAD_REQUEST", message: "Already rated" })
+      // A rating a moderator removed can't simply be given again.
+      if (commission.buyerRating !== null || commission.ratingReviewedAt) throw new TRPCError({ code: "BAD_REQUEST", message: "Already rated" })
       return ctx.prisma.commission.update({
         where: { id: input.id },
         data: { buyerRating: input.rating },
@@ -877,7 +897,7 @@ export const commissionRouter = router({
           data: {
             commissionId: input.id,
             senderId: viewerId,
-            text: "Artist has flagged this rating as potentially retaliatory. The rating has been queued for human review.",
+            text: "Artist says this rating is unfair. A moderator will review it.",
             isSystem: true,
           },
         }),
@@ -952,7 +972,7 @@ export const commissionRouter = router({
     .input(z.object({ username: z.string() }))
     .query(async ({ ctx, input }) => {
       const artist = await ctx.prisma.user.findFirst({
-        where: { username: { equals: input.username, mode: "insensitive" } },
+        where: { username: { equals: input.username, mode: "insensitive" }, ...NOT_LEAVING },
         select: { id: true, bannedUntil: true },
       })
       if (!artist) throw new TRPCError({ code: "NOT_FOUND" })
@@ -1017,7 +1037,7 @@ export const commissionRouter = router({
     .input(z.object({ username: z.string() }))
     .query(async ({ ctx, input }) => {
       const user = await ctx.prisma.user.findFirst({
-        where: { username: { equals: input.username, mode: "insensitive" } },
+        where: { username: { equals: input.username, mode: "insensitive" }, ...NOT_LEAVING },
         select: { id: true },
       })
       if (!user) return []

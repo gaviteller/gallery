@@ -59,6 +59,7 @@
 .gx-messages .message { max-width: min(85%, 530px); border-radius: 11px 11px 11px 3px; border: 1px solid #493455; background: #22192d; padding: 9px 12px; color: #f5eaf9; }
 .gx-messages .message-own { align-self: flex-end; border-radius: 11px 11px 3px 11px; border-color: #67477e; background: linear-gradient(120deg,hsl(var(--gx-secondary-h, 276.9) var(--gx-secondary-s, 35.1%) 21.8%),#262744); }
 .gx-messages .message p { margin: 0; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 13px; }
+.gx-messages .message > span button { padding: 4px; color: inherit; font-size: 11px; text-decoration: underline; }
 .gx-messages .message > span { margin-top: 5px; display: flex; align-items: center; gap: 5px; justify-content: flex-end; color: #c6aed4; font-size: 10px; }
 .gx-messages .message-composer { padding: 12px 15px 10px; border-top: 1px solid #382b45; background: #191524; }
 .gx-messages .composer-row { display: flex; align-items: center; gap: 9px; }

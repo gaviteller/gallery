@@ -13,11 +13,14 @@
 import { toStoredImage } from "@/lib/image-links"
 import { z } from "zod"
 import { after } from "next/server"
+import type { PrismaClient } from "@prisma/client"
 import bcrypt from "bcryptjs"
 import { router, publicProcedure, protectedProcedure } from "@/lib/trpc"
 import { TRPCError } from "@trpc/server"
 import { scanAvatar, scanProfileText } from "@/lib/ai-scan"
 import { getBlockedUserIds, excludeIds } from "@/server/lib/blocks"
+import { NOT_LEAVING, OPEN_COMMISSION_STATUSES } from "@/server/lib/account-deletion"
+import { runBanEvasionCheck } from "@/lib/auth"
 import { REMOVAL_GRACE_CUTOFF } from "@/lib/removal"
 
 const PASSWORD_HASH_ROUNDS = 12
@@ -54,7 +57,21 @@ const OWN_ACCOUNT_FIELDS = {
   bannedUntil: true,
   banReason: true,
   commissionFeatureDisabled: true,
+  deletionRequestedAt: true,
 } as const
+
+/** Throws unless this is the account's password. Returns the few fields the callers need. */
+async function checkOwnPassword(prisma: PrismaClient, userId: string, password: string) {
+  const account = await prisma.user.findUnique({
+    where: { id: userId },
+    select: { password: true, email: true, isAdmin: true, isModerator: true },
+  })
+  if (!account?.password) throw new TRPCError({ code: "BAD_REQUEST", message: "No password set on this account." })
+  if (!(await bcrypt.compare(password, account.password))) {
+    throw new TRPCError({ code: "UNAUTHORIZED", message: "Password is incorrect." })
+  }
+  return account
+}
 
 export const userRouter = router({
   /** The logged-in user's own account (Settings page). */
@@ -77,6 +94,7 @@ export const userRouter = router({
             { name: { contains: input.query, mode: "insensitive" } },
           ],
           username: { not: null },
+          ...NOT_LEAVING,
           ...excludeIds("id", blockedUserIds),
         },
         select: { id: true, username: true, name: true, image: true },
@@ -92,7 +110,7 @@ export const userRouter = router({
     .input(z.object({ username: z.string() }))
     .query(async ({ ctx, input }) => {
       const profile = await ctx.prisma.user.findFirst({
-        where: { username: { equals: input.username, mode: "insensitive" } },
+        where: { username: { equals: input.username, mode: "insensitive" }, ...NOT_LEAVING },
         select: PUBLIC_PROFILE_FIELDS,
       })
       if (!profile) return null
@@ -194,6 +212,51 @@ export const userRouter = router({
         data: { password: await bcrypt.hash(input.newPassword, PASSWORD_HASH_ROUNDS) },
         select: OWN_ACCOUNT_FIELDS,
       })
+    }),
+
+  /** Moves the account to another email. Needs the password; each email can have one account. */
+  changeEmail: protectedProcedure
+    .input(z.object({ email: z.string().trim().toLowerCase().email("Enter a valid email address."), password: z.string().min(1) }))
+    .mutation(async ({ ctx, input }) => {
+      const viewerId = ctx.session.user.id
+      const account = await checkOwnPassword(ctx.prisma, viewerId, input.password)
+      if (account.email?.toLowerCase() === input.email) {
+        throw new TRPCError({ code: "BAD_REQUEST", message: "That is already your email." })
+      }
+      const taken = new TRPCError({ code: "CONFLICT", message: "Another account uses that email." })
+      const owner = await ctx.prisma.user.findFirst({ where: { email: { equals: input.email, mode: "insensitive" } }, select: { id: true } })
+      if (owner) throw taken
+      try {
+        await ctx.prisma.user.update({ where: { id: viewerId }, data: { email: input.email, emailVerified: null } })
+      } catch (error: unknown) {
+        if ((error as { code?: string })?.code === "P2002") throw taken
+        throw error
+      }
+      await runBanEvasionCheck(viewerId, input.email)
+      return { email: input.email }
+    }),
+
+  /**
+   * Deletes the account: hidden right away, erased after 30 days unless the person signs in
+   * again. See server/lib/account-deletion.ts.
+   */
+  deleteAccount: protectedProcedure
+    .input(z.object({ password: z.string().min(1) }))
+    .mutation(async ({ ctx, input }) => {
+      const viewerId = ctx.session.user.id
+      const account = await checkOwnPassword(ctx.prisma, viewerId, input.password)
+      if (account.isAdmin || account.isModerator) {
+        throw new TRPCError({ code: "FORBIDDEN", message: "Team accounts can’t be deleted here. Ask an admin to remove you from the team first." })
+      }
+      const open = await ctx.prisma.commission.count({
+        where: { OR: [{ buyerId: viewerId }, { artistId: viewerId }], status: { in: [...OPEN_COMMISSION_STATUSES] } },
+      })
+      if (open > 0) {
+        throw new TRPCError({ code: "PRECONDITION_FAILED", message: `You have ${open} open commission${open === 1 ? "" : "s"}. Finish or cancel ${open === 1 ? "it" : "them"} first.` })
+      }
+      await ctx.prisma.user.update({ where: { id: viewerId }, data: { deletionRequestedAt: new Date() } })
+      await ctx.prisma.pushSubscription.deleteMany({ where: { userId: viewerId } })
+      return { success: true }
     }),
 
   /** The user's active (not reversed) strikes, newest first — shown on /appeal. */

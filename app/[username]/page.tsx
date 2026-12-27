@@ -78,6 +78,7 @@ function ProfileBody({ username }: { username: string }) {
   const [order, setOrder] = useState<"featured" | "newest" | "oldest">("featured")
   const [moreMenuOpen, setMoreMenuOpen] = useState(false)
   const [newMenuOpen, setNewMenuOpen] = useState(false)
+  const [reportingProfile, setReportingProfile] = useState(false)
   const [reportingPostId, setReportingPostId] = useState<string | null>(null)
   const [showCommissionRequest, setShowCommissionRequest] = useState(false)
   const [showMutuals, setShowMutuals] = useState(false)
@@ -177,6 +178,7 @@ function ProfileBody({ username }: { username: string }) {
                       <button role="menuitem" disabled={blockToggle.isPending} style={{ color: blockStatus?.blocked ? undefined : "#ef6b6b" }} onClick={() => {
                         if (confirm(blockStatus?.blocked ? `Unblock @${username}?` : `Block @${username}? They won't be able to see your profile or posts.`)) blockToggle.mutate({ username })
                       }}>{blockStatus?.blocked ? `Unblock @${username}` : `Block @${username}`}</button>
+                      <button role="menuitem" onClick={() => { setMoreMenuOpen(false); setReportingProfile(true) }}>Report @{username}</button>
                     </div>
                   )}
                 </>
@@ -351,11 +353,12 @@ function ProfileBody({ username }: { username: string }) {
         </div>
       )}
       {viewingStory && userStories.length > 0 && (
-        <StoryViewer user={{ userId: profileUser.id, username: profileUser.username, name: profileUser.name, image: profileUser.image, stories: userStories }} onClose={() => setViewingStory(false)} />
+        <StoryViewer user={{ userId: profileUser.id, username: profileUser.username, name: profileUser.name, image: profileUser.image, stories: userStories }} own={isOwn} onDeleted={() => utils.story.getByUsername.invalidate({ username })} onClose={() => setViewingStory(false)} />
       )}
       {addingStory && <StoryUpload onClose={() => setAddingStory(false)} onSuccess={() => setAddingStory(false)} />}
       {showShopModal && <ShopListingModal username={username} onClose={() => setShowShopModal(false)} />}
-      {reportingPostId && <ReportModal postId={reportingPostId} onClose={() => setReportingPostId(null)} onReported={() => setReportingPostId(null)} />}
+      {reportingProfile && <ReportModal target={{ type: "PROFILE", id: profileUser.id, preview: `@${profileUser.username}` }} onClose={() => setReportingProfile(false)} />}
+      {reportingPostId && <ReportModal target={{ type: "POST", id: reportingPostId }} onClose={() => setReportingPostId(null)} onReported={() => setReportingPostId(null)} />}
     </main>
   )
 }
