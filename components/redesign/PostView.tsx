@@ -13,6 +13,7 @@ import { useSession } from "next-auth/react"
 import { ChevronLeft, Flag, Heart, Link as LinkIcon, MessageCircle, MoreHorizontal, Pin, Send, Trash2, X } from "lucide-react"
 import { trpc } from "@/components/providers"
 import MentionText from "@/components/MentionText"
+import DeletePostDialog from "@/components/DeletePostDialog"
 import ReportModal from "@/components/ReportModal"
 import LikeableArtwork from "./LikeableArtwork"
 import { Avatar } from "./Avatar"
@@ -45,6 +46,7 @@ export default function PostView({ postId, mode, previewImage, focusComment, onC
   const [replyTo, setReplyTo] = useState<{ id: string; username: string } | null>(null)
   const [menuOpen, setMenuOpen] = useState(false)
   const [reporting, setReporting] = useState(false)
+  const [confirmingDelete, setConfirmingDelete] = useState(false)
 
   const { data: post, error } = trpc.post.getOne.useQuery({ id: postId }, { retry: false })
   const { data: activity } = trpc.interaction.getPostData.useQuery({ postId })
@@ -99,10 +101,11 @@ export default function PostView({ postId, mode, previewImage, focusComment, onC
   })
   const pin = trpc.post.pin.useMutation(onPinChanged("Pinned to your profile"))
   const unpin = trpc.post.unpin.useMutation(onPinChanged("Unpinned"))
-  const deletePost = trpc.post.delete.useMutation({
-    onSuccess: () => { toast("Post deleted"); if (onDeleted) onDeleted(); else router.replace(`/@${username}`) },
-    onError: (err) => toast(err.message),
-  })
+  function afterDelete() {
+    toast("Post deleted")
+    if (onDeleted) onDeleted()
+    else router.replace(`/@${username}`)
+  }
 
   /** Puts the cursor in the comment box. On phones the comments sit below the picture, so go down to them too. */
   const startCommenting = () => {
@@ -188,7 +191,7 @@ export default function PostView({ postId, mode, previewImage, focusComment, onC
                 <button onClick={copyLink}><LinkIcon size={17} />Copy link</button>
                 {isOwn ? <>
                   <button onClick={() => { setMenuOpen(false); (post.pinned ? unpin : pin).mutate({ id: postId }) }}><Pin size={17} />{post.pinned ? "Unpin from profile" : "Pin to profile"}</button>
-                  <button className="is-danger" onClick={() => { setMenuOpen(false); if (confirm("Delete this post? This can’t be undone.")) deletePost.mutate({ id: postId }) }}><Trash2 size={17} />Delete post</button>
+                  <button className="is-danger" onClick={() => { setMenuOpen(false); setConfirmingDelete(true) }}><Trash2 size={17} />Delete post</button>
                 </> : (
                   <button className="is-danger" onClick={() => { setMenuOpen(false); whenSignedIn(() => setReporting(true))() }}><Flag size={17} />Report post</button>
                 )}
@@ -241,6 +244,7 @@ export default function PostView({ postId, mode, previewImage, focusComment, onC
         </div>
       </form>
 
+      {confirmingDelete && <DeletePostDialog postId={postId} onClose={() => setConfirmingDelete(false)} onDeleted={afterDelete} />}
       {reporting && <ReportModal postId={postId} onClose={() => setReporting(false)} onReported={() => { setReporting(false); toast("Thanks. Our team will take a look.") }} />}
     </article>
   )

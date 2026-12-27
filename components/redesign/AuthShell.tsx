@@ -238,10 +238,15 @@ function SignUpPanel({ googleEnabled }: { googleEnabled: boolean }) {
   )
 }
 
-/** The real Terms of Service; the agree button unlocks after scrolling to the end. */
+/** The real Terms of Service; the agree button unlocks at the end, by scrolling or "Skip to end". */
 function TermsModal({ onClose, onAccept }: { onClose: () => void; onAccept: () => void }) {
   const dialogRef = useRef<HTMLDialogElement>(null)
+  const bodyRef = useRef<HTMLDivElement>(null)
   const [reachedEnd, setReachedEnd] = useState(false)
+  function skipToEnd() {
+    bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight })
+    setReachedEnd(true)
+  }
   useEffect(() => { dialogRef.current?.showModal() }, [])
   return (
     <dialog className="terms-dialog" ref={dialogRef} onCancel={onClose} onClick={(e) => { if (e.target === dialogRef.current) onClose() }}>
@@ -250,13 +255,15 @@ function TermsModal({ onClose, onAccept }: { onClose: () => void; onAccept: () =
         <button aria-label="Close Terms of Service" className="close-modal" onClick={onClose}><X size={19} /></button>
       </div>
       <p className="terms-instruction"><ArrowDown size={13} />Read to the end to enable agreement.</p>
-      <div className="terms-body" tabIndex={0} onScroll={(e) => { const el = e.currentTarget; if (el.scrollHeight - el.scrollTop - el.clientHeight < 8) setReachedEnd(true) }}>
+      <div className="terms-body" ref={bodyRef} tabIndex={0} onScroll={(e) => { const el = e.currentTarget; if (el.scrollHeight - el.scrollTop - el.clientHeight < 8) setReachedEnd(true) }}>
         <TermsContent />
         <div className="terms-end">End of Terms of Service</div>
       </div>
       <div className="terms-footer">
         <button className="modal-primary" disabled={!reachedEnd} onClick={() => { onAccept(); onClose() }}><Check size={16} />I Agree to the Terms of Service</button>
-        <span role="status">{reachedEnd ? "You’ve reached the end. You can now agree." : "Please scroll through the terms to continue."}</span>
+        {reachedEnd
+          ? <span role="status">You’ve reached the end. You can now agree.</span>
+          : <button className="terms-skip" onClick={skipToEnd}>Skip to end</button>}
       </div>
     </dialog>
   )

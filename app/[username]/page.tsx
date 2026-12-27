@@ -264,7 +264,10 @@ function ProfileBody({ username }: { username: string }) {
                   <div className="artwork-caption">
                     <div><h3>{item.title}</h3><p>${item.price.toFixed(2)}</p></div>
                     {isOwn
-                      ? <button className="icon-button" style={{ color: "#ef6b6b", width: "auto", padding: "0 8px", fontSize: 11 }} disabled={deleteShopItem.isPending} onClick={() => { if (confirm(`Remove “${item.title}” from your shop?`)) deleteShopItem.mutate({ id: item.id }) }}>Remove</button>
+                      ? <>
+                          <Link className="icon-button" style={{ width: "auto", padding: "0 8px", fontSize: 11 }} href={`/@${profileUser.username}/shop/${item.id}/edit`}>Edit</Link>
+                          <button className="icon-button" style={{ color: "#ef6b6b", width: "auto", padding: "0 8px", fontSize: 11 }} disabled={deleteShopItem.isPending} onClick={() => { if (confirm(`Remove “${item.title}” from your shop?`)) deleteShopItem.mutate({ id: item.id }) }}>Remove</button>
+                        </>
                       : <Link className="icon-button" aria-label={`View ${item.title}`} href={`/@${profileUser.username}/shop/${item.id}`}><ShoppingBag size={16} /></Link>}
                   </div>
                 </article>
